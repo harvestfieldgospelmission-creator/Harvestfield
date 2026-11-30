@@ -63,7 +63,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     }}
                     className="inline-flex min-h-8 items-center text-stone-300 hover:text-white transition-colors cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-harvest-400 focus-visible:ring-offset-2 focus-visible:ring-offset-forest-950 rounded-sm"
                   >
-                    {t(`footer.${link.id === 'mission' ? 'about' : link.id === 'impact' ? 'impact' : link.id === 'prayer' ? 'prayer' : link.id === 'leadership' ? 'leadership' : link.id === 'gallery' ? 'gallery' : link.id === 'journal' ? 'journal' : link.id === 'testimonials' ? 'testimonials' : link.id === 'join' ? 'join' : link.id === 'partner' ? 'partner' : 'academy'}`)}
+                    {link.id === 'testimonials' ? t('Testimonials') : t(`footer.${link.id === 'mission' ? 'about' : link.id === 'impact' ? 'impact' : link.id === 'prayer' ? 'prayer' : link.id === 'leadership' ? 'leadership' : link.id === 'gallery' ? 'gallery' : link.id === 'journal' ? 'journal' : link.id === 'join' ? 'join' : link.id === 'partner' ? 'partner' : 'academy'}`)}
                   </a>
                 </li>
               ))}
