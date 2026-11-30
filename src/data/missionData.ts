@@ -6,6 +6,7 @@ export type PageId =
   | 'leadership'
   | 'gallery'
   | 'journal'
+  | 'testimonials'
   | 'partner'
   | 'contact'
   | 'join'
