@@ -164,7 +164,7 @@ const StoryCard: React.FC<{
         <button
           type="button"
           onClick={() => setImageOpen(true)}
-          aria-label={`View larger image: ${title}`}
+          aria-label={`${viewPhoto}: ${title}`}
           className="group relative block h-full w-full cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#e5b94f]"
         >
           <img src={image} alt={imageAlt} loading="lazy" className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]" />
