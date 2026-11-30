@@ -23,6 +23,7 @@ import { ContactPage } from './pages/ContactPage';
 import { AdminPage } from './pages/AdminPage';
 import { JoinUsPage } from './pages/JoinUsPage';
 import { ThankYouPage } from './pages/ThankYouPage';
+import { TestimonialsPage } from './pages/TestimonialsPage';
 import { LanguageProvider, type Language } from './i18n';
 import { localizeJournalPost } from './data/journalTranslations';
 
@@ -34,6 +35,7 @@ const VALID_PAGES: PageId[] = [
   'leadership',
   'gallery',
   'journal',
+  'testimonials',
   'partner',
   'contact',
   'join',
@@ -75,6 +77,10 @@ const PAGE_METADATA: Record<PageId, { title: string; description: string }> = {
     description:
       'Read field reports, youth outreach stories, discipleship notes, and ministry articles.',
   },
+  testimonials: {
+    title: "Testimonials | Harvest Field Gospel Mission Int'l",
+    description: 'Read stories of lives encouraged and impacted through Harvest Field Gospel Mission.',
+  },
   partner: {
     title: "Partner with Us | Harvest Field Gospel Mission Int'l",
     description:
@@ -109,6 +115,7 @@ const PAGE_METADATA_KEYS: Record<PageId, { title: string; description: string }>
   leadership: { title: 'metadata.leadership.title', description: 'metadata.leadership.description' },
   gallery: { title: 'metadata.gallery.title', description: 'metadata.gallery.description' },
   journal: { title: 'metadata.journal.title', description: 'metadata.journal.description' },
+  testimonials: { title: 'metadata.testimonials.title', description: 'metadata.testimonials.description' },
   partner: { title: 'metadata.partner.title', description: 'metadata.partner.description' },
   contact: { title: 'metadata.contact.title', description: 'metadata.contact.description' },
   join: { title: 'metadata.join.title', description: 'metadata.join.description' },
@@ -333,6 +340,7 @@ export default function App() {
             onClearInitialPhoto={handleClearInitialPhoto}
           />
         )}
+        {currentPage === 'testimonials' && <TestimonialsPage onNavigate={(page) => handleNavigate(page)} />}
         {currentPage === 'journal' && (
           <JournalPage
             selectedSlug={selectedArticleSlug}
