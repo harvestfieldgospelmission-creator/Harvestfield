@@ -155,14 +155,14 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
       {/* Fullscreen Lightbox */}
       {activePhoto && lightboxIndex !== null && (
         <div
-          className="fixed inset-0 z-50 bg-black/90 text-white flex flex-col justify-between p-4 sm:p-6"
+          className="fixed inset-0 z-[100] bg-black text-white flex flex-col p-2 sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.title}
           onClick={closeLightbox}
         >
           <div
-            className="flex items-center justify-between gap-4 max-w-6xl w-full mx-auto"
+            className="flex items-center justify-between gap-4 max-w-7xl w-full mx-auto shrink-0 py-1 sm:py-2"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="min-w-0">
@@ -177,7 +177,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
             <button
               type="button"
               onClick={closeLightbox}
-              className="w-11 h-11 inline-flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-white shrink-0 cursor-pointer"
+              className="absolute left-1 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 inline-flex items-center justify-center rounded-full bg-black/60 hover:bg-black/80 text-white cursor-pointer backdrop-blur-sm"
               aria-label="Close lightbox"
             >
               <X className="w-5 h-5" />
@@ -185,7 +185,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
           </div>
 
           <div
-            className="flex-1 flex items-center justify-center gap-2 sm:gap-4 my-4 max-w-6xl w-full mx-auto min-h-0"
+            className="relative flex-1 flex items-center justify-center my-1 sm:my-3 max-w-7xl w-full mx-auto min-h-0"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -201,12 +201,12 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
               <ChevronLeft className="w-6 h-6" />
             </button>
 
-            <div className="flex-1 h-full flex items-center justify-center min-w-0">
+            <div className="h-full w-full flex items-center justify-center min-w-0 px-1 sm:px-16">
               <img
                 src={activePhoto.src}
                 alt={activePhoto.title}
                 referrerPolicy="no-referrer"
-                className="max-h-[70vh] max-w-full object-contain rounded-lg"
+                className="block max-h-full max-w-full w-auto h-auto object-contain rounded-md"
               />
             </div>
 
@@ -221,7 +221,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
           </div>
 
           <div
-            className="max-w-3xl w-full mx-auto text-center space-y-1"
+            className="max-w-5xl w-full mx-auto text-center space-y-1 shrink-0 py-1 sm:py-2"
             onClick={(e) => e.stopPropagation()}
           >
             <p className="text-sm text-stone-200 leading-relaxed">{activePhoto.caption}</p>
