@@ -30,6 +30,7 @@ const NAV_GROUPS: { label: string; items: { id: PageId; label: string }[] }[] = 
     items: [
       { id: 'gallery', label: 'nav.gallery' },
       { id: 'journal', label: 'nav.journal' },
+      { id: 'testimonials', label: 'Testimonials' },
     ],
   },
   {
