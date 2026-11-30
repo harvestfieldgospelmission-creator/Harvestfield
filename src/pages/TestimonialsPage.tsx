@@ -9,7 +9,7 @@ interface TestimonialsPageProps {
 
 type LanguageCopy = {
   eyebrow: string; title: string; intro: string; section: string; sectionIntro: string;
-  read: string; close: string; invitation: string; invitationText: string; contact: string;
+  read: string; close: string; viewPhoto: string; closePhoto: string; invitation: string; invitationText: string; contact: string;
   oldTitle: string; oldSubtitle: string; oldParagraphs: string[]; oldClosing: string;
   youngTitle: string; youngSubtitle: string; youngParagraphs: string[]; youngClosing: string;
   boyTitle: string; boySubtitle: string; boyParagraphs: string[]; boyClosing: string;
@@ -23,7 +23,7 @@ const COPY: Record<'en' | 'fr' | 'es', LanguageCopy> = {
     intro: 'Every testimony is a reminder that the love of Christ is more than words: it is the Gospel shared and compassion put into action.',
     section: 'Voices from the mission field',
     sectionIntro: 'Read accounts of lives encountered through Harvest Field Gospel Mission’s evangelism, prayer and practical care.',
-    read: 'Read the full testimony', close: 'Close testimony',
+    read: 'Read the full testimony', close: 'Close testimony', viewPhoto: 'View photo', closePhoto: 'Close photo',
     invitation: 'Has Harvest Field been part of your story?',
     invitationText: 'We would be honoured to hear how the mission has encouraged, supported or impacted you.',
     contact: 'Share your story',
@@ -67,7 +67,7 @@ const COPY: Record<'en' | 'fr' | 'es', LanguageCopy> = {
     intro: 'Chaque témoignage rappelle que l’amour du Christ ne se limite pas aux paroles : c’est l’Évangile annoncé et la compassion mise en pratique.',
     section: 'Voix du terrain missionnaire',
     sectionIntro: 'Découvrez des récits de personnes rencontrées grâce à l’évangélisation, à la prière et à l’aide concrète de Harvest Field Gospel Mission.',
-    read: 'Lire le témoignage complet', close: 'Fermer le témoignage',
+    read: 'Lire le témoignage complet', close: 'Fermer le témoignage', viewPhoto: 'Voir la photo', closePhoto: 'Fermer la photo',
     invitation: 'Harvest Field fait-il partie de votre histoire ?',
     invitationText: 'Nous serions honorés de savoir comment la mission vous a encouragé, soutenu ou marqué.',
     contact: 'Partager votre témoignage',
@@ -111,7 +111,7 @@ const COPY: Record<'en' | 'fr' | 'es', LanguageCopy> = {
     intro: 'Cada testimonio nos recuerda que el amor de Cristo es más que palabras: es compartir el Evangelio y poner la compasión en acción.',
     section: 'Voces del campo misionero',
     sectionIntro: 'Lee relatos de personas encontradas mediante la evangelización, la oración y la ayuda práctica de Harvest Field Gospel Mission.',
-    read: 'Leer el testimonio completo', close: 'Cerrar testimonio',
+    read: 'Leer el testimonio completo', close: 'Cerrar testimonio', viewPhoto: 'Ver foto', closePhoto: 'Cerrar foto',
     invitation: '¿Harvest Field ha sido parte de tu historia?',
     invitationText: 'Nos encantaría saber cómo la misión te ha animado, apoyado o impactado.',
     contact: 'Compartir tu historia',
@@ -154,8 +154,8 @@ const COPY: Record<'en' | 'fr' | 'es', LanguageCopy> = {
 const StoryCard: React.FC<{
   image: string; imageAlt: string; title: string; subtitle: string;
   paragraphs: string[]; closing: string; readLabel: string; closeLabel: string;
-  index: string;
-}> = ({ image, imageAlt, title, subtitle, paragraphs, closing, readLabel, closeLabel, index }) => {
+  index: string; viewPhoto: string; closePhoto: string;
+}> = ({ image, imageAlt, title, subtitle, paragraphs, closing, readLabel, closeLabel, index, viewPhoto, closePhoto }) => {
   const [expanded, setExpanded] = useState(false);
   const [imageOpen, setImageOpen] = useState(false);
   return (
@@ -185,7 +185,7 @@ const StoryCard: React.FC<{
           <button
             type="button"
             onClick={() => setImageOpen(false)}
-            aria-label="Close enlarged photo"
+            aria-label={closePhoto}
             className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#07386b] shadow-xl transition hover:bg-[#e5b94f] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white"
           >
             <X className="h-6 w-6" aria-hidden="true" />
@@ -236,9 +236,9 @@ export const TestimonialsPage: React.FC<TestimonialsPageProps> = ({ onNavigate }
           <p className="mt-4 text-base leading-relaxed text-slate-600">{copy.sectionIntro}</p>
         </div>
         <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-2">
-          <StoryCard image="/assets/field/mission-outreach-team.jpeg" imageAlt="Harvest Field mission outreach team serving in a community" title={copy.oldTitle} subtitle={copy.oldSubtitle} paragraphs={copy.oldParagraphs} closing={copy.oldClosing} readLabel={copy.read} closeLabel={copy.close} index="01" />
-          <StoryCard image="/assets/field/school-outreach-counseling.jpeg" imageAlt="School outreach counselling activity" title={copy.youngTitle} subtitle={copy.youngSubtitle} paragraphs={copy.youngParagraphs} closing={copy.youngClosing} readLabel={copy.read} closeLabel={copy.close} index="02" />
-          <StoryCard image="/assets/field/school-outreach-students.jpeg" imageAlt="Students gathered during a Harvest Field school outreach" title={copy.boyTitle} subtitle={copy.boySubtitle} paragraphs={copy.boyParagraphs} closing={copy.boyClosing} readLabel={copy.read} closeLabel={copy.close} index="03" />
+          <StoryCard image="/assets/field/mission-outreach-team.jpeg" imageAlt="Harvest Field mission outreach team serving in a community" title={copy.oldTitle} subtitle={copy.oldSubtitle} paragraphs={copy.oldParagraphs} closing={copy.oldClosing} readLabel={copy.read} closeLabel={copy.close} index="01" viewPhoto={copy.viewPhoto} closePhoto={copy.closePhoto} />
+          <StoryCard image="/assets/field/school-outreach-counseling.jpeg" imageAlt="School outreach counselling activity" title={copy.youngTitle} subtitle={copy.youngSubtitle} paragraphs={copy.youngParagraphs} closing={copy.youngClosing} readLabel={copy.read} closeLabel={copy.close} index="02" viewPhoto={copy.viewPhoto} closePhoto={copy.closePhoto} />
+          <StoryCard image="/assets/field/school-outreach-students.jpeg" imageAlt="Students gathered during a Harvest Field school outreach" title={copy.boyTitle} subtitle={copy.boySubtitle} paragraphs={copy.boyParagraphs} closing={copy.boyClosing} readLabel={copy.read} closeLabel={copy.close} index="03" viewPhoto={copy.viewPhoto} closePhoto={copy.closePhoto} />
         </div>
         <p className="mt-6 text-xs text-slate-500">{copy.photoNote}</p>
         <div className="mt-12 grid gap-6 rounded-3xl bg-[#edf3f1] p-6 sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
