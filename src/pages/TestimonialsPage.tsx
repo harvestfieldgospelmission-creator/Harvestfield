@@ -175,8 +175,8 @@ export const TestimonialsPage: React.FC<TestimonialsPageProps> = ({ onNavigate }
           <p className="mt-4 text-base leading-relaxed text-slate-600">{copy.sectionIntro}</p>
         </div>
         <div className="grid gap-8 lg:grid-cols-2">
-          <StoryCard image="/assets/testimonials/old-man-ubimini.jpg" imageAlt="The elderly man from Ubimini seated beside the missionary during a community visit" title={copy.oldTitle} subtitle={copy.oldSubtitle} paragraphs={copy.oldParagraphs} closing={copy.oldClosing} readLabel={copy.read} closeLabel={copy.close} index="01" />
-          <StoryCard image="/assets/testimonials/jesus-makes-the-difference.jpg" imageAlt="Mission outreach team members during a school outreach testimony" title={copy.youngTitle} subtitle={copy.youngSubtitle} paragraphs={copy.youngParagraphs} closing={copy.youngClosing} readLabel={copy.read} closeLabel={copy.close} index="02" />
+          <StoryCard image="/assets/testimonials/IMG-20261130-WA0030.jpg" imageAlt="The elderly man from Ubimini seated beside the missionary during a community visit" title={copy.oldTitle} subtitle={copy.oldSubtitle} paragraphs={copy.oldParagraphs} closing={copy.oldClosing} readLabel={copy.read} closeLabel={copy.close} index="01" />
+          <StoryCard image="/assets/testimonials/IMG-20261130-WA0031.jpg" imageAlt="Mission outreach team members during a school outreach testimony" title={copy.youngTitle} subtitle={copy.youngSubtitle} paragraphs={copy.youngParagraphs} closing={copy.youngClosing} readLabel={copy.read} closeLabel={copy.close} index="02" />
         </div>
         <p className="mt-6 text-xs text-slate-500">{copy.photoNote}</p>
         <div className="mt-12 grid gap-6 rounded-3xl bg-[#edf3f1] p-6 sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
