@@ -12,6 +12,7 @@ type LanguageCopy = {
   read: string; close: string; invitation: string; invitationText: string; contact: string;
   oldTitle: string; oldSubtitle: string; oldParagraphs: string[]; oldClosing: string;
   youngTitle: string; youngSubtitle: string; youngParagraphs: string[]; youngClosing: string;
+  boyTitle: string; boySubtitle: string; boyParagraphs: string[]; boyClosing: string;
   photoNote: string;
 };
 
@@ -49,7 +50,16 @@ const COPY: Record<'en' | 'fr' | 'es', LanguageCopy> = {
       'Thank you for standing with us in the Gospel and helping us reach the younger generation with the message of Jesus Christ.'
     ],
     youngClosing: 'JESUS MAKES THE DIFFERENCE.',
-    photoNote: 'Photographs shared with permission by the mission.'
+    boyTitle: 'The Boy on the Tree',
+    boySubtitle: 'A school-fees need met with compassion',
+    boyParagraphs: [
+      'During a visit to St. Michael School, which hosted four schools, our team noticed a primary school boy sitting in a tree during school hours, still wearing his uniform.',
+      'When asked why, he replied, “For school fees drive, sir.” He explained that he did not live with his parents and had been sent home for unpaid fees the previous term, missing school until the examinations were over. His class teacher confirmed his account.',
+      'By God’s grace, we paid his school fees that day so he could return to learning. We have continued to support the same boy whenever the need has arisen.',
+      'Glory to Master Jesus, and thank you to everyone partnering with us to touch lives time and time again.'
+    ],
+    boyClosing: 'Your partnership helps keep children in school and hope alive. TO GOD BE THE GLORY.',
+    photoNote: 'Photographs are illustrative mission and school-outreach images; they are not necessarily the individuals described in each testimony.'
   },
   fr: {
     eyebrow: 'Récits de grâce',
@@ -84,7 +94,16 @@ const COPY: Record<'en' | 'fr' | 'es', LanguageCopy> = {
       'Merci de vous tenir à nos côtés dans l’Évangile et de nous aider à atteindre la jeune génération avec le message de Jésus-Christ.'
     ],
     youngClosing: 'JÉSUS FAIT LA DIFFÉRENCE.',
-    photoNote: 'Photographies publiées avec l’autorisation de la mission.'
+    boyTitle: 'Le garçon dans l’arbre',
+    boySubtitle: 'Des frais de scolarité pris en charge avec compassion',
+    boyParagraphs: [
+      'Lors d’une visite à l’école St. Michael, qui accueillait quatre établissements scolaires, notre équipe a remarqué un élève du primaire assis dans un arbre pendant les heures de classe, toujours vêtu de son uniforme.',
+      'Interrogé sur la raison de sa présence, il a répondu : « Pour la collecte des frais de scolarité, monsieur. » Il a expliqué qu’il ne vivait pas avec ses parents et qu’au trimestre précédent, il avait été renvoyé chez lui faute de paiement, sans pouvoir retourner en classe avant la fin des examens. Son enseignant a confirmé son récit.',
+      'Par la grâce de Dieu, nous avons payé ses frais de scolarité ce jour-là afin qu’il puisse reprendre les cours. Nous avons continué à soutenir ce même garçon chaque fois que le besoin s’est présenté.',
+      'Gloire au Maître Jésus, et merci à tous ceux qui s’associent à nous pour toucher des vies, encore et encore.'
+    ],
+    boyClosing: 'Votre partenariat aide les enfants à poursuivre leur scolarité et à garder espoir. À DIEU SOIT LA GLOIRE.',
+    photoNote: 'Les photos illustrent les activités missionnaires et scolaires ; elles ne représentent pas nécessairement les personnes décrites dans chaque témoignage.'
   },
   es: {
     eyebrow: 'Historias de gracia',
@@ -119,7 +138,16 @@ const COPY: Record<'en' | 'fr' | 'es', LanguageCopy> = {
       'Gracias por permanecer a nuestro lado en el Evangelio y ayudarnos a alcanzar a la generación joven con el mensaje de Jesucristo.'
     ],
     youngClosing: 'JESÚS HACE LA DIFERENCIA.',
-    photoNote: 'Fotografías compartidas con autorización de la misión.'
+    boyTitle: 'El niño en el árbol',
+    boySubtitle: 'Una necesidad escolar atendida con compasión',
+    boyParagraphs: [
+      'Durante una visita a las instalaciones de St. Michael School, que albergaban cuatro escuelas, nuestro equipo vio a un alumno de primaria sentado en un árbol durante el horario escolar y todavía con su uniforme.',
+      'Cuando le preguntamos por qué estaba allí, respondió: «Por la campaña para pagar las cuotas escolares, señor». Explicó que no vivía con sus padres y que el trimestre anterior lo habían enviado a casa por falta de pago; no pudo volver a clases hasta después de los exámenes. Su maestro confirmó lo que contó.',
+      'Por la gracia de Dios, pagamos sus cuotas escolares ese mismo día para que pudiera regresar a estudiar. Hemos seguido ayudando al mismo niño cada vez que ha surgido la necesidad.',
+      'Gloria al Maestro Jesús, y gracias a todos los que colaboran con nosotros para transformar vidas una y otra vez.'
+    ],
+    boyClosing: 'Tu colaboración ayuda a que los niños sigan estudiando y mantengan viva la esperanza. TODA LA GLORIA SEA PARA DIOS.',
+    photoNote: 'Las fotografías ilustran actividades misioneras y escolares; no necesariamente muestran a las personas descritas en cada testimonio.'
   }
 };
 
@@ -174,9 +202,10 @@ export const TestimonialsPage: React.FC<TestimonialsPageProps> = ({ onNavigate }
           <h2 className="mt-3 font-serif text-3xl font-semibold text-[#07386b] sm:text-4xl">{copy.section}</h2>
           <p className="mt-4 text-base leading-relaxed text-slate-600">{copy.sectionIntro}</p>
         </div>
-        <div className="grid gap-8 lg:grid-cols-2">
-          <StoryCard image="/assets/testimonials/IMG-20261130-WA0030.jpg" imageAlt="The elderly man from Ubimini seated beside the missionary during a community visit" title={copy.oldTitle} subtitle={copy.oldSubtitle} paragraphs={copy.oldParagraphs} closing={copy.oldClosing} readLabel={copy.read} closeLabel={copy.close} index="01" />
-          <StoryCard image="/assets/testimonials/IMG-20261130-WA0031.jpg" imageAlt="Mission outreach team members during a school outreach testimony" title={copy.youngTitle} subtitle={copy.youngSubtitle} paragraphs={copy.youngParagraphs} closing={copy.youngClosing} readLabel={copy.read} closeLabel={copy.close} index="02" />
+        <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-2">
+          <StoryCard image="/assets/field/mission-outreach-team.jpeg" imageAlt="Harvest Field mission outreach team serving in a community" title={copy.oldTitle} subtitle={copy.oldSubtitle} paragraphs={copy.oldParagraphs} closing={copy.oldClosing} readLabel={copy.read} closeLabel={copy.close} index="01" />
+          <StoryCard image="/assets/field/school-outreach-counseling.jpeg" imageAlt="School outreach counselling activity" title={copy.youngTitle} subtitle={copy.youngSubtitle} paragraphs={copy.youngParagraphs} closing={copy.youngClosing} readLabel={copy.read} closeLabel={copy.close} index="02" />
+          <StoryCard image="/assets/field/school-outreach-students.jpeg" imageAlt="Students gathered during a Harvest Field school outreach" title={copy.boyTitle} subtitle={copy.boySubtitle} paragraphs={copy.boyParagraphs} closing={copy.boyClosing} readLabel={copy.read} closeLabel={copy.close} index="03" />
         </div>
         <p className="mt-6 text-xs text-slate-500">{copy.photoNote}</p>
         <div className="mt-12 grid gap-6 rounded-3xl bg-[#edf3f1] p-6 sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
