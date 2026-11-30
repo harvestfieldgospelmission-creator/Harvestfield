@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, HeartHandshake, BookOpen, ChevronDown, Sparkles } from 'lucide-react';
+import { ArrowRight, HeartHandshake, ChevronDown, Sparkles, X, ZoomIn } from 'lucide-react';
 import type { PageId } from '../data/missionData';
 import { useLanguage } from '../i18n';
 
@@ -157,12 +157,45 @@ const StoryCard: React.FC<{
   index: string;
 }> = ({ image, imageAlt, title, subtitle, paragraphs, closing, readLabel, closeLabel, index }) => {
   const [expanded, setExpanded] = useState(false);
+  const [imageOpen, setImageOpen] = useState(false);
   return (
     <article className="overflow-hidden rounded-[1.75rem] border border-[#dce5e2] bg-white shadow-[0_18px_50px_rgba(7,56,107,0.07)]">
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#e8f2ef] sm:aspect-[16/9]">
-        <img src={image} alt={imageAlt} loading="lazy" className="h-full w-full object-cover object-center" />
-        <span className="absolute left-5 top-5 rounded-full bg-[#07386b]/90 px-4 py-2 text-xs font-bold tracking-[0.16em] text-white">{index}</span>
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#e8f2ef] sm:aspect-[4/3]">
+        <button
+          type="button"
+          onClick={() => setImageOpen(true)}
+          aria-label={`View larger image: ${title}`}
+          className="group relative block h-full w-full cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#e5b94f]"
+        >
+          <img src={image} alt={imageAlt} loading="lazy" className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]" />
+          <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-gradient-to-t from-black/75 to-transparent px-4 pb-4 pt-12 text-sm font-semibold text-white">
+            <ZoomIn className="h-4 w-4" aria-hidden="true" /> View photo
+          </span>
+        </button>
+        <span className="pointer-events-none absolute left-5 top-5 rounded-full bg-[#07386b]/90 px-4 py-2 text-xs font-bold tracking-[0.16em] text-white">{index}</span>
       </div>
+      {imageOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={title}
+          onClick={() => setImageOpen(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setImageOpen(false)}
+            aria-label="Close enlarged photo"
+            className="absolute right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#07386b] shadow-xl transition hover:bg-[#e5b94f] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white"
+          >
+            <X className="h-6 w-6" aria-hidden="true" />
+          </button>
+          <div className="flex h-full w-full max-w-7xl flex-col items-center justify-center gap-3" onClick={(event) => event.stopPropagation()}>
+            <img src={image} alt={imageAlt} className="max-h-[84vh] max-w-full rounded-lg object-contain shadow-2xl" />
+            <p className="max-w-3xl px-4 text-center text-sm font-semibold text-white sm:text-base">{title}</p>
+          </div>
+        </div>
+      )}
       <div className="p-6 sm:p-8 lg:p-9">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#008064]">{subtitle}</p>
         <h3 className="mt-3 font-serif text-2xl font-semibold leading-tight text-[#07386b] sm:text-3xl">{title}</h3>
