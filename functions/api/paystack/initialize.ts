@@ -1,3 +1,4 @@
+// Cloudflare Pages Function: PAYSTACK_SECRET_KEY is read at runtime from the Production secret binding.
 interface Env { PAYSTACK_SECRET_KEY: string }
 interface PaymentRequest { amount?: unknown; email?: unknown; name?: unknown }
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -9,7 +10,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const name = typeof body.name === "string" ? body.name.trim().slice(0, 100) : "";
   const amount = typeof body.amount === "number" ? body.amount : Number(body.amount);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ message: "Please enter a valid email address." }, 400);
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return json({ message: "Please enter a valid email address." }, 400);
   if (!Number.isFinite(amount) || amount < 100 || amount > 5000000 || Math.round(amount * 100) !== amount * 100) {
     return json({ message: "Enter an amount between ₦100 and ₦5,000,000 (up to two decimal places)." }, 400);
   }
