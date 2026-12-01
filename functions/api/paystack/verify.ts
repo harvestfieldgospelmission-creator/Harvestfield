@@ -1,7 +1,7 @@
 interface Env { PAYSTACK_SECRET_KEY: string }
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
   if (!env.PAYSTACK_SECRET_KEY) return json({ message: "Payment verification is temporarily unavailable." }, 503);
   let body: { reference?: unknown };
   try { body = await request.json() as { reference?: unknown }; } catch { return json({ message: "Invalid verification request." }, 400); }
