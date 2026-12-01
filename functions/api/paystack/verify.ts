@@ -1,0 +1,19 @@
+interface Env { PAYSTACK_SECRET_KEY: string }
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+
+export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+  if (!env.PAYSTACK_SECRET_KEY) return json({ message: "Payment verification is temporarily unavailable." }, 503);
+  let body: { reference?: unknown };
+  try { body = await request.json() as { reference?: unknown }; } catch { return json({ message: "Invalid verification request." }, 400); }
+  const reference = typeof body.reference === "string" ? body.reference.trim() : "";
+  if (!/^hf_[a-f0-9]{32}$/.test(reference)) return json({ message: "Invalid payment reference." }, 400);
+  const response = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`, {
+    headers: { Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}` }
+  });
+  const result = await response.json() as { status?: boolean; data?: { status?: string; reference?: string; amount?: number; currency?: string; customer?: { email?: string }; metadata?: { donor_name?: string } } };
+  const payment = result.data;
+  if (!response.ok || !result.status || !payment || payment.reference !== reference || payment.status !== "success" || payment.currency !== "NGN" || !Number.isInteger(payment.amount) || payment.amount! < 10000) {
+    return json({ verified: false, message: "We could not confirm this payment. If your account was debited, please contact the mission with your payment reference." }, 402);
+  }
+  return json({ verified: true, amount: payment.amount! / 100, currency: "NGN", donorName: payment.metadata?.donor_name || "", email: payment.customer?.email || "" });
+};
