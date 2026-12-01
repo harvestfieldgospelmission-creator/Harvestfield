@@ -2,7 +2,7 @@ interface Env { PAYSTACK_SECRET_KEY: string }
 interface PaymentRequest { amount?: unknown; email?: unknown; name?: unknown }
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
   if (!env.PAYSTACK_SECRET_KEY) return json({ message: "Online giving is being prepared. Please use the bank transfer option for now." }, 503);
   let body: PaymentRequest;
   try { body = await request.json() as PaymentRequest; } catch { return json({ message: "Please check the details and try again." }, 400); }
