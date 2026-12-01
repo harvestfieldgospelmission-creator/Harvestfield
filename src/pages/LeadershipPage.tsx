@@ -26,7 +26,7 @@ const FEATURED_PROFILES = [
   },
 ];
 
-const LEADERSHIP_TEAM = [
+const LEADERSHIP_TEAM: { name: string; role?: string; image: string; alt: string }[] = [
   {
     name: DIRECTOR_PROFILE.name,
     role: DIRECTOR_PROFILE.role,
@@ -68,6 +68,11 @@ const LEADERSHIP_TEAM = [
     role: 'Mission Team Member',
     image: '/assets/field/barr-grace-emuaye.jpeg',
     alt: 'Barr. Grace Emuaye, Mission Team Member',
+  },
+  {
+    name: 'Anita Omonogun Mercy',
+    image: '/assets/field/anita-omonogun-mercy.jpg',
+    alt: 'Anita Omonogun Mercy',
   },
 ];
 

@@ -5,6 +5,13 @@ type GalleryCopy = Partial<Pick<GalleryPhoto, 'title' | 'program' | 'caption'>>;
 
 const galleryCopy: Record<'fr' | 'es', Record<string, GalleryCopy>> = {
   fr: {
+    g38: { title: 'Encouragement lors d’une visite communautaire', program: 'Soutien communautaire', caption: 'Une bénévole du ministère rend visite à une personne âgée de la communauté et l’encourage.' },
+    g39: { title: 'Visite de terrain de l’équipe ministérielle', program: 'Mission d’évangélisation', caption: 'Des membres de l’équipe ministérielle se rencontrent lors d’une visite de terrain.' },
+    g40: { title: 'Un élève sous un arbre', program: 'Évangélisation scolaire et auprès des étudiants', caption: 'Un jeune élève est assis sous un arbre pendant une visite missionnaire.' },
+    g41: { title: 'Un élève reçoit une Bible', program: 'Évangélisation scolaire et auprès des étudiants', caption: 'Un élève reçoit une Bible lors d’une visite d’évangélisation scolaire.' },
+    g42: { title: 'Des chaussures pour les élèves', program: 'Soutien aux élèves', caption: 'Des élèves reçoivent des chaussures lors d’une visite de soutien scolaire.' },
+    g43: { title: 'Des élèves se rassemblent pour prier', program: 'Évangélisation scolaire et auprès des étudiants', caption: 'Des élèves se rassemblent pour prier lors d’une activité scolaire.' },
+    g44: { title: 'Des élèves prient ensemble', program: 'Évangélisation scolaire et auprès des étudiants', caption: 'Des élèves prient ensemble lors d’une rencontre scolaire.' },
     g31: { title: 'Les étudiants se rendent à la conférence des étudiants', program: 'Conférence des étudiants', caption: 'Les étudiants se rassemblent pour la conférence des étudiants.' },
     g33: { title: 'Les étudiants se rendent à la conférence des étudiants', program: 'Conférence des étudiants', caption: 'Les étudiants se rassemblent pour la conférence des étudiants.' },
     g20: { title: 'Les étudiants arrivent pour la conférence', program: 'Évangélisation scolaire et auprès des étudiants', caption: 'Le bus de la mission arrive avec les étudiants pour une conférence scolaire de Harvest Field.' },
@@ -39,6 +46,13 @@ const galleryCopy: Record<'fr' | 'es', Record<string, GalleryCopy>> = {
     g16: { title: 'Fiche d’information du fondateur et du ministère', program: 'Bureau du fondateur', caption: 'Fiche d’information présentant le fondateur, l’évangéliste David Abrebor, et les activités du ministère.' },
   },
   es: {
+    g38: { title: 'Ánimo durante una visita comunitaria', program: 'Apoyo comunitario', caption: 'Una voluntaria del ministerio visita y anima a una persona mayor de la comunidad.' },
+    g39: { title: 'Visita de campo del equipo ministerial', program: 'Alcance misionero', caption: 'Miembros del equipo ministerial se reúnen durante una visita de campo.' },
+    g40: { title: 'Estudiante bajo un árbol', program: 'Alcance escolar y estudiantil', caption: 'Un joven estudiante se sienta bajo un árbol durante una visita misionera.' },
+    g41: { title: 'Un estudiante recibe una Biblia', program: 'Alcance escolar y estudiantil', caption: 'Un estudiante recibe una Biblia durante una visita escolar.' },
+    g42: { title: 'Calzado para los estudiantes', program: 'Apoyo estudiantil', caption: 'Los estudiantes reciben zapatos durante una visita de apoyo escolar.' },
+    g43: { title: 'Estudiantes reunidos en oración', program: 'Alcance escolar y estudiantil', caption: 'Los estudiantes se reúnen en oración durante una actividad escolar.' },
+    g44: { title: 'Estudiantes oran juntos', program: 'Alcance escolar y estudiantil', caption: 'Los estudiantes oran juntos durante una reunión escolar.' },
     g31: { title: 'Los estudiantes acuden a la Conferencia de Estudiantes', program: 'Conferencia de Estudiantes', caption: 'Los estudiantes se reúnen para la Conferencia de Estudiantes.' },
     g33: { title: 'Los estudiantes acuden a la Conferencia de Estudiantes', program: 'Conferencia de Estudiantes', caption: 'Los estudiantes se reúnen para la Conferencia de Estudiantes.' },
     g20: { title: 'Los estudiantes llegan a la conferencia', program: 'Alcance escolar y estudiantil', caption: 'El autobús de la misión llega con los estudiantes para una conferencia escolar de Harvest Field.' },
