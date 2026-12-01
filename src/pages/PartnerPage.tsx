@@ -16,7 +16,11 @@ export const PartnerPage: React.FC<PartnerPageProps> = ({ onNavigate }) => {
     setLoading(true);
     try {
       const response = await fetch('/api/paystack/initialize', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount: value, email, name: donorName }) });
-      const data = await response.json(); if (!response.ok || !data.authorization_url) throw new Error(data.message || 'We could not start your payment. Please try again.');
+      const responseText = await response.text();
+      let data: { authorization_url?: string; message?: string } = {};
+      try { data = responseText ? JSON.parse(responseText) as typeof data : {}; }
+      catch { throw new Error('The payment service returned an unexpected response. Please try again in a moment.'); }
+      if (!response.ok || !data.authorization_url) throw new Error(data.message || `The payment service could not start checkout (HTTP ${response.status}). Please try again.`);
       window.location.assign(data.authorization_url);
     } catch (err) { setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.'); setLoading(false); }
   };
