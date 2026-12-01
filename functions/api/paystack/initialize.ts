@@ -16,16 +16,23 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   }
   const origin = new URL(request.url).origin;
   const reference = `hf_${crypto.randomUUID().replace(/-/g, "")}`;
-  const response = await fetch("https://api.paystack.co/transaction/initialize", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      email, amount: Math.round(amount * 100), currency: "NGN", reference,
-      callback_url: `${origin}/thank-you`,
-      metadata: { donor_name: name, purpose: "Donation to Harvest Field Gospel Mission International", cancel_action: `${origin}/partner` }
-    })
-  });
-  const result = await response.json() as { status?: boolean; message?: string; data?: { authorization_url?: string; reference?: string } };
+  let response: Response;
+  try {
+    response = await fetch("https://api.paystack.co/transaction/initialize", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email, amount: Math.round(amount * 100), currency: "NGN", reference,
+        callback_url: `${origin}/thank-you`,
+        metadata: { donor_name: name, purpose: "Donation to Harvest Field Gospel Mission International", cancel_action: `${origin}/partner` }
+      })
+    });
+  } catch {
+    return json({ message: "We could not connect to Paystack. Please check your connection and try again." }, 502);
+  }
+  let result: { status?: boolean; message?: string; data?: { authorization_url?: string; reference?: string } };
+  try { result = await response.json() as typeof result; }
+  catch { return json({ message: "Paystack returned an empty or invalid response. Please try again shortly." }, 502); }
   if (!response.ok || !result.status || !result.data?.authorization_url || result.data.reference !== reference) {
     return json({ message: "We could not start your payment. Please try again or use bank transfer." }, 502);
   }
