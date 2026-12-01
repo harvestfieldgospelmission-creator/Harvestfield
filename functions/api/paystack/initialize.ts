@@ -10,19 +10,19 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const name = typeof body.name === "string" ? body.name.trim().slice(0, 100) : "";
   const amount = typeof body.amount === "number" ? body.amount : Number(body.amount);
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return json({ message: "Please enter a valid email address." }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ message: "Please enter a valid email address." }, 400);
   if (!Number.isFinite(amount) || amount < 100 || amount > 5000000 || Math.round(amount * 100) !== amount * 100) {
     return json({ message: "Enter an amount between ₦100 and ₦5,000,000 (up to two decimal places)." }, 400);
   }
   const origin = new URL(request.url).origin;
-  const reference = `hf_${crypto.randomUUID().replace(/-/g, "")}`;
+  const reference = \`hf_\${crypto.randomUUID().replace(/-/g, "")}\`;
   const response = await fetch("https://api.paystack.co/transaction/initialize", {
     method: "POST",
-    headers: { Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}`, "Content-Type": "application/json" },
+    headers: { Authorization: \`Bearer \${env.PAYSTACK_SECRET_KEY}\`, "Content-Type": "application/json" },
     body: JSON.stringify({
       email, amount: Math.round(amount * 100), currency: "NGN", reference,
-      callback_url: `${origin}/thank-you`,
-      metadata: { donor_name: name, purpose: "Donation to Harvest Field Gospel Mission International", cancel_action: `${origin}/partner` }
+      callback_url: \`\${origin}/thank-you\`,
+      metadata: { donor_name: name, purpose: "Donation to Harvest Field Gospel Mission International", cancel_action: \`\${origin}/partner\` }
     })
   });
   const result = await response.json() as { status?: boolean; message?: string; data?: { authorization_url?: string; reference?: string } };
