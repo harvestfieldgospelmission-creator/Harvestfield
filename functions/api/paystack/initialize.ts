@@ -15,14 +15,14 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     return json({ message: "Enter an amount between ₦100 and ₦5,000,000 (up to two decimal places)." }, 400);
   }
   const origin = new URL(request.url).origin;
-  const reference = `hf_\${crypto.randomUUID().replace(/-/g, "")}`;
+  const reference = `hf_${crypto.randomUUID().replace(/-/g, "")}`;
   const response = await fetch("https://api.paystack.co/transaction/initialize", {
     method: "POST",
-    headers: { Authorization: `Bearer \${env.PAYSTACK_SECRET_KEY}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${env.PAYSTACK_SECRET_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       email, amount: Math.round(amount * 100), currency: "NGN", reference,
-      callback_url: `\${origin}/thank-you`,
-      metadata: { donor_name: name, purpose: "Donation to Harvest Field Gospel Mission International", cancel_action: `\${origin}/partner` }
+      callback_url: `${origin}/thank-you`,
+      metadata: { donor_name: name, purpose: "Donation to Harvest Field Gospel Mission International", cancel_action: `${origin}/partner` }
     })
   });
   const result = await response.json() as { status?: boolean; message?: string; data?: { authorization_url?: string; reference?: string } };
