@@ -554,7 +554,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'g8',
-    src: '/assets/field/counseling-ministry.jpg',
+    src: '/assets/field/community-gathering-couple.jpeg',
     title: '50th Wedding Anniversary Celebration',
     region: 'Nigeria & Schools',
     location: 'Community Gathering',
@@ -818,7 +818,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
     date: 'June 2026',
     readTime: '3 min read',
     region: 'Global Devotional',
-    coverImage: '/assets/field/counseling-ministry.jpg',
+    coverImage: '/assets/field/jesus-invitation.jpg',
     coverCaption: 'Fig. 5 — A couple celebrates 50 years of marriage at a community gathering.',
     excerpt:
       'Before programs, conferences, or travels, our mission begins with one personal question: Have you met Jesus? He is willing to accept you just as you are.',

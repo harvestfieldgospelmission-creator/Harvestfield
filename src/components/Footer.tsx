@@ -27,8 +27,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               />
             </div>
             <p className="text-sm text-stone-300 leading-relaxed max-w-sm">
-              A fellowship of kingdom-minded believers equipped for rural and foreign missions across
-              Nigeria, Northern Cameroon, Tchad Republic, and Côte d&apos;Ivoire.
+              A fellowship of kingdom-minded believers equipped for rural and foreign missions across Nigeria, and the world!
             </p>
             <p className="flex items-start gap-2 text-xs leading-relaxed text-stone-400">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-harvest-400" aria-hidden="true" />

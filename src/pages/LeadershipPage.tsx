@@ -233,11 +233,12 @@ export const LeadershipPage: React.FC<LeadershipPageProps> = ({ onNavigate }) =>
               key={leader.name}
               className="overflow-hidden rounded-2xl border border-[#d6e0ea] bg-white shadow-sm"
             >
-              <div className="aspect-[4/5] overflow-hidden bg-stone-200">
+              <div className="aspect-square overflow-hidden bg-stone-200 sm:aspect-[4/3]">
                 <SafeImage
                   src={leader.image}
                   alt={leader.alt}
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-cover"
+                  objectPosition="center 25%"
                   fallbackTitle={leader.name}
                 />
               </div>

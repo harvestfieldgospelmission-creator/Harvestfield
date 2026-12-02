@@ -198,27 +198,26 @@ export const AcademyPage: React.FC<AcademyPageProps> = ({ onNavigate }) => {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
-          <div className="max-w-3xl">
+        <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:px-10 lg:py-12">
+          <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-harvest-700">A school being established with care</p>
-            <h2 className="mt-4 font-serif text-3xl font-semibold text-forest-950 sm:text-4xl">What Harvest Field Academy plans to provide</h2>
-            <p className="mt-4 text-base leading-relaxed text-stone-600">
+            <h2 className="mt-3 font-serif text-2xl font-semibold text-forest-950 sm:text-3xl">What Harvest Field Academy plans to provide</h2>
+            <p className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base">
               The Academy is being planned to care for each child’s education, faith, character and wellbeing.
             </p>
           </div>
-          <div className="mt-9 grid gap-5 md:grid-cols-2">
-            {SCHOOL_COMMITMENTS.map(({ icon: Icon, title, description, details }, index) => (
-              <article key={title} className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-harvest-100 text-forest-900">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+          <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {SCHOOL_COMMITMENTS.map(({ icon: Icon, title, description, details }) => (
+              <article key={title} className="rounded-xl border border-stone-200 bg-white p-5">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-harvest-100 text-forest-900">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <p className="mt-5 font-mono text-xs font-bold text-harvest-700">0{index + 1}</p>
-                <h3 className="mt-2 font-serif text-xl font-semibold text-forest-950">{title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-stone-600">{description}</p>
-                <ul className="mt-4 space-y-2">
+                <h3 className="mt-3 font-serif text-lg font-semibold text-forest-950">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-stone-600">{description}</p>
+                <ul className="mt-3 space-y-1.5">
                   {details.map((detail) => (
-                    <li key={detail} className="flex items-start gap-2 text-sm leading-relaxed text-stone-700">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-harvest-700" aria-hidden="true" />
+                    <li key={detail} className="flex items-start gap-2 text-xs leading-relaxed text-stone-700 sm:text-sm">
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-harvest-700" aria-hidden="true" />
                       <span>{detail}</span>
                     </li>
                   ))}
@@ -228,33 +227,33 @@ export const AcademyPage: React.FC<AcademyPageProps> = ({ onNavigate }) => {
           </div>
         </section>
 
-        <section className="bg-forest-950 py-16 text-white sm:py-20">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:px-10">
-            <div>
+        <section className="bg-forest-950 py-10 text-white sm:py-12">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:px-10">
+            <div className="max-w-2xl">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-harvest-300">Rooted in the Word of God</p>
-              <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight sm:text-4xl">Learning to love God and love our neighbours.</h2>
-              <p className="mt-5 leading-relaxed text-stone-200">
-                Jesus Christ will be at the centre of school life. Through Bible classes, morning devotion, weekly chapel, prayer, worship and daily example, children will be encouraged to know Christ and practise His teachings.
+              <h2 className="mt-3 font-serif text-2xl font-semibold leading-tight sm:text-3xl">Learning to love God and love our neighbours.</h2>
+              <p className="mt-3 text-sm leading-relaxed text-stone-200 sm:text-base">
+                Jesus Christ will be at the centre of school life through Bible lessons, prayer, worship and daily example.
               </p>
-              <ul className="mt-6 grid gap-3 text-sm text-stone-100 sm:grid-cols-2">
-                {['Bible stories and the life of Jesus', 'Christian character, morals and values', 'Memory verses and daily devotions', 'Prayer, worship and godly conduct', 'Love for God and our neighbours', 'Discipline, honesty and integrity'].map((item) => (
+              <ul className="mt-4 grid gap-2 text-sm text-stone-100 sm:grid-cols-2">
+                {['Bible stories and daily devotions', 'Christian character and integrity', 'Prayer, worship and godly conduct', 'Love for God and our neighbours'].map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-harvest-300" aria-hidden="true" /> {item}
                   </li>
                 ))}
               </ul>
-              <blockquote className="mt-8 border-l-2 border-harvest-400 pl-5 font-serif text-lg italic leading-relaxed text-harvest-100">
+              <blockquote className="mt-5 border-l-2 border-harvest-400 pl-4 font-serif text-base italic leading-relaxed text-harvest-100">
                 “Train up a child in the way he should go: and when he is old, he will not depart from it.”
-                <cite className="mt-2 block font-sans text-xs not-italic text-stone-300">Proverbs 22:6</cite>
+                <cite className="mt-1 block font-sans text-xs not-italic text-stone-300">Proverbs 22:6</cite>
               </blockquote>
             </div>
-            <figure className="overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-2">
+            <figure className="overflow-hidden rounded-2xl">
               <SafeImage
                 src="/assets/field/school-outreach-students.jpeg"
                 alt="Children taking part in a Harvest Field school outreach."
-                className="aspect-[4/3] w-full rounded-2xl object-cover"
+                className="aspect-[16/10] w-full object-cover"
               />
-              <figcaption className="px-4 py-4 text-sm leading-relaxed text-stone-300">
+              <figcaption className="pt-3 text-xs leading-relaxed text-stone-300 sm:text-sm">
                 We want every child to be seen, valued, supported and given the opportunity to learn.
               </figcaption>
             </figure>

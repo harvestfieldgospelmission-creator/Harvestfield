@@ -98,6 +98,8 @@ const translations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
     'A Gospel Mission to the Nations': 'Une mission évangélique pour les nations',
     'Taking the Gospel to the nations. Bringing hope to every generation.':
       'Porter l’Évangile aux nations. Apporter l’espérance à chaque génération.',
+    "We're Ready !! Are Ready?": 'Nous sommes prêts !! Êtes-vous prêts ?',
+    'Bringing hope to every generation.': 'Apporter l’espérance à chaque génération.',
     'From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.':
       'Des communautés rurales aux champs missionnaires transfrontaliers, Harvest Field Gospel Mission International équipe les croyants pour annoncer Christ, servir les populations et fortifier les communautés locales.',
     Explore: 'Découvrir',
@@ -415,8 +417,8 @@ const translations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
     'Copy failed': 'Échec de la copie',
     Recommended: 'Recommandé',
     Copy: 'Copier',
-    'A fellowship of kingdom-minded believers equipped for rural and foreign missions across Nigeria, Northern Cameroon, Tchad Republic, and Côte d’Ivoire.':
-      'Une communauté de croyants engagés pour le Royaume, formés aux missions rurales et internationales au Nigeria, dans le nord du Cameroun, au Tchad et en Côte d’Ivoire.',
+    'A fellowship of kingdom-minded believers equipped for rural and foreign missions across Nigeria, and the world!':
+      'Une communauté de croyants engagés pour le Royaume, formés aux missions rurales et internationales au Nigeria et dans le monde entier !',
     'Linde-Massa, Northern Cameroon': 'Linde-Massa, nord du Cameroun',
     'Tchad Republic Missions': 'Missions en République du Tchad',
     "Les Porteurs de Gloire · Côte d'Ivoire": "Les Porteurs de Gloire · Côte d'Ivoire",
@@ -736,6 +738,8 @@ const translations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
     'A Gospel Mission to the Nations': 'Una misión evangélica para las naciones',
     'Taking the Gospel to the nations. Bringing hope to every generation.':
       'Llevamos el Evangelio a las naciones y esperanza a cada generación.',
+    "We're Ready !! Are Ready?": '¡Estamos listos! ¿Estás listo?',
+    'Bringing hope to every generation.': 'Llevando esperanza a cada generación.',
     'From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.':
       'Desde comunidades rurales hasta campos misioneros transfronterizos, Harvest Field Gospel Mission International capacita a creyentes para compartir a Cristo, servir a las personas y fortalecer las comunidades.',
     Explore: 'Explorar',
@@ -1052,8 +1056,8 @@ const translations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
     'Copy failed': 'Error al copiar',
     Recommended: 'Recomendada',
     Copy: 'Copiar',
-    'A fellowship of kingdom-minded believers equipped for rural and foreign missions across Nigeria, Northern Cameroon, Tchad Republic, and Côte d’Ivoire.':
-      'Una comunidad de creyentes comprometidos con el Reino y preparados para misiones rurales e internacionales en Nigeria, el norte de Camerún, Chad y Costa de Marfil.',
+    'A fellowship of kingdom-minded believers equipped for rural and foreign missions across Nigeria, and the world!':
+      'Una comunidad de creyentes comprometidos con el Reino y preparados para misiones rurales e internacionales en Nigeria y en todo el mundo.',
     'Linde-Massa, Northern Cameroon': 'Linde-Massa, norte de Camerún',
     'Tchad Republic Missions': 'Misiones en la República del Chad',
     "Les Porteurs de Gloire · Côte d'Ivoire": "Les Porteurs de Gloire · Costa de Marfil",
@@ -1323,7 +1327,7 @@ const semanticResources = {
     'nav.contact': 'Contact Us', 'nav.support': 'Support the Mission', 'nav.explore': 'Explore the Mission',
     'nav.exploreHint': 'Find a page or get involved', 'nav.close': 'Close navigation', 'nav.open': 'Open navigation menu',
     'nav.selectLanguage': 'Select language', 'nav.supportShort': 'Support Mission', 'nav.give': 'Give',
-    'footer.label': 'Site footer', 'footer.description': 'A fellowship of kingdom-minded believers equipped for rural and foreign missions across Nigeria, Northern Cameroon, Tchad Republic, and Côte d’Ivoire.',
+    'footer.label': 'Site footer', 'footer.description': 'A fellowship of kingdom-minded believers equipped for rural and foreign missions across Nigeria, and the world!',
     'footer.quickLinks': 'Quick Links', 'footer.about': 'About Us', 'footer.academy': 'Academy',
     'footer.impact': 'Impact & Stories', 'footer.prayer': 'Prayer Request', 'footer.leadership': 'Leadership',
     'footer.gallery': 'Gallery', 'footer.journal': 'Blog', 'footer.join': 'Join Us', 'footer.partner': 'Partner',
@@ -1366,7 +1370,7 @@ const semanticResources = {
     'nav.contact': 'Nous contacter', 'nav.support': 'Soutenir la mission', 'nav.explore': 'Découvrir la mission',
     'nav.exploreHint': 'Choisissez une page ou engagez-vous', 'nav.close': 'Fermer la navigation', 'nav.open': 'Ouvrir le menu de navigation',
     'nav.selectLanguage': 'Choisir la langue', 'nav.supportShort': 'Soutenir la mission', 'nav.give': 'Donner',
-    'footer.label': 'Pied de page du site', 'footer.description': 'Une communauté de croyants animés par le Royaume et préparés pour les missions rurales et internationales au Nigeria, dans le nord du Cameroun, en République du Tchad et en Côte d’Ivoire.',
+    'footer.label': 'Pied de page du site', 'footer.description': 'Une communauté de croyants animés par le Royaume et préparés pour les missions rurales et internationales au Nigeria et dans le monde entier !',
     'Explore the ministry': 'Explorer le ministère',
     '+234 ... or email': '+234 ... ou e-mail',
     'footer.quickLinks': 'Liens rapides', 'footer.about': 'À propos', 'footer.academy': 'Académie',
@@ -1432,7 +1436,7 @@ const semanticResources = {
     'nav.contact': 'Contáctanos', 'nav.support': 'Apoya la misión', 'nav.explore': 'Explora la misión',
     'nav.exploreHint': 'Encuentra una página o participa', 'nav.close': 'Cerrar navegación', 'nav.open': 'Abrir menú de navegación',
     'nav.selectLanguage': 'Seleccionar idioma', 'nav.supportShort': 'Apoyar la misión', 'nav.give': 'Dar',
-    'footer.label': 'Pie de página del sitio', 'footer.description': 'Una comunidad de creyentes comprometidos con el Reino y preparados para misiones rurales e internacionales en Nigeria, el norte de Camerún, la República del Chad y Costa de Marfil.',
+    'footer.label': 'Pie de página del sitio', 'footer.description': 'Una comunidad de creyentes comprometidos con el Reino y preparados para misiones rurales e internacionales en Nigeria y en todo el mundo.',
     'Explore the ministry': 'Explorar el ministerio',
     '+234 ... or email': '+234 ... o correo electrónico',
     'footer.quickLinks': 'Enlaces rápidos', 'footer.about': 'Sobre nosotros', 'footer.academy': 'Academia',

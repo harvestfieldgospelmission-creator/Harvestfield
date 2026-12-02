@@ -38,6 +38,7 @@ const HERO_SPOTS = [
     id: 'students-conference-auditorium',
     photoId: 'g31',
     label: 'Students Coming for Students Conference',
+    heading: 'Taking the Gospel to the nations. Bringing hope to every generation.',
     image: '/assets/replacement-photos/WhatsApp Image 2026-11-16 at 5.46.53 PM.jpeg',
     location: 'Harvest Field Student Conference',
     caption: 'Students arriving for the Students’ Conference.',
@@ -46,6 +47,7 @@ const HERO_SPOTS = [
     id: 'community-support',
     photoId: 'g32',
     label: 'Community Support',
+    heading: "We're Ready !! Are Ready?",
     image: '/assets/replacement-photos/WhatsApp Image 2026-11-16 at 5.01.52 PM.jpeg',
     location: 'Harvest Field Community Outreach',
     caption: 'Mission representatives present food items and drinking water for community support.',
@@ -54,6 +56,7 @@ const HERO_SPOTS = [
     id: 'students-conference',
     photoId: 'g33',
     label: 'Students Coming for Students Conference',
+    heading: 'Bringing hope to every generation.',
     image: '/assets/replacement-photos/WhatsApp Image 2026-11-16 at 5.46.14 PM.jpeg',
     location: 'Harvest Field Student Conference',
     caption: 'Students come together for the Students Conference.',
@@ -147,7 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     <div>
       {/* Cinematic mission welcome — uses the ministry's own field photographs */}
       <section
-        className="relative isolate min-h-[440px] overflow-hidden bg-forest-950 sm:min-h-[590px] lg:min-h-[650px]"
+        className="relative isolate min-h-[70svh] overflow-hidden bg-forest-950"
         onMouseEnter={() => setHeroHovered(true)}
         onMouseLeave={() => setHeroHovered(false)}
         role="region"
@@ -169,14 +172,17 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,24,15,0.82)_0%,rgba(5,24,15,0.56)_48%,rgba(5,24,15,0.08)_100%),linear-gradient(0deg,rgba(5,24,15,0.22),transparent_55%)]" />
         </div>
 
-        <div className="relative z-10 mx-auto flex min-h-[440px] max-w-7xl items-center px-5 py-12 sm:min-h-[590px] sm:px-8 sm:py-16 lg:min-h-[650px] lg:px-10">
-          <div className="max-w-3xl space-y-5 sm:space-y-7 text-white">
+        <div className="relative z-10 mx-auto flex min-h-[70svh] max-w-7xl items-center px-5 py-4 sm:px-8 sm:py-6 lg:px-10">
+          <div className="max-w-3xl space-y-4 text-white sm:space-y-5">
             <p className="inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-harvest-400">
               <span className="h-px w-9 bg-harvest-400" />
               A Gospel Mission to the Nations
             </p>
-            <h1 className="max-w-3xl font-serif text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-7xl">
-              Taking the Gospel to the nations. Bringing hope to every generation.
+            <h1
+              key={heroSpot.id}
+              className="hf-hero-heading max-w-2xl font-serif text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl lg:text-6xl"
+            >
+              {heroSpot.heading}
             </h1>
             <p className="hidden max-w-2xl text-sm leading-relaxed text-stone-200 sm:block sm:text-base lg:text-xl">
               From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.
@@ -246,71 +252,71 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      <section aria-label="Explore Harvest Field" className="bg-[#f1f5f9] py-10 sm:py-14">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-          <article className="flex min-h-[17rem] flex-col rounded-3xl border border-[#d6e0ea] bg-white p-6">
-            <span className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#07386b] text-white">
-              <BookOpen className="h-7 w-7" aria-hidden="true" />
+      <section aria-label="Explore Harvest Field" className="bg-[#f1f5f9] py-8 sm:py-10">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+          <article className="flex min-h-[15rem] flex-col rounded-2xl border border-[#d6e0ea] bg-white p-5">
+            <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#07386b] text-white">
+              <BookOpen className="h-6 w-6" aria-hidden="true" />
             </span>
             <h2 className="text-xl font-semibold leading-tight text-[#07386b]">Explore our mission</h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Discover how we share the Gospel, equip believers, and serve communities.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('mission')}
-              className="mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-left font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800"
+              className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-left text-sm font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800"
             >
               See our mission <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
 
-          <article className="flex min-h-[17rem] flex-col rounded-3xl border border-[#008064] bg-white p-6 shadow-[0_16px_40px_rgba(7,56,107,0.08)]">
-            <span className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#399c87] text-white">
-              <Heart className="h-7 w-7" aria-hidden="true" />
+          <article className="flex min-h-[15rem] flex-col rounded-2xl border border-[#008064] bg-white p-5 shadow-[0_16px_40px_rgba(7,56,107,0.08)]">
+            <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#399c87] text-white">
+              <Heart className="h-6 w-6" aria-hidden="true" />
             </span>
             <h2 className="text-xl font-semibold leading-tight text-[#07386b]">Give to the mission</h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Help carry the Gospel and practical care to people in our mission fields.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('partner')}
-              className="mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-left font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800"
+              className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-left text-sm font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800"
             >
               Give now <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
 
-          <article className="flex min-h-[17rem] flex-col rounded-3xl border border-[#d6e0ea] bg-white p-6">
-            <span className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#07386b] text-white">
-              <Newspaper className="h-7 w-7" aria-hidden="true" />
+          <article className="flex min-h-[15rem] flex-col rounded-2xl border border-[#d6e0ea] bg-white p-5">
+            <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#07386b] text-white">
+              <Newspaper className="h-6 w-6" aria-hidden="true" />
             </span>
             <h2 className="text-xl font-semibold leading-tight text-[#07386b]">Stories from the field</h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Read reports and reflections from our outreach and discipleship work.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('journal')}
-              className="mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-left font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800"
+              className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-left text-sm font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800"
             >
               Read stories <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
 
-          <article className="flex min-h-[17rem] flex-col rounded-3xl border border-[#d6e0ea] bg-white p-6">
-            <span className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0d4f86] text-white">
-              <HandHeart className="h-7 w-7" aria-hidden="true" />
+          <article className="flex min-h-[15rem] flex-col rounded-2xl border border-[#d6e0ea] bg-white p-5">
+            <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#0d4f86] text-white">
+              <HandHeart className="h-6 w-6" aria-hidden="true" />
             </span>
             <h2 className="text-xl font-semibold leading-tight text-[#07386b]">Pray with us</h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Share a request or stand with our mission workers and communities in prayer.
             </p>
             <button
               type="button"
               onClick={() => onNavigate('prayer')}
-              className="mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-left font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800"
+              className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-left text-sm font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800"
             >
               Send a prayer request <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -319,11 +325,11 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 1. Split Editorial Hero */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 lg:pt-14 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 lg:pt-10 lg:pb-10">
+        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left Typography Column */}
-          <div className="lg:col-span-7 flex flex-col justify-between space-y-8">
-            <div className="space-y-6">
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
               <p className="text-xs sm:text-sm font-medium text-stone-600 tracking-wide">
                 Omoku, Rivers State, Nigeria <span aria-hidden="true">·</span> Rural &amp; Foreign Missions
               </p>
@@ -345,7 +351,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => onOpenPhoto(heroSpot.photoId)}
-              className="group relative block aspect-[4/3] min-h-[280px] w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800 sm:min-h-[340px] lg:max-h-[480px] lg:min-h-0"
+              className="group relative block aspect-[4/3] min-h-[240px] w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800 sm:min-h-[280px] lg:max-h-[400px] lg:min-h-0"
               aria-label={t('Open {{location}} photograph in gallery', { location: heroSpot.location })}
             >
               <SafeImage
@@ -372,9 +378,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 3. What We Do — Core Mandates Showcase */}
-      <section className="py-12 lg:py-14 border-t border-stone-200/80 bg-limestone/45">
+      <section className="border-t border-stone-200/80 bg-limestone/45 py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="space-y-2 max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-widest text-harvest-600">
                 What We Do
@@ -488,8 +494,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 4. Field Galleries Preview */}
-      <section className="py-12 lg:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-widest text-harvest-600">
               Visual Witness
@@ -508,13 +514,13 @@ export const HomePage: React.FC<HomePageProps> = ({
           </button>
         </div>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {previewGallery.map((photo) => (
             <button
               key={photo.id}
               type="button"
               onClick={() => onOpenPhoto(photo.id)}
-              className="group text-left bg-white border border-[#d6e0ea] rounded-3xl overflow-hidden shadow-sm transition-shadow duration-200 hover:shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800"
+              className="group text-left bg-white border border-[#d6e0ea] rounded-2xl overflow-hidden shadow-sm transition-shadow duration-200 hover:shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800"
             >
               <div className="relative aspect-[4/3] w-full bg-stone-200 overflow-hidden">
                 <SafeImage
@@ -528,7 +534,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </span>
                 </div>
               </div>
-              <div className="p-4 space-y-1">
+              <div className="p-3 space-y-1">
                 <p className="text-xs text-stone-500">
                   {photo.region} <span aria-hidden="true">·</span> {photo.program}
                 </p>
@@ -542,9 +548,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 5. Mission Journal / Editorial Dispatches Preview */}
-      <section className="border-t border-[#d6e0ea] bg-[#f1f5f9] py-12 lg:py-14">
+      <section className="border-t border-[#d6e0ea] bg-[#f1f5f9] py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#008064]">
                 From the Blog
@@ -567,11 +573,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             </a>
           </div>
 
-          <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[featuredPost, ...secondaryPosts].map((post) => (
               <article
                 key={post.id}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#d6e0ea] bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#d6e0ea] bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg"
               >
                 <a
                   href={getPagePath('journal', post.slug)}
@@ -585,7 +591,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </a>
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
                     <span className="font-bold uppercase tracking-[0.12em] text-[#008064]">
                       {post.date}
@@ -595,7 +601,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <span aria-hidden="true">·</span>
                     <span>{post.readTime}</span>
                   </div>
-                  <h3 className="mt-4 line-clamp-2 font-serif text-xl font-semibold leading-snug text-[#07386b]">
+                  <h3 className="mt-3 line-clamp-2 font-serif text-lg font-semibold leading-snug text-[#07386b]">
                     <a
                       href={getPagePath('journal', post.slug)}
                       onClick={(event) => handleArticleLink(event, post.slug)}
@@ -604,13 +610,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                       {post.title}
                     </a>
                   </h3>
-                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
                     {post.excerpt}
                   </p>
                   <a
                     href={getPagePath('journal', post.slug)}
                     onClick={(event) => handleArticleLink(event, post.slug)}
-                    className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-bold text-[#c9183e] transition-colors hover:text-[#a31333]"
+                    className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold text-[#c9183e] transition-colors hover:text-[#a31333]"
                   >
                     <span>Read more</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -623,9 +629,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 6. Gospel Invitation & Interactive Prayer Card */}
-      <section className="py-12 lg:py-14 bg-forest-950 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-6 space-y-5">
+      <section className="bg-forest-950 py-8 text-white lg:py-10">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+          <div className="space-y-4 lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-widest text-harvest-400">
               An Open Invitation
             </p>
@@ -647,9 +653,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-6 bg-white text-stone-900 rounded-2xl p-6 sm:p-8 border border-stone-200">
+          <div className="rounded-2xl border border-stone-200 bg-white p-5 text-stone-900 sm:p-6 lg:col-span-6">
             {prayerSent ? (
-              <div className="py-8 text-center space-y-4">
+              <div className="space-y-3 py-6 text-center">
                 <CheckCircle2 className="w-10 h-10 text-forest-900 mx-auto" />
                 <h3 className="font-serif text-2xl font-semibold text-forest-950">
                   Your email request is ready.
@@ -666,7 +672,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </button>
               </div>
             ) : (
-              <form onSubmit={handlePrayerSubmit} className="space-y-4">
+              <form onSubmit={handlePrayerSubmit} className="space-y-3">
                 <div className="flex flex-wrap gap-2">
                   {(['Salvation Decision', 'Prayer Request', 'Mission Inquiry'] as const).map(
                     (type) => (
@@ -690,7 +696,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className={`grid transition-all duration-500 ease-in-out ${prayerType ? 'grid-rows-[1fr] opacity-100 mt-2' : 'grid-rows-[0fr] opacity-0 mt-0 pointer-events-none'}`}
                   aria-hidden={!prayerType}
                 >
-                  <div className="overflow-hidden space-y-4">
+                  <div className="overflow-hidden space-y-3">
                     {prayerType && (
                       <>
                         <p className="text-xs font-semibold text-forest-900">{prayerType === 'Salvation Decision' ? 'We would be honoured to walk with you as you begin following Jesus.' : prayerType === 'Prayer Request' ? 'Share what is on your heart. Our team will be glad to pray with you.' : 'Tell us how you would like to connect with the mission.'}</p>
@@ -718,8 +724,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Support mission feature before the site footer */}
-      <section className="border-t border-stone-200/80 bg-white py-12 lg:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="border-t border-stone-200/80 bg-white py-8 lg:py-10">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SupportMissionFeature
             onGiveClick={() => onNavigate('partner')}
             onContactClick={() => onNavigate('contact')}
