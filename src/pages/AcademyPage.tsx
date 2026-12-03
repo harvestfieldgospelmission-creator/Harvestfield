@@ -88,14 +88,7 @@ export const AcademyPage: React.FC<AcademyPageProps> = ({ onNavigate }) => {
     <LocalizedContent>
       <main className="bg-[#fbfaf6] text-stone-800">
         <section className="relative isolate overflow-hidden bg-forest-950 text-white">
-          <div className="absolute inset-0" aria-hidden="true">
-            <SafeImage
-              src="/assets/field/school-outreach-students.jpeg"
-              alt=""
-              className="h-full w-full object-cover opacity-35"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/90 to-forest-950/45" />
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-br from-forest-950 via-forest-950 to-[#0d4f86]" aria-hidden="true" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-10 lg:py-24">
             <div className="max-w-3xl">
               <p className="inline-flex items-center gap-2 rounded-full border border-harvest-400/50 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-harvest-300">
@@ -131,14 +124,14 @@ export const AcademyPage: React.FC<AcademyPageProps> = ({ onNavigate }) => {
             <div className="mx-auto w-full max-w-md">
               <div className="overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-2 shadow-2xl backdrop-blur-sm">
                 <SafeImage
-                  src="/assets/field/school-outreach-assembly.jpeg"
-                  alt="Children gathered during a Harvest Field school outreach."
-                  className="aspect-[4/3] w-full rounded-2xl object-cover"
+                  src="/assets/academy/academy-campus.jpeg"
+                  alt="Illustrative concept rendering of the proposed Harvest Field Academy campus in Omoku."
+                  className="aspect-[16/10] w-full rounded-2xl bg-white object-cover"
                 />
                 <div className="p-5 sm:p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-harvest-300">Our school vision</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-harvest-300">An illustrative school vision</p>
                   <p className="mt-2 font-serif text-2xl font-semibold leading-snug text-white">
-                    Every child learns, loves God, and shines.
+                    A Christ-centred place for children to learn and thrive.
                   </p>
                 </div>
               </div>
@@ -198,6 +191,67 @@ export const AcademyPage: React.FC<AcademyPageProps> = ({ onNavigate }) => {
           </div>
         </section>
 
+        <section className="bg-[#fbfaf6] py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-harvest-700">Our vision for school life</p>
+              <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight text-forest-950 sm:text-4xl">
+                Every child deserves a place to learn and belong.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base">
+                These concepts show the mission’s hope for a welcoming school rooted in faith, learning, dignity and a shared sense of community.
+              </p>
+            </div>
+            <div className="mt-8 grid items-start gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+              <figure className="overflow-hidden rounded-2xl border border-stone-200 bg-white p-3 shadow-sm">
+                <SafeImage
+                  src="/assets/academy/academy-vision-poster.jpeg"
+                  alt="Harvest Field Academy vision and partnership poster."
+                  className="aspect-square w-full object-contain"
+                />
+                <figcaption className="px-2 pb-2 pt-3">
+                  <h3 className="font-serif text-xl font-semibold text-forest-950">A mission worth building together</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-stone-600">
+                    The Academy is being developed to give children access to education, faith and a hopeful future.
+                  </p>
+                </figcaption>
+              </figure>
+              <div>
+                <h3 className="font-serif text-2xl font-semibold text-forest-950">Designed for learning, sport and school life</h3>
+                <p className="mt-2 text-sm leading-relaxed text-stone-600">
+                  The proposed uniforms reflect the confidence, comfort and belonging the Academy hopes to nurture in every student.
+                </p>
+                <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                  <figure className="overflow-hidden rounded-xl border border-stone-200 bg-white p-2">
+                    <SafeImage
+                      src="/assets/academy/academy-formal-uniforms.jpeg"
+                      alt="Illustration of the proposed Harvest Field Academy formal uniforms for students."
+                      className="aspect-square w-full object-contain"
+                    />
+                    <figcaption className="px-1 pb-1 pt-2 text-sm font-semibold text-forest-950">Formal uniform</figcaption>
+                  </figure>
+                  <figure className="overflow-hidden rounded-xl border border-stone-200 bg-white p-2">
+                    <SafeImage
+                      src="/assets/academy/academy-sportswear.jpeg"
+                      alt="Illustration of proposed Harvest Field Academy sports uniforms for boys and girls."
+                      className="aspect-square w-full object-contain"
+                    />
+                    <figcaption className="px-1 pb-1 pt-2 text-sm font-semibold text-forest-950">Sportswear</figcaption>
+                  </figure>
+                  <figure className="overflow-hidden rounded-xl border border-stone-200 bg-white p-2">
+                    <SafeImage
+                      src="/assets/academy/academy-hostel-wear.jpeg"
+                      alt="Illustration of proposed Harvest Field Academy hostel wear."
+                      className="aspect-square w-full object-contain"
+                    />
+                    <figcaption className="px-1 pb-1 pt-2 text-sm font-semibold text-forest-950">Hostel wear</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:px-10 lg:py-12">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-harvest-700">A school being established with care</p>
@@ -247,16 +301,20 @@ export const AcademyPage: React.FC<AcademyPageProps> = ({ onNavigate }) => {
                 <cite className="mt-1 block font-sans text-xs not-italic text-stone-300">Proverbs 22:6</cite>
               </blockquote>
             </div>
-            <figure className="overflow-hidden rounded-2xl">
-              <SafeImage
-                src="/assets/field/school-outreach-students.jpeg"
-                alt="Children taking part in a Harvest Field school outreach."
-                className="aspect-[16/10] w-full object-cover"
-              />
-              <figcaption className="pt-3 text-xs leading-relaxed text-stone-300 sm:text-sm">
-                We want every child to be seen, valued, supported and given the opportunity to learn.
-              </figcaption>
-            </figure>
+            <div className="grid gap-4 rounded-2xl border border-white/15 bg-white/5 p-5 sm:grid-cols-3 lg:grid-cols-1">
+              <div className="flex items-start gap-3">
+                <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-harvest-300" aria-hidden="true" />
+                <p className="text-sm leading-relaxed text-stone-100">Quality learning that helps every child grow in knowledge and confidence.</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <Heart className="mt-0.5 h-5 w-5 shrink-0 text-harvest-300" aria-hidden="true" />
+                <p className="text-sm leading-relaxed text-stone-100">Care that nurtures faith, character, wellbeing and compassion.</p>
+              </div>
+              <div className="flex items-start gap-3">
+                <Users className="mt-0.5 h-5 w-5 shrink-0 text-harvest-300" aria-hidden="true" />
+                <p className="text-sm leading-relaxed text-stone-100">A welcoming school community where children are seen and supported.</p>
+              </div>
+            </div>
           </div>
         </section>
 

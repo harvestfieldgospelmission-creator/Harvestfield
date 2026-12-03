@@ -335,176 +335,171 @@ export const JournalPage: React.FC<JournalPageProps> = ({
       post.category.toLowerCase().includes(q);
     return matchesCategory && matchesQuery;
   });
+  const [leadPost, ...latestPosts] = filteredPosts;
 
   return (
     <LocalizedContent>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-12">
-      {/* Editorial masthead, search and category navigation */}
-      <div className="space-y-6 pb-8 border-b border-stone-200">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-2 max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[.22em] text-harvest-700">
-              Stories from the Mission Field · Faith in Action
+      <section className="min-h-[calc(100vh-4.1rem)] bg-white">
+        <div className="mx-auto max-w-3xl px-0 pb-8 sm:px-6 sm:pt-8 lg:px-8">
+          <header className="mx-3 mb-4 border-b border-stone-200 pb-3 sm:mx-0 sm:mb-5">
+            <p className="text-[9px] font-bold uppercase tracking-[.18em] text-harvest-700">
+              Harvest Field · Journal
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-forest-950">
-              Stories that <span className="text-harvest-700">carry hope.</span>
-            </h1>
-            <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-              Read firsthand mission stories, field reports, youth outreach, discipleship reflections and devotionals from Harvest Field Gospel Mission across Africa.
-            </p>
-          </div>
-
-          <div className="relative w-full lg:w-72">
-            <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search articles or fields..."
-              aria-label="Search blog articles"
-              className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest-800"
-            />
-          </div>
-        </div>
-
-        <div
-          className="flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto p-1 bg-stone-100 rounded-xl w-fit"
-          role="tablist"
-          aria-label="Filter blog articles"
-        >
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={activeCategory === cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
-                activeCategory === cat
-                  ? 'bg-white text-forest-950 shadow-sm'
-                  : 'text-stone-700 hover:text-stone-950'
-              }`}
-            >
-              {cat === 'Saved' ? `Saved (${savedIds.length})` : cat}
-            </button>
-          ))}
-        </div>
-      </div>
-      {postsError && (
-        <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">We could not refresh the latest blog articles just now. Please try again shortly.</p>
-      )}
-      {shareNotice && (
-        <p className="text-sm text-forest-800" role="status" aria-live="polite">
-          {shareNotice}
-        </p>
-      )}
-
-      {/* Empty State */}
-      {filteredPosts.length === 0 ? (
-        <div className="bg-white border border-stone-200 rounded-2xl p-12 text-center space-y-4">
-          <h2 className="font-serif text-2xl font-semibold text-forest-950">
-            No stories found
-          </h2>
-          <p className="text-sm text-stone-600 max-w-md mx-auto">
-            {activeCategory === 'Saved'
-              ? 'You have not saved any dispatches yet. Open any article to bookmark it for later reading.'
-              : 'Try clearing your search filter or switching to All Articles.'}
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveCategory('All');
-              setSearchQuery('');
-            }}
-            className="px-4 py-2 text-xs font-semibold text-white bg-forest-900 rounded-lg cursor-pointer"
-          >
-            Reset Filters
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredPosts.map((post) => (
-            <article
-              key={post.id}
-              className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#d6e0ea] bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg"
-            >
-              <a
-                href={getPagePath('journal', post.slug)}
-                onClick={(event) => handleArticleLink(event, post.slug)}
-                className="block aspect-[16/9] w-full overflow-hidden bg-stone-200"
-                aria-label={t('Read {{title}}', { title: post.title })}
-              >
-                <SafeImage
-                  src={post.coverImage}
-                  alt={post.title}
-                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                />
-              </a>
-              <div className="flex flex-1 flex-col p-5 sm:p-6">
-                {post.featured && (
-                  <span className="mb-3 inline-flex w-fit rounded-full bg-harvest-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[.18em] text-harvest-800">
-                    Featured story
-                  </span>
-                )}
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500">
-                  <span className="font-bold uppercase tracking-wide text-harvest-600">
-                    {post.date}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{post.category}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{post.readTime}</span>
-                </div>
-                <h2 className="mt-4 line-clamp-2 font-serif text-xl font-semibold leading-snug text-forest-950">
-                  <a
-                    href={getPagePath('journal', post.slug)}
-                    onClick={(event) => handleArticleLink(event, post.slug)}
-                    className="transition-colors hover:text-forest-800"
-                  >
-                    {post.title}
-                  </a>
-                </h2>
-                <p className="mt-3 line-clamp-4 flex-1 text-sm leading-relaxed text-stone-600">
-                  {post.excerpt}
+            <div className="mt-1 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h1 className="font-serif text-2xl font-semibold leading-tight tracking-tight text-forest-950 sm:text-3xl">
+                  Stories from the field
+                </h1>
+                <p className="mt-1 text-xs leading-relaxed text-stone-600 sm:text-sm">
+                  News and stories from Harvest Field Gospel Mission.
                 </p>
-                <p className="mt-3 text-xs font-medium text-stone-500">By {post.author}</p>
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-4">
-                  <a
-                    href={getPagePath('journal', post.slug)}
-                    onClick={(event) => handleArticleLink(event, post.slug)}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-harvest-500 transition-colors hover:text-harvest-700"
-                  >
-                    Read more <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => void shareArticle(post)}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full text-stone-600 transition-colors hover:bg-stone-100 hover:text-forest-900"
-                      aria-label={t('Share {{title}}', { title: post.title })}
-                    >
-                      <Share2 className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => toggleSave(post.id)}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full text-stone-600 transition-colors hover:bg-stone-100 hover:text-forest-900"
-                      aria-label={savedIds.includes(post.id) ? 'Remove bookmark' : 'Bookmark article'}
-                    >
-                      <Bookmark
-                        className={`h-4 w-4 ${
-                          savedIds.includes(post.id) ? 'fill-forest-900 text-forest-900' : ''
-                        }`}
-                      />
-                    </button>
-                  </div>
-                </div>
               </div>
-            </article>
-          ))}
+              <div className="relative w-full sm:max-w-[15rem]">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search stories..."
+                  aria-label="Search blog articles"
+                  className="w-full rounded-full border border-stone-300 bg-white py-2 pl-10 pr-4 text-xs focus:outline-none focus:ring-2 focus:ring-forest-800"
+                />
+              </div>
+            </div>
+            <div
+              className="mt-3 flex max-w-full flex-nowrap items-center gap-4 overflow-x-auto"
+              role="tablist"
+              aria-label="Filter blog articles"
+            >
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCategory === cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`shrink-0 border-b-2 px-0.5 pb-2 text-[10px] font-semibold transition-colors ${
+                    activeCategory === cat
+                      ? 'border-harvest-600 text-forest-950'
+                      : 'border-transparent text-stone-500 hover:text-forest-900'
+                  }`}
+                >
+                  {cat === 'Saved' ? `Saved (${savedIds.length})` : cat}
+                </button>
+              ))}
+            </div>
+          </header>
+
+          {postsError && (
+            <p className="mx-2 mb-2 mt-1 text-[10px] text-stone-500 sm:mx-0" role="status">
+              We could not refresh the latest blog articles just now. Please try again shortly.
+            </p>
+          )}
+          {shareNotice && (
+            <p className="mx-3 mb-3 mt-2 text-xs text-forest-800 sm:mx-0" role="status" aria-live="polite">
+              {shareNotice}
+            </p>
+          )}
+
+          {!leadPost ? (
+            <div className="px-4 py-12 text-center">
+              <h2 className="font-serif text-2xl font-semibold text-forest-950">No stories found</h2>
+              <p className="mx-auto mt-3 max-w-md text-sm text-stone-600">
+                {activeCategory === 'Saved'
+                  ? 'You have not saved any stories yet. Open an article to bookmark it for later.'
+                  : 'Try clearing your search or choosing another category.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveCategory('All');
+                  setSearchQuery('');
+                }}
+                className="mt-5 rounded-full bg-forest-900 px-5 py-2.5 text-xs font-semibold text-white"
+              >
+                Reset filters
+              </button>
+            </div>
+          ) : (
+            <>
+              <article className="border-b border-stone-200">
+                <a
+                  href={getPagePath('journal', leadPost.slug)}
+                  onClick={(event) => handleArticleLink(event, leadPost.slug)}
+                  className="group block overflow-hidden bg-stone-100"
+                  aria-label={t('Read {{title}}', { title: leadPost.title })}
+                >
+                  <div className="aspect-[2.08/1]">
+                    <SafeImage
+                      src={leadPost.coverImage}
+                      alt={leadPost.title}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
+                  </div>
+                </a>
+                <div className="px-2 pb-4 pt-3 sm:px-0 sm:pb-6">
+                  <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#bd5200]">
+                    {leadPost.category} <span className="px-1 text-stone-400">·</span> {leadPost.date}
+                  </p>
+                  <h2
+                    className="mt-1 font-serif text-[19px] font-semibold leading-[1.22] text-stone-950 sm:text-2xl"
+                    style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+                  >
+                    <a
+                      href={getPagePath('journal', leadPost.slug)}
+                      onClick={(event) => handleArticleLink(event, leadPost.slug)}
+                      className="transition-colors hover:text-forest-800"
+                    >
+                      {leadPost.title}
+                    </a>
+                  </h2>
+                </div>
+              </article>
+
+              {latestPosts.length > 0 && (
+                <section aria-label="More stories">
+                  <div className="divide-y divide-stone-200 border-b border-stone-200">
+                    {latestPosts.map((post) => (
+                      <article key={post.id} className="flex gap-2.5 px-2 py-3 sm:gap-4 sm:px-0 sm:py-4">
+                        <a
+                          href={getPagePath('journal', post.slug)}
+                          onClick={(event) => handleArticleLink(event, post.slug)}
+                          className="h-14 w-14 shrink-0 overflow-hidden bg-stone-100 sm:h-20 sm:w-20"
+                          aria-label={t('Read {{title}}', { title: post.title })}
+                        >
+                          <SafeImage
+                            src={post.coverImage}
+                            alt={post.title}
+                            className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                          />
+                        </a>
+                        <div className="flex min-w-0 flex-1 flex-col justify-center py-0.5">
+                          <p className="text-[9px] font-bold uppercase tracking-[.13em] text-[#bd5200]">
+                            {post.category}
+                          </p>
+                          <h3
+                            className="mt-0.5 font-serif text-[14px] font-semibold leading-[1.2] text-stone-950 sm:text-base"
+                            style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
+                          >
+                            <a
+                              href={getPagePath('journal', post.slug)}
+                              onClick={(event) => handleArticleLink(event, post.slug)}
+                              className="transition-colors hover:text-forest-800"
+                            >
+                              {post.title}
+                            </a>
+                          </h3>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </>
+          )}
+
         </div>
-      )}
-    </div>
+      </section>
     </LocalizedContent>
   );
 };
