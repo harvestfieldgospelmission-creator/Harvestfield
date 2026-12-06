@@ -859,6 +859,47 @@ export const JOURNAL_POSTS: JournalPost[] = [
       heading: 'A Practical Distinction',
       detail: 'Email Sending delivers messages from an application. Email Routing handles messages arriving at your domain. A website contact form may use both, depending on how the organisation wants to receive and send email.'
     },
+  },,
+
+  {
+    id: 'kingdom-advancement-14',
+    slug: 'kingdom-advancement-14-nets-for-men',
+    category: 'Devotional',
+    title: 'Kingdom Advancement 14: Nets for Men',
+    subtitle: 'Your making determines your net level — a call to follow Jesus afresh and receive grace for the end-time harvest',
+    author: 'Abrebor David',
+    authorRole: 'Kingdom Advancement',
+    date: 'December 2026',
+    readTime: '5 min read',
+    region: 'Kingdom Advancement Series',
+    featured: true,
+    coverImage: '/assets/blog/nets-for-men-cover.svg',
+    coverCaption: 'Kingdom Advancement 14 — Nets for Men. Scripture: Matthew 4:18–20.',
+    excerpt: 'Jesus called ordinary fishermen to become fishers of men. This message challenges every believer to follow the Master closely, grow through fresh encounters with Him, and faithfully use the net entrusted to them.',
+    body: [
+      'THE TEXT — MATTHEW 4:18–20',
+      '“And Jesus, walking by the sea of Galilee, saw two brethren, Simon called Peter, and Andrew his brother, casting a net into the sea: for they were fishers. And he saith unto them, Follow me, and I will make you fishers of men. And they straightway left their nets, and followed him.”',
+      'THE MESSAGE',
+      'When Jesus said, “Follow me, and I will make you fishers of men,” He showed that people can be reached for the Kingdom. Those who are committed to following the Master can take part in this great assignment.',
+      'Just as a net is an important tool in fishing, there are different ways and approaches through which people can be reached with the Gospel. Whatever a person’s background or circumstances, the call of Christ is to bring the message of salvation to them with wisdom, compassion and the guidance of the Holy Spirit.',
+      'There are nets that, when faithfully used, can reach a whole village and even a nation for the Master. The truth is this: how you are made determines the kind of net you will be given, and your making depends on your commitment to following Him.',
+      'Your level of encounter determines your making. When the woman of Samaria encountered Jesus at the well, she went into the city and told the people about Him. Her testimony stirred many to come and meet the Master (John 4:28–30, 39–42).',
+      'Let us seek the face of the Maker of Men this season for a fresh encounter and for an increase in our capacity to reach others. You cannot use the net for a tadpole to catch a shark.',
+      'The net Peter took to the house of Cornelius reached the entire household and those gathered there (Acts 10:24, 44). The Gospel Philip preached in Samaria brought many people in the city to hear and respond (Acts 8:5–13).',
+      'REFLECTION',
+      'Which net are you operating with? What category of net is in your hands? Let us seek Him afresh for a fresh release of nets for the end-time harvest.',
+      'YOUR MAKING DETERMINES YOUR NET LEVEL.',
+      'PRAYERS',
+      '1. O LORD, thank You for enlisting me for the end-time harvest.',
+      '2. O LORD Jesus, I receive grace for a fresh following from today, in Jesus’ name.',
+      '3. O LORD, make me at a particular level of net, in Jesus’ name.',
+      '4. Father, I receive grace to engage my net like the Samaritan woman and not to be idle, in Jesus’ name.',
+      'ABREBOR DAVID'
+    ],
+    marginNote: {
+      heading: 'Scripture Focus',
+      detail: 'Matthew 4:18–20 · John 4:28–42 · Acts 8:5–13 · Acts 10:24–44. Follow Christ closely and use every opportunity to share His Gospel.'
+    },
   },
 ];
 
