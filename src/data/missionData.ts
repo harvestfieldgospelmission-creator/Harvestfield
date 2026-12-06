@@ -976,6 +976,48 @@ export const JOURNAL_POSTS: JournalPost[] = [
       heading: 'Scripture Focus',
       detail: 'Luke 10:1–2 · John 4:35–37. Lift your eyes, recognise the harvest around you, and ask the Lord for grace to become a faithful labourer.'
     },
+  },,
+  {
+    id: 'kingdom-advancement-19',
+    slug: 'kingdom-advancement-19-revealing-christ',
+    category: 'Devotional',
+    title: 'Kingdom Advancement 19: Revealing Christ',
+    subtitle: 'The believer’s assignment is to make Jesus known, not to draw attention to self.',
+    author: 'Abrebor David',
+    authorRole: 'Kingdom Advancement',
+    date: 'December 2026',
+    readTime: '6 min read',
+    region: 'Kingdom Advancement Series',
+    featured: true,
+    coverImage: '/assets/blog/revealing-christ-cover.svg',
+    coverCaption: 'Kingdom Advancement 19 — Revealing Christ. Scripture: John 1:29–31.',
+    excerpt: 'Every believer has one central assignment: reveal Christ. This devotional challenges us to use our gifts and platforms to point people to Jesus, the Lamb of God and Saviour of the world.',
+    body: [
+      'THE TEXT — JOHN 1:29–31',
+      '“The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world. This is he of whom I said, After me cometh a man which is preferred before me: for he was before me. And I knew him not: but that he should be made manifest to Israel, therefore am I come baptizing with water.”',
+      'THE MESSAGE',
+      'All believers in Christ Jesus have one central calling: REVEALING CHRIST. That is the believer’s assignment. Whatever your particular calling may be, it should serve the purpose of making Jesus known.',
+      'In our Scripture reading, John clearly explained that he came baptizing with water so that Christ would be made manifest to Israel.',
+      'Why are you doing what you are doing? Is it so that you may be made manifest, or so that Christ may be made manifest?',
+      'To make Christ manifest is to present Him to the world as Lord and Saviour. Our ministry, gifts, and service should point people to Jesus. Whenever those who minister draw attention to themselves instead of the Saviour, people can become more familiar with the messenger than with the God the messenger is called to reveal.',
+      'As a minister called to Kingdom advancement, point everyone the Lord brings your way to Him. Whatever your calling is, it is a platform from which you can direct people to the Saviour. Do not use your gift to draw people to yourself; use it to lead them to the One who called and appointed you.',
+      'John was given water baptism as a tool of ministry through which the Master would be made known to his generation.',
+      'What has God given you, and what are you doing with what you have been given?',
+      'God never intended for anyone who comes to us to end with us. As people come close, it is our responsibility to point them to the Saviour. When we faithfully do this, the Lord can widen our opportunities for Kingdom advancement. But when we present ourselves instead of Christ, people may come to know us without truly being directed to Him.',
+      'Let our preaching, leadership, service, gifts, and daily conduct consistently make Jesus known. May the people who encounter us see beyond the messenger and come to know the MAN OF CALVARY.',
+      'JESUS, AND ONLY JESUS.',
+      'REFLECTION',
+      'In your ministry, workplace, family, and daily relationships, are people being pointed to Jesus through your words and actions? Consider how you can use the gifts and opportunities God has entrusted to you to make Christ known rather than seeking recognition for yourself.',
+      'PRAYERS',
+      '1. O LORD, deliver me from labouring for myself, in Jesus’ name.',
+      '2. Father, deliver me from revealing myself and help me to present Jesus to my world, in Jesus’ name.',
+      '3. LORD, help me to use what You have called me to do to introduce You to my world and to the people You bring my way, in Jesus’ name.',
+      'ABREBOR DAVID'
+    ],
+    marginNote: {
+      heading: 'Scripture Focus',
+      detail: 'John 1:29–31. Like John the Baptist, use your calling and every opportunity entrusted to you to point people to Jesus, the Lamb of God.'
+    },
   },
 ];
 
