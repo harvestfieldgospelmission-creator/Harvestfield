@@ -938,6 +938,45 @@ export const JOURNAL_POSTS: JournalPost[] = [
       detail: 'Matthew 4:18–20 · John 4:28–42 · Acts 8:5–13 · Acts 10:24–44. Follow Christ closely and use every opportunity to share His Gospel.'
     },
   },
+  {
+    id: 'kingdom-advancement-17',
+    slug: 'kingdom-advancement-17-great-harvest-few-labourers',
+    category: 'Devotional',
+    title: 'Kingdom Advancement 17: Great Harvest, Few Labourers',
+    subtitle: 'A call to answer the Master’s invitation and labour faithfully in the harvest of the Kingdom.',
+    author: 'Abrebor David',
+    authorRole: 'Kingdom Advancement',
+    date: 'December 2026',
+    readTime: '5 min read',
+    region: 'Kingdom Advancement Series',
+    featured: true,
+    coverImage: '/assets/blog/great-harvest-few-labourers-cover.svg',
+    coverCaption: 'Kingdom Advancement 17 — Great Harvest, Few Labourers. Scripture: Luke 10:1–2.',
+    excerpt: 'The harvest is great, but the labourers are few. This devotional challenges believers to move beyond titles and passivity, lift their eyes, and take the Gospel into the places where people live and work.',
+    body: [
+      'THE TEXT — LUKE 10:1–2',
+      '“After these things the Lord appointed other seventy also, and sent them two and two before his face into every city and place, whither he himself would come. Therefore said he unto them, The harvest truly is great, but the labourers are few: pray ye therefore the Lord of the harvest, that he would send forth labourers into his harvest.”',
+      'THE MESSAGE',
+      '“The harvest truly is great, but the labourers are few” is the cry and concern of the Master.',
+      'Why would the Lord of the harvest be calling for labourers while you are available? What are we living for, if not for the advancement of God’s Kingdom? What else should take priority over participating in the harvest of souls?',
+      'Why should the Lord be raising a prayer point for labourers while those who could answer that prayer remain on the sidelines? Dearly beloved, the labourers are already few. Let us not relax and make the number even fewer through our inactivity.',
+      'The Lord is looking for labourers, not merely title-bearers. Titles and positions have their place, but they must never replace faithful service. The question is simple: are you a labourer in the Master’s harvest?',
+      'John 4:35–37 says: “Say not ye, There are yet four months, and then cometh harvest? Behold, I say unto you, Lift up your eyes, and look on the fields; for they are white already to harvest. And he that reapeth receiveth wages, and gathereth fruit unto life eternal: that both he that soweth and he that reapeth may rejoice together. And herein is that saying true, One soweth, and another reapeth.”',
+      'We must not keep postponing the harvest of the Kingdom. There is a harvest for each day, and opportunities to share the Gospel are all around us—in our workplaces, on the streets, in schools and hospitals, along highways, in business centres, shopping malls, sports complexes, and in our neighbourhoods.',
+      '“Lift up your eyes” is the instruction of the Master. It is time to labour beyond the four walls of our local churches. Kingdom advancement reaches beyond the growth of one local congregation. A church may grow in number, yet the wider work of the Kingdom still requires believers to reach those who have not heard or received the Gospel. Let us lift our eyes, recognise the field before us, and labour faithfully for the Master.',
+      'REFLECTION',
+      'Where has God placed you, and who around you needs to hear the Gospel? Are you using your time, gifts, influence, and opportunities to serve the harvest—or are you waiting for someone else to go?',
+      'LET’S LABOUR FOR THE MASTER.',
+      'PRAYERS',
+      '1. Father, I submit myself for the harvest of the Kingdom, in Jesus’ name.',
+      '2. O LORD, I will not make the labourers fewer by sitting back; give me grace to serve faithfully, in Jesus’ name.',
+      'ABREBOR DAVID'
+    ],
+    marginNote: {
+      heading: 'Scripture Focus',
+      detail: 'Luke 10:1–2 · John 4:35–37. Lift your eyes, recognise the harvest around you, and ask the Lord for grace to become a faithful labourer.'
+    },
+  },
 ];
 
 export const BANK_ACCOUNTS: BankAccount[] = [
