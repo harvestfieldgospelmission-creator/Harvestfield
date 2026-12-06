@@ -59,6 +59,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
     .filter((post) => [
       'cloudflare-email-service-website-email-notifications',
       'kingdom-advancement-14-nets-for-men',
+      'kingdom-advancement-11-joy-in-heaven',
     ].includes(post.slug))
     .map((post) => localizeJournalPost(post, language));
   const posts = publishedPosts.length > 0
