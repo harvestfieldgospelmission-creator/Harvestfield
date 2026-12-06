@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102c38"/><stop offset=".58" stop-color="#315d60"/><stop offset="1" stop-color="#e5a85a"/></linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d69b58"/><stop offset=".25" stop-color="#527778"/><stop offset="1" stop-color="#183d49"/></linearGradient>
+  <radialGradient id="sun"><stop stop-color="#fff2c5"/><stop offset="1" stop-color="#e9ae61" stop-opacity="0"/></radialGradient>
+  <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#fff" opacity=".12"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1175" cy="300" r="260" fill="url(#sun)"/>
+<circle cx="1175" cy="300" r="92" fill="#f5d18b" opacity=".9"/>
+<path d="M0 510 Q250 440 480 505 T930 480 T1600 500 V900 H0Z" fill="url(#water)"/>
+<path d="M0 575 Q280 545 530 570 T1050 555 T1600 570" fill="none" stroke="#f4d19a" stroke-width="4" opacity=".55"/>
+<path d="M0 650 Q300 615 620 648 T1220 632 T1600 650" fill="none" stroke="#d8b47e" stroke-width="3" opacity=".35"/>
+<path d="M820 600 L1420 600 L1320 670 L930 670Z" fill="#102d37"/>
+<path d="M1050 600 L1135 430 L1205 600Z" fill="#173d47"/>
+<path d="M1135 445 L1135 600" stroke="#f0d6a4" stroke-width="8"/>
+<path d="M920 600 Q1110 735 1350 600" fill="none" stroke="#d8b47e" stroke-width="4"/>
+<g fill="none" stroke="#e7c28a" stroke-width="3" opacity=".9">
+  <path d="M930 610 Q1050 760 1190 610 Q1310 760 1350 610"/>
+  <path d="M980 620 L1030 675 L1080 620 L1130 675 L1180 620 L1230 675 L1280 620"/>
+  <path d="M1000 640 L1270 640 M1030 670 L1240 670"/>
+</g>
+<path d="M0 720 Q280 690 540 720 T1080 710 T1600 720 V900 H0Z" fill="#102c38" opacity=".8"/>
+<rect width="1600" height="900" fill="url(#grain)"/>
+<rect x="86" y="82" width="1428" height="736" rx="26" fill="none" stroke="#e6c58e" stroke-opacity=".45" stroke-width="2"/>
+<text x="130" y="190" fill="#f2cb87" font-family="Georgia,serif" font-size="28" letter-spacing="9">KINGDOM ADVANCEMENT 11</text>
+<path d="M132 225 H600" stroke="#e2b878" stroke-width="3"/>
+<text x="126" y="365" fill="#fffaf0" font-family="Georgia,serif" font-size="106" font-weight="bold">JOY IN</text>
+<text x="126" y="485" fill="#fffaf0" font-family="Georgia,serif" font-size="106" font-weight="bold">HEAVEN</text>
+<text x="132" y="555" fill="#f4d9ad" font-family="Arial,sans-serif" font-size="30" letter-spacing="3">THE JOY OF ONE SOUL TURNING TO GOD</text>
+<text x="132" y="755" fill="#fff4df" font-family="Georgia,serif" font-size="26" font-style="italic">“Joy shall be in heaven over one sinner that repenteth.”</text>
+<text x="132" y="795" fill="#e9c48b" font-family="Arial,sans-serif" font-size="22" letter-spacing="3">LUKE 15:7  ·  ABREBOR DAVID</text>
+</svg>
