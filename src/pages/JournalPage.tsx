@@ -55,11 +55,17 @@ export const JournalPage: React.FC<JournalPageProps> = ({
   }, [language]);
   // Keep this official Cloudflare Email Service explainer available alongside CMS stories.
   // Other editorial starter stories remain a fallback only until the first CMS article is published.
-  const cloudflareGuide = JOURNAL_POSTS
-    .filter((post) => post.slug === 'cloudflare-email-service-website-email-notifications')
+  const alwaysAvailableGuides = JOURNAL_POSTS
+    .filter((post) => [
+      'cloudflare-email-service-website-email-notifications',
+      'kingdom-advancement-14-nets-for-men',
+    ].includes(post.slug))
     .map((post) => localizeJournalPost(post, language));
   const posts = publishedPosts.length > 0
-    ? [...publishedPosts, ...cloudflareGuide.filter((guide) => !publishedPosts.some((post) => post.slug === guide.slug))]
+    ? [
+        ...publishedPosts,
+        ...alwaysAvailableGuides.filter((guide) => !publishedPosts.some((post) => post.slug === guide.slug)),
+      ]
     : JOURNAL_POSTS.map((post) => localizeJournalPost(post, language));
 
   const activeArticle = selectedSlug
