@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#142e3c"/><stop offset=".55" stop-color="#52736c"/><stop offset="1" stop-color="#e5b36f"/></linearGradient>
+ <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9a66c"/><stop offset="1" stop-color="#263f35"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff2c7"/><stop offset="1" stop-color="#f1c27a" stop-opacity="0"/></radialGradient>
+ <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#fff" opacity=".12"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1170" cy="300" r="270" fill="url(#glow)"/><circle cx="1170" cy="300" r="100" fill="#f6d59a"/>
+<path d="M0 560 Q260 470 520 550 T1050 520 T1600 535 V900 H0Z" fill="url(#field)"/>
+<path d="M0 690 Q300 610 600 680 T1200 650 T1600 670 V900 H0Z" fill="#1d3a32"/>
+<g stroke="#d8bd7c" stroke-width="4" fill="none" opacity=".8">
+ <path d="M0 760 Q180 650 370 760 T740 755 T1110 750 T1480 745"/>
+ <path d="M0 810 Q180 700 370 810 T740 805 T1110 800 T1480 795"/>
+</g>
+<g fill="#1b352e">
+ <path d="M900 570 q-12 -130 15 -245 q20 120 8 245Z"/>
+ <path d="M910 440 q-100 -70 -130 -155 q100 35 145 120Z"/>
+ <path d="M920 420 q60 -100 145 -125 q-25 100 -130 150Z"/>
+ <path d="M925 480 q105 -55 185 -25 q-75 75 -180 75Z"/>
+</g>
+<g fill="#e8d2a4">
+ <path d="M720 620 l-14 -72 14 -35 14 35 -14 72Z"/><path d="M780 610 l-12 -62 12 -32 12 32 -12 62Z"/>
+ <path d="M840 615 l-12 -68 12 -35 12 35 -12 68Z"/><path d="M1010 610 l-12 -68 12 -35 12 35 -12 68Z"/>
+ <path d="M1070 605 l-12 -65 12 -32 12 32 -12 65Z"/>
+</g>
+<rect width="1600" height="900" fill="url(#grain)"/>
+<rect x="82" y="78" width="1436" height="744" rx="26" fill="none" stroke="#e8c995" stroke-opacity=".55" stroke-width="2"/>
+<text x="132" y="188" fill="#f1cd91" font-family="Georgia,serif" font-size="28" letter-spacing="8">KINGDOM ADVANCEMENT 17</text>
+<path d="M132 222 H680" stroke="#e3bd80" stroke-width="3"/>
+<text x="126" y="355" fill="#fffaf0" font-family="Georgia,serif" font-size="83" font-weight="bold">GREAT HARVEST,</text>
+<text x="126" y="460" fill="#fffaf0" font-family="Georgia,serif" font-size="83" font-weight="bold">FEW LABOURERS</text>
+<text x="132" y="535" fill="#f4d9ad" font-family="Arial,sans-serif" font-size="27" letter-spacing="2">THE MASTER IS CALLING FOR LABOURERS</text>
+<text x="132" y="748" fill="#fff4df" font-family="Georgia,serif" font-size="25" font-style="italic">“The harvest truly is great, but the labourers are few.”</text>
+<text x="132" y="790" fill="#e9c48b" font-family="Arial,sans-serif" font-size="22" letter-spacing="3">LUKE 10:1–2  ·  ABREBOR DAVID</text>
+</svg>
