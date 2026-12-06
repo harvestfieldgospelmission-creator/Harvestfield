@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" role="img" aria-labelledby="title desc">
+<title id="title">Kingdom Advancement 14 — Nets for Men</title><desc id="desc">A sunrise over the Sea of Galilee with a fishing boat, fishermen and a wide net, announcing the devotional message Nets for Men.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#07356d"/><stop offset=".52" stop-color="#1689c8"/><stop offset="1" stop-color="#f5b64a"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#167fae"/><stop offset="1" stop-color="#062b55"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#f7bd37"/><stop offset="1" stop-color="#bd7415"/></linearGradient>
+ <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#092b58" stop-opacity=".96"/><stop offset="1" stop-color="#041b3d" stop-opacity=".97"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1600" height="800" fill="url(#sky)"/>
+<circle cx="280" cy="250" r="135" fill="#ffe6a0" opacity=".92"/><circle cx="280" cy="250" r="190" fill="#ffe6a0" opacity=".18" filter="url(#shadow)"/>
+<path d="M0 410 Q220 320 430 405 T850 390 T1250 390 T1600 350 V800 H0Z" fill="#d8b57c" opacity=".35"/>
+<path d="M0 460 Q230 400 440 455 T850 440 T1280 430 T1600 410 V800 H0Z" fill="url(#sea)"/>
+<g fill="none" stroke="#8bd2e6" stroke-width="5" opacity=".5"><path d="M0 535 Q160 510 320 535 T640 535 T960 535 T1280 535 T1600 535"/><path d="M0 620 Q160 595 320 620 T640 620 T960 620 T1280 620 T1600 620"/><path d="M0 710 Q160 685 320 710 T640 710 T960 710 T1280 710 T1600 710"/></g>
+<!-- boat and figures -->
+<path d="M80 525 Q340 560 660 515 L610 605 Q340 650 145 595Z" fill="#392b24" stroke="#e5b75a" stroke-width="10"/>
+<path d="M380 520 L380 220 L560 515Z" fill="#f1e5c9" opacity=".9" stroke="#092b58" stroke-width="8"/>
+<path d="M380 235 L380 510" stroke="#442e20" stroke-width="12"/>
+<g fill="#182b3d"><circle cx="240" cy="395" r="34"/><path d="M195 430 Q240 410 285 440 L315 515 H175Z"/><circle cx="475" cy="365" r="32"/><path d="M430 405 Q475 385 520 415 L545 505 H405Z"/></g>
+<path d="M155 475 Q360 420 585 500 Q500 620 280 660 Q180 600 155 475Z" fill="none" stroke="#f7d98c" stroke-width="5" opacity=".95"/>
+<path d="M155 475 L585 500 M190 520 L530 555 M230 570 L475 610 M270 620 L425 635 M220 470 L350 640 M310 450 L410 630 M400 465 L470 615 M490 480 L530 570" stroke="#f7d98c" stroke-width="3" opacity=".75"/>
+<!-- content panel -->
+<rect x="690" y="70" width="850" height="660" rx="34" fill="url(#panel)" stroke="#f2bf50" stroke-width="4"/>
+<text x="1115" y="155" text-anchor="middle" fill="#f8d16b" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="8">KINGDOM ADVANCEMENT 14</text>
+<path d="M800 185 H1430" stroke="#e9b84d" stroke-width="3"/>
+<text x="1115" y="270" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="38" font-weight="700" letter-spacing="8">TOPIC</text>
+<text x="1115" y="380" text-anchor="middle" fill="url(#gold)" stroke="#fff" stroke-width="2" paint-order="stroke" font-family="Arial,sans-serif" font-size="104" font-weight="900" letter-spacing="2">NETS FOR</text>
+<text x="1115" y="485" text-anchor="middle" fill="url(#gold)" stroke="#fff" stroke-width="2" paint-order="stroke" font-family="Arial,sans-serif" font-size="116" font-weight="900">MEN</text>
+<text x="1115" y="555" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="31" font-style="italic">Matthew 4:18–20</text>
+<path d="M830 590 H1400" stroke="#e9b84d" stroke-width="3"/>
+<text x="1115" y="645" text-anchor="middle" fill="#f8d16b" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="2">YOUR MAKING DETERMINES</text>
+<text x="1115" y="682" text-anchor="middle" fill="#f8d16b" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="2">YOUR NET LEVEL</text>
+<text x="1115" y="755" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="22" font-style="italic">A Kingdom Advancement devotional · ABREBOR DAVID</text>
+</svg>
