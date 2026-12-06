@@ -859,8 +859,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
       heading: 'A Practical Distinction',
       detail: 'Email Sending delivers messages from an application. Email Routing handles messages arriving at your domain. A website contact form may use both, depending on how the organisation wants to receive and send email.'
     },
-  },,
-
+  },
   {
     id: 'kingdom-advancement-14',
     slug: 'kingdom-advancement-14-nets-for-men',
