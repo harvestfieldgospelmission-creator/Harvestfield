@@ -976,7 +976,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
       heading: 'Scripture Focus',
       detail: 'Luke 10:1–2 · John 4:35–37. Lift your eyes, recognise the harvest around you, and ask the Lord for grace to become a faithful labourer.'
     },
-  },,
+  },
   {
     id: 'kingdom-advancement-19',
     slug: 'kingdom-advancement-19-revealing-christ',
