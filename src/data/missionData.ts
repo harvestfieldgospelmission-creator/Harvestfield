@@ -832,6 +832,34 @@ export const JOURNAL_POSTS: JournalPost[] = [
       detail: 'Please contact the mission to enquire about counselling and prayer support.',
     },
   },
+  {
+    id: 'post-cloudflare-email',
+    slug: 'cloudflare-email-service-website-email-notifications',
+    category: 'Field Reports',
+    title: 'A New Way to Send Website Emails: Understanding Cloudflare Email Service',
+    subtitle: 'How Cloudflare can help websites send contact-form notifications, confirmations, and other important messages',
+    author: 'Harvest Field Editorial Desk',
+    authorRole: "Digital Ministry & Communications",
+    date: 'December 2026',
+    readTime: '5 min read',
+    region: 'Digital Ministry & Website Care',
+    coverImage: '/assets/blog/cloudflare-email-service-cover.webp',
+    coverCaption: 'A secure contact form connected to cloud-based email delivery.',
+    excerpt: 'Cloudflare Email Service gives website teams another way to send important email notifications. Learn what Email Sending and Email Routing do, what setup requires, and what website owners should know.',
+    body: [
+      'A website contact form is more useful when a message reaches the right people. When a visitor sends a prayer request, asks a question, or makes an enquiry, the website team needs a dependable way to receive that information and respond. Cloudflare now offers an email service that developers can use to build this kind of communication into websites and applications.',
+      'Cloudflare Email Service has two related but different capabilities. Email Sending is for messages that go out from an application: for example, a contact-form notification to a ministry team, an acknowledgement to a visitor, or an order and account alert. Email Routing handles incoming mail addressed to a domain and can forward it to a verified inbox or send it to a Worker for processing. Sending and receiving are not the same feature, so it is important to choose the one that matches the task.',
+      'For a website contact form, the usual flow is straightforward: a visitor completes the form, the website securely receives and validates the submission, and a server-side Cloudflare Worker sends a notification to the organisation’s chosen inbox. The recipient address and any service credentials should remain on the server, not in public browser code. The website must still be programmed to handle the form, validate the fields, protect against spam, and show a clear success or error message. Cloudflare Email Sending provides the email delivery capability; it is not a ready-made form builder like Netlify Forms.',
+      'Cloudflare supports sending through a Workers binding, a REST API, or authenticated SMTP. A domain must be onboarded to Email Service and use Cloudflare DNS. During onboarding, Cloudflare guides the owner through the email authentication records needed for sending, including SPF and DKIM. DNS changes usually take a short time to become active, although global propagation can take longer.',
+      'There is also an important plan detail. On the Workers Free plan, Email Sending can send to destination addresses that have been verified in the Cloudflare account. Sending to other, unverified recipients requires the Workers Paid plan. This makes the free allowance useful for development and testing with a verified team inbox, while a production website that needs to send to arbitrary recipients should check the current plan requirements before launch.',
+      'For Harvest Field and other organisations, the benefit is greater control over the communication flow: the visitor sees the form and a confirmation, while the ministry’s private notification address stays out of the public page. A properly built form can deliver enquiries to the team without displaying the destination inbox to every visitor. The implementation should also limit spam, avoid collecting unnecessary personal information, and never expose secret keys in the website.',
+      'Cloudflare Email Service is a useful option for teams already building on Cloudflare, but it should be configured and tested before relying on it for important messages. For the latest setup instructions and plan limits, read Cloudflare’s official Email Service documentation at developers.cloudflare.com/email-service/.'
+    ],
+    marginNote: {
+      heading: 'A Practical Distinction',
+      detail: 'Email Sending delivers messages from an application. Email Routing handles messages arriving at your domain. A website contact form may use both, depending on how the organisation wants to receive and send email.'
+    },
+  },
 ];
 
 export const BANK_ACCOUNTS: BankAccount[] = [
