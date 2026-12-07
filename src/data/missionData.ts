@@ -263,6 +263,16 @@ export const MANDATES: MandateItem[] = [
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
+    id: 'g45',
+    src: '/assets/replacement-photos/WhatsApp Image 2026-11-16 at 5.45.56 PM.jpeg',
+    title: 'School Outreach Students beside the Mission Van',
+    region: 'Nigeria & Schools',
+    location: 'School Outreach',
+    program: 'School & Student Outreach',
+    caption: 'Students in uniform gather beside the mission van during a school outreach.',
+    aspect: 'landscape',
+  },
+  {
     id: 'g38',
     src: '/assets/field/community-visit-elder.jpeg',
     title: 'Encouragement During a Community Visit',
@@ -705,6 +715,46 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
 ];
 
 export const JOURNAL_POSTS: JournalPost[] = [
+  {
+    id: 'kingdom-advancement-12',
+    slug: 'kingdom-advancement-12-labouring-for-what',
+    category: 'Devotional',
+    title: 'Labouring for What? | Kingdom Advancement 12',
+    subtitle: 'A devotional reflection on John 6:27 and labour that endures unto eternal life.',
+    author: 'Abrebor David',
+    authorRole: 'Kingdom Advancement',
+    date: 'December 2026',
+    readTime: '2 min read',
+    region: 'Kingdom Advancement',
+    featured: true,
+    coverImage: '/assets/field/student-conference-preaching.jpg',
+    coverCaption: 'A Harvest Field speaker shares a message with students at a conference.',
+    excerpt:
+      'What are you labouring for? Reflect on John 6:27 and the call to labour for souls through work that endures unto eternal life.',
+    body: [
+      'TEXT: John 6:27 — “Labour not for the meat which perisheth, but for that meat which endureth unto everlasting life, which the Son of man shall give unto you: for him hath God the Father sealed.”',
+      'THE MESSAGE',
+      'From our scriptural reading, people labour for different things.',
+      'What are you labouring for?',
+      'What is the end product of your labour?',
+      'The truth is, there are labours that will not endure unto everlasting life. Many labours are for the now and the immediate; they have no eternal reward or value. The Bible says: “Labour not for the meat that perisheth.”',
+      'Beloved, any kingdom labour that does not result in SOUL-WINNING is a labour that perishes.',
+      'Let us examine ourselves and our labours at this point.',
+      'Does our labour lead to SOUL-WINNING?',
+      'Am I making gains for the Kingdom or incurring losses?',
+      'Will my Maker say to me, “Well done,” or “I never knew you; depart from me”?',
+      'Let us examine ourselves as we labour in this journey of life.',
+      'In conclusion, SOUL-WINNING is a labour that endures unto life eternal.',
+      '>>> LABOUR FOR SOULS <<<',
+      'PRAYERS',
+      '1. O LORD, help me to live a fruitful life.',
+      '2. O LORD, may my labour endure to life eternal, in Jesus’ name.',
+    ],
+    marginNote: {
+      heading: 'Scripture',
+      detail: 'John 6:27 calls us to labour not for what perishes, but for what endures unto everlasting life.',
+    },
+  },
   {
     id: 'post-1',
     slug: 'linde-massa-maroua-northern-cameroon-dispatch',

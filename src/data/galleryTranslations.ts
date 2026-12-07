@@ -5,6 +5,7 @@ type GalleryCopy = Partial<Pick<GalleryPhoto, 'title' | 'program' | 'caption'>>;
 
 const galleryCopy: Record<'fr' | 'es', Record<string, GalleryCopy>> = {
   fr: {
+    g45: { title: 'Élèves de l’évangélisation scolaire près du véhicule missionnaire', program: 'Évangélisation scolaire et auprès des étudiants', caption: 'Des élèves en uniforme se réunissent près du véhicule missionnaire pendant une évangélisation scolaire.' },
     g38: { title: 'Encouragement lors d’une visite communautaire', program: 'Soutien communautaire', caption: 'Une bénévole du ministère rend visite à une personne âgée de la communauté et l’encourage.' },
     g39: { title: 'Visite de terrain de l’équipe ministérielle', program: 'Mission d’évangélisation', caption: 'Des membres de l’équipe ministérielle se rencontrent lors d’une visite de terrain.' },
     g40: { title: 'Un élève sous un arbre', program: 'Évangélisation scolaire et auprès des étudiants', caption: 'Un jeune élève est assis sous un arbre pendant une visite missionnaire.' },
@@ -46,6 +47,7 @@ const galleryCopy: Record<'fr' | 'es', Record<string, GalleryCopy>> = {
     g16: { title: 'Fiche d’information du fondateur et du ministère', program: 'Bureau du fondateur', caption: 'Fiche d’information présentant le fondateur, l’évangéliste David Abrebor, et les activités du ministère.' },
   },
   es: {
+    g45: { title: 'Estudiantes de alcance escolar junto a la camioneta misionera', program: 'Alcance escolar y estudiantil', caption: 'Estudiantes con uniforme se reúnen junto a la camioneta misionera durante un alcance escolar.' },
     g38: { title: 'Ánimo durante una visita comunitaria', program: 'Apoyo comunitario', caption: 'Una voluntaria del ministerio visita y anima a una persona mayor de la comunidad.' },
     g39: { title: 'Visita de campo del equipo ministerial', program: 'Alcance misionero', caption: 'Miembros del equipo ministerial se reúnen durante una visita de campo.' },
     g40: { title: 'Estudiante bajo un árbol', program: 'Alcance escolar y estudiantil', caption: 'Un joven estudiante se sienta bajo un árbol durante una visita misionera.' },

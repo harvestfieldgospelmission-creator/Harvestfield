@@ -71,7 +71,7 @@ export const BankAccountsGrid: React.FC<BankAccountsGridProps> = ({
 
   return (
     <LocalizedContent>
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 2xl:grid-cols-4">
       {BANK_ACCOUNTS.map((acct) => {
         const isUsd = acct.id === 'domiciliary';
         const internationalDetails = acct.internationalDetails;
@@ -82,11 +82,11 @@ export const BankAccountsGrid: React.FC<BankAccountsGridProps> = ({
         return (
           <div
             key={acct.id}
-            className={`flex flex-col justify-between gap-6 rounded-xl p-6 transition-colors duration-200 ${
+            className={`flex flex-col gap-6 rounded-xl p-6 transition-colors duration-200 ${
               isHighlighted
                 ? 'bg-white border-2 border-forest-800 shadow-sm'
                 : 'bg-white border border-stone-200'
-            } ${internationalDetails ? 'md:col-span-2 xl:col-span-1' : ''}`}
+            } ${internationalDetails ? 'md:col-span-2 2xl:col-span-2' : ''}`}
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
