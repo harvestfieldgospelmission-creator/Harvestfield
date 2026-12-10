@@ -12,7 +12,7 @@ export type PageId =
   | 'prayer'
   | 'admin';
 
-export const SITE_ORIGIN = 'https://harvestfieldgospelmisson.pages.dev';
+export const SITE_ORIGIN = 'https://harvestfieldgospelmission.org';
 
 export interface MandateItem {
   id: string;
