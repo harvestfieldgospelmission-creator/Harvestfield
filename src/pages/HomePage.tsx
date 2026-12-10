@@ -254,6 +254,26 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       <section aria-label="Explore Harvest Field" className="bg-[#f1f5f9] py-8 sm:py-10">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+          <article className="flex min-h-[15rem] flex-col rounded-2xl border border-[#d6e0ea] bg-white p-5">
+            <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#07386b] text-white">
+              <BookOpen className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <h2 className="text-xl font-semibold leading-tight text-[#07386b]">Explore our mission</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">Discover how we share the Gospel, equip believers, and serve communities.</p>
+            <button type="button" onClick={() => onNavigate('mission')} className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-left text-sm font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800">
+              See our mission <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </article>
+          <article className="flex min-h-[15rem] flex-col rounded-2xl border border-[#008064] bg-white p-5 shadow-[0_16px_40px_rgba(7,56,107,0.08)]">
+            <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#399c87] text-white">
+              <Heart className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <h2 className="text-xl font-semibold leading-tight text-[#07386b]">Give to the mission</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">Help carry the Gospel and practical care to people in our mission fields.</p>
+            <button type="button" onClick={() => onNavigate('partner')} className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-left text-sm font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800">
+              Support the mission <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </article>
 
           <article className="flex min-h-[15rem] flex-col rounded-2xl border border-[#d6e0ea] bg-white p-5">
             <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#0d4f86] text-white">
