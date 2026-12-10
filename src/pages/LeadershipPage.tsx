@@ -20,7 +20,7 @@ const FEATURED_PROFILES = [
   {
     name: 'Susan David',
     role: 'Vice President',
-    image: '/assets/field/susan-david-vice-president.jpeg',
+    image: '/assets/field/madamw.jpeg',
     alt: 'Susan David, Vice President',
     summary: 'Susan David serves as Vice President of Harvest Field Gospel Mission.',
   },
@@ -166,7 +166,7 @@ export const LeadershipPage: React.FC<LeadershipPageProps> = ({ onNavigate }) =>
                   <SafeImage
                     src={profile.image}
                     alt={profile.alt}
-                    className="h-full w-full rounded-lg object-cover object-center"
+                    className="h-full w-full rounded-lg object-cover object-[center_18%]"
                     fallbackTitle={profile.name}
                   />
                 </div>
