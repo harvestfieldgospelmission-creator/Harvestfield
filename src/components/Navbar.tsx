@@ -304,8 +304,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-2.5 max-[700px]:py-2 max-[560px]:py-1.5">
-            <div className="space-y-2 max-[700px]:space-y-1.5 max-[560px]:space-y-1">
-              <div className="rounded-xl border border-white/10 bg-white/[0.045] p-1 max-[700px]:p-1">
+            <div className="flex h-full min-h-0 flex-col gap-2 max-[700px]:gap-2.5 max-[560px]:gap-2">
+              <div className="shrink-0 rounded-xl border border-white/10 bg-white/[0.045] p-1 max-[700px]:p-1">
                 {pageLink(
                   'home',
                   t('nav.home'),
@@ -313,13 +313,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                   <Home className="h-4 w-4" aria-hidden="true" />,
                 )}
               </div>
-              <div className="grid grid-cols-2 items-start gap-2 max-[700px]:gap-2 max-[560px]:gap-1.5">
+              <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 items-stretch gap-3 max-[700px]:gap-2.5 max-[560px]:gap-2">
                 {NAV_GROUPS.map((group) => (
-                  <section key={group.label} className="rounded-xl border border-white/10 bg-white/[0.045] p-2 max-[700px]:p-2 max-[560px]:p-1.5">
-                    <h2 className="px-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#78c9b2]">
+                  <section key={group.label} className="flex min-h-0 flex-col rounded-xl border border-white/10 bg-white/[0.045] p-2 max-[700px]:p-2 max-[560px]:p-1.5">
+                    <h2 className="shrink-0 px-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#78c9b2]">
                       {t(group.label)}
                     </h2>
-                    <div className="mt-1.5 space-y-1.5 max-[700px]:mt-1.5 max-[700px]:space-y-1 max-[560px]:space-y-1">
+                    <div className="mt-2 flex min-h-0 flex-1 flex-col justify-evenly gap-2 max-[700px]:mt-2 max-[700px]:gap-2 max-[560px]:mt-1.5 max-[560px]:gap-1.5">
                       {group.items.map((item) => mobilePageLink(item.id, t(item.label)))}
                     </div>
                   </section>
