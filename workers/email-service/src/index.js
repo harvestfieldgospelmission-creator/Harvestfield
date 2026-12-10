@@ -108,7 +108,7 @@ export default {
     const redirectOrigin = origin && SITE_ORIGINS.has(origin) ? origin : "https://harvestfieldgospelmission.org";
     return new Response(null, {
       status: 303,
-      headers: { Location: `${redirectOrigin}/thank-you`, "cache-control": "no-store" },
+      headers: { Location: `${redirectOrigin}/thank-you?form=${encodeURIComponent(formName)}`, "cache-control": "no-store" },
     });
   },
 };

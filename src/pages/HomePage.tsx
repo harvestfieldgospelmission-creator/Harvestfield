@@ -47,7 +47,7 @@ const HERO_SPOTS = [
     id: 'community-support',
     photoId: 'g32',
     label: 'Community Support',
-    heading: "We're Ready !! Are Ready?",
+    heading: 'Practical care. Lasting hope. The Gospel in action.',
     image: '/assets/replacement-photos/WhatsApp Image 2026-11-16 at 5.01.52 PM.jpeg',
     location: 'Harvest Field Community Outreach',
     caption: 'Mission representatives present food items and drinking water for community support.',
@@ -55,13 +55,30 @@ const HERO_SPOTS = [
   {
     id: 'students-conference',
     photoId: 'g33',
-    label: 'Students Coming for Students Conference',
-    heading: 'Bringing hope to every generation.',
+    label: 'Students Praying at Students Conference',
+    heading: 'Faith in action across every generation.',
     image: '/assets/replacement-photos/WhatsApp Image 2026-11-16 at 5.46.14 PM.jpeg',
     location: 'Harvest Field Student Conference',
     caption: 'Students come together for the Students Conference.',
   },
 ];
+
+type HomePrayerType = 'Salvation Decision' | 'Prayer Request' | 'Mission Inquiry';
+
+const HOME_PRAYER_CONFIRMATIONS: Record<HomePrayerType, { title: string; message: string }> = {
+  'Salvation Decision': {
+    title: 'We are glad you shared this step of faith.',
+    message: 'Thank you for letting us know. Our team would be honoured to encourage you as you begin following Jesus. If you shared contact details, we will reach out.',
+  },
+  'Prayer Request': {
+    title: 'Your prayer request has reached our team.',
+    message: 'Thank you for trusting us with what is on your heart. We will pray with you. If you asked us to follow up and shared contact details, a member of our team will be in touch.',
+  },
+  'Mission Inquiry': {
+    title: 'Thank you for your interest in serving.',
+    message: 'We are encouraged by your desire to take part. Our team will review your message and follow up using the contact details you provided.',
+  },
+};
 
 export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
@@ -90,10 +107,11 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [prayerName, setPrayerName] = useState('');
   const [prayerContact, setPrayerContact] = useState('');
   const [prayerMessage, setPrayerMessage] = useState('');
-  const [prayerType, setPrayerType] = useState<
-    'Salvation Decision' | 'Prayer Request' | 'Mission Inquiry' | null
-  >(null);
+  const [prayerSubmitting, setPrayerSubmitting] = useState(false);
+  const [prayerError, setPrayerError] = useState<string | null>(null);
+  const [prayerType, setPrayerType] = useState<HomePrayerType | null>(null);
   const [prayerSent, setPrayerSent] = useState(false);
+  const prayerConfirmation = HOME_PRAYER_CONFIRMATIONS[prayerType ?? 'Prayer Request'];
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -134,12 +152,14 @@ export const HomePage: React.FC<HomePageProps> = ({
   const handlePrayerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!prayerType || !prayerName.trim() || !prayerMessage.trim()) return;
+    setPrayerError(null);
+    setPrayerSubmitting(true);
 
     const form = new URLSearchParams({
       'form-name': 'prayer-request',
       name: prayerName.trim(),
       reply_contact: prayerContact.trim(),
-      prayer_request: `Request type: ${prayerType}\\n\\nMessage:\\n${prayerMessage.trim()}`,
+      prayer_request: `Request type: ${prayerType}\n\nMessage:\n${prayerMessage.trim()}`,
     });
 
     try {
@@ -148,13 +168,18 @@ export const HomePage: React.FC<HomePageProps> = ({
         headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
         body: form.toString(),
       });
-      if (!response.ok) throw new Error('The message could not be delivered.');
+      if (!response.ok) {
+        setPrayerError('We could not send your request right now. Please try again in a few minutes or contact our office.');
+        return;
+      }
       setPrayerSent(true);
       setPrayerName('');
       setPrayerContact('');
       setPrayerMessage('');
     } catch {
-      window.alert('We could not send your request right now. Please try again in a few minutes.');
+      setPrayerError('We could not send your request right now. Please try again in a few minutes or contact our office.');
+    } finally {
+      setPrayerSubmitting(false);
     }
   };
 
@@ -266,8 +291,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       <section aria-label="Explore Harvest Field" className="bg-[#f1f5f9] py-8 sm:py-10">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-          <article className="flex min-h-[15rem] flex-col rounded-2xl border border-[#d6e0ea] bg-white p-5">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
+          <article className="flex min-h-[13rem] flex-col rounded-2xl border border-[#d6e0ea] bg-white p-4 sm:min-h-[15rem] sm:p-5">
             <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#07386b] text-white">
               <BookOpen className="h-6 w-6" aria-hidden="true" />
             </span>
@@ -277,7 +302,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               See our mission <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
-          <article className="flex min-h-[15rem] flex-col rounded-2xl border border-[#008064] bg-white p-5 shadow-[0_16px_40px_rgba(7,56,107,0.08)]">
+          <article className="flex min-h-[13rem] flex-col rounded-2xl border border-[#008064] bg-white p-4 shadow-[0_16px_40px_rgba(7,56,107,0.08)] sm:min-h-[15rem] sm:p-5">
             <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#399c87] text-white">
               <Heart className="h-6 w-6" aria-hidden="true" />
             </span>
@@ -288,7 +313,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </button>
           </article>
 
-          <article className="flex min-h-[15rem] flex-col rounded-2xl border border-[#d6e0ea] bg-white p-5">
+          <article className="flex min-h-[13rem] flex-col rounded-2xl border border-[#d6e0ea] bg-white p-4 sm:min-h-[15rem] sm:p-5">
             <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#0d4f86] text-white">
               <HandHeart className="h-6 w-6" aria-hidden="true" />
             </span>
@@ -497,7 +522,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </button>
         </div>
 
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {previewGallery.map((photo) => (
             <button
               key={photo.id}
@@ -517,11 +542,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </span>
                 </div>
               </div>
-              <div className="p-3 space-y-1">
-                <p className="text-xs text-stone-500">
+              <div className="space-y-1 p-2.5 sm:p-3">
+                <p className="text-[10px] leading-snug text-stone-500 sm:text-xs">
                   {photo.region} <span aria-hidden="true">·</span> {photo.program}
                 </p>
-                <p className="font-serif text-base font-semibold text-forest-950 group-hover:text-forest-800 transition-colors leading-snug">
+                <p className="line-clamp-2 font-serif text-sm font-semibold leading-snug text-forest-950 transition-colors group-hover:text-forest-800 sm:text-base">
                   {photo.title}
                 </p>
               </div>
@@ -638,13 +663,13 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <div className="rounded-2xl border border-stone-200 bg-white p-5 text-stone-900 sm:p-6 lg:col-span-6">
             {prayerSent ? (
-              <div className="space-y-3 py-6 text-center">
+              <div role="status" aria-live="polite" className="space-y-3 py-6 text-center">
                 <CheckCircle2 className="w-10 h-10 text-forest-900 mx-auto" />
                 <h3 className="font-serif text-2xl font-semibold text-forest-950">
-                  Your email request is ready.
+                  {prayerConfirmation.title}
                 </h3>
                 <p className="text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
-                  Your email application should open with your request addressed to Harvest Field Gospel Mission Int&apos;l. Please send that email to complete your request. If it does not open, contact our office directly.
+                  {prayerConfirmation.message}
                 </p>
                 <button
                   type="button"
@@ -656,14 +681,23 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             ) : (
               <form onSubmit={handlePrayerSubmit} className="space-y-3">
+                {prayerError && (
+                  <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm leading-relaxed text-red-800">
+                    {prayerError}
+                  </p>
+                )}
                 <div className="flex flex-wrap gap-2">
                   {(['Salvation Decision', 'Prayer Request', 'Mission Inquiry'] as const).map(
                     (type) => (
                       <button
                         key={type}
                         type="button"
-                        onClick={() => setPrayerType((current) => current === type ? null : type)}
-                        className={`px-3 py-2 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                        aria-pressed={prayerType === type}
+                        onClick={() => {
+                          setPrayerError(null);
+                          setPrayerType((current) => current === type ? null : type);
+                        }}
+                        className={`inline-flex min-h-10 items-center justify-center rounded-lg px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
                           prayerType === type
                             ? 'bg-forest-900 text-white'
                             : 'bg-stone-200/70 text-stone-700 hover:bg-stone-200'
@@ -695,7 +729,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                           <label htmlFor="home-prayer-msg" className="block text-xs font-semibold text-stone-700 mb-1.5">{prayerType === 'Mission Inquiry' ? 'How would you like to get involved?' : prayerType === 'Salvation Decision' ? 'Your Note or Prayer' : 'Your Prayer Request'}</label>
                           <textarea id="home-prayer-msg" rows={3} required value={prayerMessage} onChange={(e) => setPrayerMessage(e.target.value)} placeholder={prayerType === 'Mission Inquiry' ? t('Ask about going, praying, giving, or serving with a mission team...') : t('Share how we can pray with you or how you would like to connect...')} className="w-full px-3.5 py-2.5 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest-800" />
                         </div>
-                        <button type="submit" className="w-full py-3 px-4 text-sm font-semibold text-white bg-forest-900 hover:bg-forest-800 rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-forest-800">Submit {prayerType}</button>
+                        <button type="submit" disabled={prayerSubmitting} aria-busy={prayerSubmitting} className="w-full min-h-11 px-4 py-3 text-sm font-semibold text-white bg-forest-900 hover:bg-forest-800 disabled:cursor-wait disabled:opacity-70 rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-forest-800">
+                          {prayerSubmitting ? 'Sending...' : <>Submit {prayerType}</>}
+                        </button>
                       </>
                     )}
                   </div>

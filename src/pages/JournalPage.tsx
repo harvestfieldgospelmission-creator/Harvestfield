@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ArrowRight, Bookmark, Search, Share2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bookmark, Eye, Search, Share2, X } from 'lucide-react';
 import { JOURNAL_POSTS, JournalPost, SITE_ORIGIN } from '../data/missionData';
 import { SafeImage } from '../components/SafeImage';
 import { fetchPublishedPosts } from '../lib/sanity';
+import { fetchJournalViewCounts, recordJournalView } from '../lib/journalViews';
 import { LocalizedContent, useLanguage } from '../i18n';
 import { localizeJournalPost } from '../data/journalTranslations';
 import { getPagePath } from '../routing';
@@ -21,6 +22,30 @@ const CATEGORIES: ('All' | JournalPost['category'] | 'Saved')[] = [
   'Devotional',
   'Saved',
 ];
+
+function getViewEventId(slug: string): string {
+  const key = `hf_journal_view:${slug}`;
+  try {
+    const existing = sessionStorage.getItem(key);
+    if (existing) return existing;
+    const eventId = crypto.randomUUID();
+    sessionStorage.setItem(key, eventId);
+    return eventId;
+  } catch {
+    return crypto.randomUUID();
+  }
+}
+
+function mergeViewCounts(
+  current: Record<string, number>,
+  incoming: Record<string, number>,
+): Record<string, number> {
+  const merged = { ...current };
+  Object.entries(incoming).forEach(([slug, count]) => {
+    merged[slug] = Math.max(merged[slug] || 0, count);
+  });
+  return merged;
+}
 
 export const JournalPage: React.FC<JournalPageProps> = ({
   selectedSlug,
@@ -41,6 +66,15 @@ export const JournalPage: React.FC<JournalPageProps> = ({
   const [scrollProgress, setScrollProgress] = useState(0);
   const [shareNotice, setShareNotice] = useState('');
   const [postsError, setPostsError] = useState(false);
+  const [viewCounts, setViewCounts] = useState<Record<string, number>>({});
+  const [viewCountsReady, setViewCountsReady] = useState(false);
+  const [viewCountsUnavailable, setViewCountsUnavailable] = useState(false);
+  const [expandedImage, setExpandedImage] = useState<{
+    src: string;
+    alt: string;
+    caption?: string;
+  } | null>(null);
+  const imageDialogRef = useRef<HTMLDialogElement>(null);
 
   const [publishedPosts, setPublishedPosts] = useState<JournalPost[]>([]);
   useEffect(() => {
@@ -74,6 +108,46 @@ export const JournalPage: React.FC<JournalPageProps> = ({
   const activeArticle = selectedSlug
     ? posts.find((p) => p.slug === selectedSlug) || null
     : null;
+
+  useEffect(() => {
+    let alive = true;
+    fetchJournalViewCounts()
+      .then((counts) => {
+        if (!alive) return;
+        setViewCounts((current) => mergeViewCounts(current, counts));
+        setViewCountsReady(true);
+      })
+      .catch((error: unknown) => {
+        console.error('Unable to load article readership counts:', error);
+        if (alive) setViewCountsUnavailable(true);
+      });
+    return () => { alive = false; };
+  }, []);
+
+  useEffect(() => {
+    const slug = activeArticle?.slug;
+    if (!slug) return;
+    let alive = true;
+    recordJournalView(slug, getViewEventId(slug))
+      .then((count) => {
+        if (!alive) return;
+        setViewCounts((current) => mergeViewCounts(current, { [slug]: count }));
+        setViewCountsReady(true);
+        setViewCountsUnavailable(false);
+      })
+      .catch((error: unknown) => {
+        console.error('Unable to record article readership:', error);
+        if (alive) setViewCountsUnavailable(true);
+      });
+    return () => { alive = false; };
+  }, [activeArticle?.slug]);
+
+  useEffect(() => {
+    const dialog = imageDialogRef.current;
+    if (!dialog) return;
+    if (expandedImage && !dialog.open) dialog.showModal();
+    else if (!expandedImage && dialog.open) dialog.close();
+  }, [expandedImage]);
 
   useEffect(() => {
     try {
@@ -142,6 +216,18 @@ export const JournalPage: React.FC<JournalPageProps> = ({
     onSelectArticle(slug);
   };
 
+  const viewCount = (slug: string) => {
+    if (!viewCountsReady) return null;
+    const count = viewCounts[slug] || 0;
+    const label = `${count.toLocaleString()} ${count === 1 ? 'view' : 'views'}`;
+    return (
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs text-stone-500" aria-label={label}>
+        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>{label}</span>
+      </span>
+    );
+  };
+
   // Article Reading Mode
   if (activeArticle) {
     const isSaved = savedIds.includes(activeArticle.id);
@@ -159,53 +245,60 @@ export const JournalPage: React.FC<JournalPageProps> = ({
           />
         </div>
 
-        <article className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <article className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8 lg:py-16">
+          <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="button"
               onClick={() => onSelectArticle(null)}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-forest-900 hover:text-harvest-600 transition-colors cursor-pointer"
+              className="inline-flex min-h-10 items-center gap-2 self-start text-sm font-semibold text-forest-900 transition-colors hover:text-harvest-600"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Harvest Field Blog</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => toggleSave(activeArticle.id)}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
-                isSaved
-                  ? 'bg-forest-900 text-white border-forest-900'
-                  : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-100'
-              }`}
-            >
-              <Bookmark className="w-3.5 h-3.5" />
-              <span>{isSaved ? 'Saved to Reading List' : 'Save Dispatch'}</span>
-            </button>
-            <a
-              href={`https://wa.me/?text=${encodeURIComponent(`${activeArticle.title} ${activeArticleUrl}`)}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold border border-stone-200 bg-white text-stone-700 transition-colors hover:bg-stone-100"
-            >WhatsApp</a>
-            <a
-              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(activeArticleUrl)}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold border border-stone-200 bg-white text-stone-700 transition-colors hover:bg-stone-100"
-            >Facebook</a>
-            <button
-              type="button"
-              onClick={() => void shareArticle(activeArticle)}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold border border-stone-200 bg-white text-stone-700 transition-colors hover:bg-stone-100 cursor-pointer"
-            >
-              <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Share Article</span>
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => toggleSave(activeArticle.id)}
+                className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  isSaved
+                    ? 'border-forest-900 bg-forest-900 text-white'
+                    : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-100'
+                }`}
+              >
+                <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{isSaved ? 'Saved to Reading List' : 'Save Dispatch'}</span>
+              </button>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`${activeArticle.title} ${activeArticleUrl}`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-10 items-center rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:bg-stone-100"
+              >WhatsApp</a>
+              <a
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(activeArticleUrl)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-10 items-center rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:bg-stone-100"
+              >Facebook</a>
+              <button
+                type="button"
+                onClick={() => void shareArticle(activeArticle)}
+                className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 transition-colors hover:bg-stone-100"
+              >
+                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Share Article</span>
+              </button>
+            </div>
           </div>
           {shareNotice && (
             <p className="mb-6 text-sm text-forest-800" role="status" aria-live="polite">
               {shareNotice}
+            </p>
+          )}
+          {viewCountsUnavailable && (
+            <p className="mb-4 text-sm text-stone-500" role="status">
+              Reader counts are temporarily unavailable.
             </p>
           )}
 
@@ -218,6 +311,8 @@ export const JournalPage: React.FC<JournalPageProps> = ({
               <span>{activeArticle.date}</span>
               <span aria-hidden="true">·</span>
               <span>{activeArticle.readTime}</span>
+              {viewCountsReady && <span aria-hidden="true">·</span>}
+              {viewCount(activeArticle.slug)}
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest-950 leading-[1.12]">
               {activeArticle.title}
@@ -230,14 +325,26 @@ export const JournalPage: React.FC<JournalPageProps> = ({
             </p>
           </header>
 
-          <figure className="my-8 max-w-4xl">
-            <div className="aspect-[16/9] bg-stone-200 rounded-2xl overflow-hidden border border-stone-200">
+          <figure className="my-7 max-w-4xl sm:my-8">
+            <button
+              type="button"
+              onClick={() => setExpandedImage({
+                src: activeArticle.coverImage,
+                alt: activeArticle.title,
+                caption: activeArticle.coverCaption,
+              })}
+              aria-label={`Open full-size cover image: ${activeArticle.title}`}
+              className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 text-left sm:aspect-[16/9]"
+            >
               <SafeImage
                 src={activeArticle.coverImage}
                 alt={activeArticle.title}
-                className="w-full h-full object-cover"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
-            </div>
+              <span className="absolute bottom-3 right-3 rounded-full bg-black/65 px-3 py-1.5 text-xs font-medium text-white">
+                Open image
+              </span>
+            </button>
             <figcaption className="text-xs font-serif italic text-stone-500 mt-3">
               {activeArticle.coverCaption}
             </figcaption>
@@ -250,7 +357,24 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 if (block._type === 'image' && block.asset?.url) {
                   return (
                     <figure key={block._key || index} className="my-8">
-                      <img src={block.asset.url} alt={block.alt || activeArticle.title} loading="lazy" className="w-full rounded-xl object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => setExpandedImage({
+                          src: block.asset?.url || '',
+                          alt: block.alt || activeArticle.title,
+                          caption: block.caption,
+                        })}
+                        aria-label={`Open full-size image: ${block.alt || block.caption || activeArticle.title}`}
+                        className="block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-stone-100"
+                      >
+                        <img
+                          src={block.asset.url}
+                          alt={block.alt || activeArticle.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="mx-auto block max-h-[75svh] w-full rounded-2xl object-contain"
+                        />
+                      </button>
                       {block.caption && <figcaption className="mt-2 text-xs italic text-stone-500">{block.caption}</figcaption>}
                     </figure>
                   );
@@ -324,6 +448,43 @@ export const JournalPage: React.FC<JournalPageProps> = ({
             </aside>
           </div>
         </article>
+        <dialog
+          ref={imageDialogRef}
+          aria-label="Article image viewer"
+          onCancel={(event) => {
+            event.preventDefault();
+            setExpandedImage(null);
+          }}
+          onClose={() => setExpandedImage(null)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setExpandedImage(null);
+          }}
+          className="m-auto max-h-[calc(100dvh-1.5rem)] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl bg-transparent p-0 text-white shadow-2xl backdrop:bg-black/85"
+        >
+          {expandedImage && (
+            <div className="relative flex max-h-[calc(100dvh-1.5rem)] max-w-7xl flex-col items-center rounded-2xl bg-forest-950 p-3 pt-12 sm:p-5 sm:pt-14">
+              <button
+                type="button"
+                autoFocus
+                onClick={() => setExpandedImage(null)}
+                aria-label="Close image viewer"
+                className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <img
+                src={expandedImage.src}
+                alt={expandedImage.alt}
+                className="max-h-[calc(100dvh-7rem)] max-w-full object-contain"
+              />
+              {expandedImage.caption && (
+                <p className="mt-3 max-w-3xl text-center text-xs leading-relaxed text-white/80">
+                  {expandedImage.caption}
+                </p>
+              )}
+            </div>
+          )}
+        </dialog>
       </div>
       </LocalizedContent>
     );
@@ -347,39 +508,40 @@ export const JournalPage: React.FC<JournalPageProps> = ({
       post.category.toLowerCase().includes(q);
     return matchesCategory && matchesQuery;
   });
-  const [leadPost, ...latestPosts] = filteredPosts;
+  const leadPost = filteredPosts.find((post) => post.featured) || filteredPosts[0];
+  const latestPosts = filteredPosts.filter((post) => post.id !== leadPost?.id);
 
   return (
     <LocalizedContent>
-      <section className="min-h-[calc(100vh-4.1rem)] bg-white">
-        <div className="mx-auto max-w-3xl px-0 pb-8 sm:px-6 sm:pt-8 lg:px-8">
-          <header className="mx-3 mb-4 border-b border-stone-200 pb-3 sm:mx-0 sm:mb-5">
-            <p className="text-[9px] font-bold uppercase tracking-[.18em] text-harvest-700">
+      <section className="min-h-[calc(100vh-4.1rem)] bg-[#f8f7f3]">
+        <div className="mx-auto max-w-7xl px-4 pb-14 pt-7 sm:px-6 sm:pt-10 lg:px-8 lg:pt-14">
+          <header className="mb-7 border-b border-stone-200 pb-5 sm:mb-9 sm:pb-6">
+            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-harvest-700">
               Harvest Field · Journal
             </p>
-            <div className="mt-1 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h1 className="font-serif text-2xl font-semibold leading-tight tracking-tight text-forest-950 sm:text-3xl">
+            <div className="mt-3 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-2xl">
+                <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-forest-950 sm:text-4xl lg:text-5xl">
                   Stories from the field
                 </h1>
-                <p className="mt-1 text-xs leading-relaxed text-stone-600 sm:text-sm">
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-stone-600 sm:text-base">
                   News and stories from Harvest Field Gospel Mission.
                 </p>
               </div>
-              <div className="relative w-full sm:max-w-[15rem]">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
+              <div className="relative w-full lg:max-w-sm">
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" aria-hidden="true" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search stories..."
                   aria-label="Search blog articles"
-                  className="w-full rounded-full border border-stone-300 bg-white py-2 pl-10 pr-4 text-xs focus:outline-none focus:ring-2 focus:ring-forest-800"
+                  className="min-h-12 w-full rounded-full border border-stone-300 bg-white py-3 pl-11 pr-4 text-sm shadow-sm outline-none transition focus:border-forest-800 focus:ring-2 focus:ring-forest-800/20"
                 />
               </div>
             </div>
             <div
-              className="mt-3 flex max-w-full flex-nowrap items-center gap-4 overflow-x-auto"
+              className="mt-6 flex max-w-full flex-wrap items-center gap-2"
               role="tablist"
               aria-label="Filter blog articles"
             >
@@ -390,10 +552,10 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                   role="tab"
                   aria-selected={activeCategory === cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`shrink-0 border-b-2 px-0.5 pb-2 text-[10px] font-semibold transition-colors ${
+                  className={`min-h-10 shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                     activeCategory === cat
-                      ? 'border-harvest-600 text-forest-950'
-                      : 'border-transparent text-stone-500 hover:text-forest-900'
+                      ? 'border-forest-900 bg-forest-900 text-white'
+                      : 'border-stone-300 bg-white text-stone-600 hover:border-forest-700 hover:text-forest-900'
                   }`}
                 >
                   {cat === 'Saved' ? `Saved (${savedIds.length})` : cat}
@@ -403,18 +565,23 @@ export const JournalPage: React.FC<JournalPageProps> = ({
           </header>
 
           {postsError && (
-            <p className="mx-2 mb-2 mt-1 text-[10px] text-stone-500 sm:mx-0" role="status">
+            <p className="mb-4 text-sm text-stone-500" role="status">
               We could not refresh the latest blog articles just now. Please try again shortly.
             </p>
           )}
+          {viewCountsUnavailable && (
+            <p className="mb-4 text-sm text-stone-500" role="status">
+              Reader counts are temporarily unavailable.
+            </p>
+          )}
           {shareNotice && (
-            <p className="mx-3 mb-3 mt-2 text-xs text-forest-800 sm:mx-0" role="status" aria-live="polite">
+            <p className="mb-4 text-sm text-forest-800" role="status" aria-live="polite">
               {shareNotice}
             </p>
           )}
 
           {!leadPost ? (
-            <div className="px-4 py-12 text-center">
+            <div className="rounded-3xl border border-stone-200 bg-white px-5 py-14 text-center shadow-sm sm:px-8">
               <h2 className="font-serif text-2xl font-semibold text-forest-950">No stories found</h2>
               <p className="mx-auto mt-3 max-w-md text-sm text-stone-600">
                 {activeCategory === 'Saved'
@@ -434,73 +601,113 @@ export const JournalPage: React.FC<JournalPageProps> = ({
             </div>
           ) : (
             <>
-              <article className="border-b border-stone-200">
+              <article className="grid overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm lg:grid-cols-[1.08fr_0.92fr]">
                 <a
                   href={getPagePath('journal', leadPost.slug)}
                   onClick={(event) => handleArticleLink(event, leadPost.slug)}
-                  className="group block overflow-hidden bg-stone-100"
+                  className="group relative block aspect-[16/10] overflow-hidden bg-stone-200 sm:aspect-[16/9] lg:aspect-auto lg:min-h-[25rem]"
                   aria-label={t('Read {{title}}', { title: leadPost.title })}
                 >
-                  <div className="aspect-[2.08/1]">
-                    <SafeImage
-                      src={leadPost.coverImage}
-                      alt={leadPost.title}
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                    />
-                  </div>
+                  <SafeImage
+                    src={leadPost.coverImage}
+                    alt={leadPost.title}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-forest-900 shadow-sm">
+                    Featured story
+                  </span>
                 </a>
-                <div className="px-2 pb-4 pt-3 sm:px-0 sm:pb-6">
-                  <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#bd5200]">
-                    {leadPost.category} <span className="px-1 text-stone-400">·</span> {leadPost.date}
-                  </p>
-                  <h2
-                    className="mt-1 font-serif text-[19px] font-semibold leading-[1.22] text-stone-950 sm:text-2xl"
-                    style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
-                  >
+                <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold uppercase tracking-[.12em] text-harvest-700">
+                    <span>{leadPost.category}</span>
+                    <span aria-hidden="true" className="text-stone-400">·</span>
+                    <span className="font-medium tracking-normal text-stone-500">{leadPost.date}</span>
+                    {viewCount(leadPost.slug)}
+                  </div>
+                  <h2 className="mt-3 font-serif text-2xl font-semibold leading-tight text-forest-950 sm:text-3xl lg:text-4xl">
                     <a
                       href={getPagePath('journal', leadPost.slug)}
                       onClick={(event) => handleArticleLink(event, leadPost.slug)}
-                      className="transition-colors hover:text-forest-800"
+                      className="transition-colors hover:text-harvest-700"
                     >
                       {leadPost.title}
                     </a>
                   </h2>
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-stone-600 sm:text-base">
+                    {leadPost.excerpt}
+                  </p>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-stone-500">
+                    <span>By {leadPost.author}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{leadPost.readTime}</span>
+                  </div>
+                  <a
+                    href={getPagePath('journal', leadPost.slug)}
+                    onClick={(event) => handleArticleLink(event, leadPost.slug)}
+                    className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-forest-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-800"
+                  >
+                    Read the story
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
                 </div>
               </article>
 
               {latestPosts.length > 0 && (
-                <section aria-label="More stories">
-                  <div className="divide-y divide-stone-200 border-b border-stone-200">
+                <section className="mt-10 sm:mt-14" aria-label="More stories">
+                  <div className="mb-5 flex items-end justify-between gap-4 sm:mb-6">
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[.18em] text-harvest-700">
+                        Keep exploring
+                      </p>
+                      <h2 className="mt-1 font-serif text-2xl font-semibold text-forest-950 sm:text-3xl">
+                        More stories
+                      </h2>
+                    </div>
+                    <p className="pb-1 text-xs text-stone-500 sm:text-sm">
+                      {latestPosts.length} {latestPosts.length === 1 ? 'article' : 'articles'}
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {latestPosts.map((post) => (
-                      <article key={post.id} className="flex gap-2.5 px-2 py-3 sm:gap-4 sm:px-0 sm:py-4">
+                      <article
+                        key={post.id}
+                        className="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+                      >
                         <a
                           href={getPagePath('journal', post.slug)}
                           onClick={(event) => handleArticleLink(event, post.slug)}
-                          className="h-14 w-14 shrink-0 overflow-hidden bg-stone-100 sm:h-20 sm:w-20"
+                          className="block aspect-[16/10] overflow-hidden bg-stone-200"
                           aria-label={t('Read {{title}}', { title: post.title })}
                         >
                           <SafeImage
                             src={post.coverImage}
                             alt={post.title}
-                            className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                           />
                         </a>
-                        <div className="flex min-w-0 flex-1 flex-col justify-center py-0.5">
-                          <p className="text-[9px] font-bold uppercase tracking-[.13em] text-[#bd5200]">
-                            {post.category}
-                          </p>
-                          <h3
-                            className="mt-0.5 font-serif text-[14px] font-semibold leading-[1.2] text-stone-950 sm:text-base"
-                            style={{ fontFamily: 'Georgia, "Times New Roman", serif' }}
-                          >
+                        <div className="p-5">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-bold uppercase tracking-[.13em] text-harvest-700">
+                            <span>{post.category}</span>
+                            <span aria-hidden="true" className="text-stone-400">·</span>
+                            <span className="font-medium tracking-normal text-stone-500">{post.date}</span>
+                            {viewCount(post.slug)}
+                          </div>
+                          <h3 className="mt-3 font-serif text-xl font-semibold leading-snug text-forest-950">
                             <a
                               href={getPagePath('journal', post.slug)}
                               onClick={(event) => handleArticleLink(event, post.slug)}
-                              className="transition-colors hover:text-forest-800"
+                              className="transition-colors hover:text-harvest-700"
                             >
                               {post.title}
                             </a>
                           </h3>
+                          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-stone-600">
+                            {post.excerpt}
+                          </p>
+                          <div className="mt-4 flex items-center justify-between gap-3 border-t border-stone-100 pt-4 text-xs text-stone-500">
+                            <span className="truncate">{post.author}</span>
+                            <span className="shrink-0">{post.readTime}</span>
+                          </div>
                         </div>
                       </article>
                     ))}

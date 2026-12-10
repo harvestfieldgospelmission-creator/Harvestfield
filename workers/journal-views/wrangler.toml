@@ -1,0 +1,13 @@
+name = "harvestfield-journal-views"
+main = "src/index.js"
+compatibility_date = "2026-12-10"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://harvestfieldgospelmission.org,https://harvestfieldgospelmission.netlify.app"
+
+[[d1_databases]]
+binding = "JOURNAL_VIEWS_DB"
+database_name = "harvestfield-journal-views"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

@@ -98,7 +98,9 @@ const translations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
     'A Gospel Mission to the Nations': 'Une mission évangélique pour les nations',
     'Taking the Gospel to the nations. Bringing hope to every generation.':
       'Porter l’Évangile aux nations. Apporter l’espérance à chaque génération.',
-    "We're Ready !! Are Ready?": 'Nous sommes prêts !! Êtes-vous prêts ?',
+    'Practical care. Lasting hope. The Gospel in action.':
+      'Une aide concrète. Une espérance durable. L’Évangile en action.',
+    'Faith in action across every generation.': 'La foi en action, pour chaque génération.',
     'Bringing hope to every generation.': 'Apporter l’espérance à chaque génération.',
     'From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.':
       'Des communautés rurales aux champs missionnaires transfrontaliers, Harvest Field Gospel Mission International équipe les croyants pour annoncer Christ, servir les populations et fortifier les communautés locales.',
@@ -309,9 +311,30 @@ const translations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
       'Souhaitez-vous que quelqu’un prie avec vous maintenant ?',
     'Call our counseling desk Monday–Friday (9:00 AM – 3:00 PM) or send your prayer request directly using this form.':
       'Appelez notre service d’accompagnement du lundi au vendredi (9 h–15 h) ou envoyez votre demande de prière avec ce formulaire.',
-    'Your email request is ready.': 'Votre courriel est prêt.',
-    'Your email application should open with your request addressed to Harvest Field Gospel Mission Int’l. Please send that email to complete your request. If it does not open, contact our office directly.':
-      'Votre messagerie devrait s’ouvrir avec votre demande adressée à Harvest Field Gospel Mission International. Envoyez ce courriel pour terminer votre demande. Si elle ne s’ouvre pas, contactez directement notre bureau.',
+    'Your request has been sent.': 'Votre demande a été envoyée.',
+    'Thank you for reaching out. Our team has received your message and will follow up if you shared contact details.':
+      'Merci de nous avoir contactés. Notre équipe a bien reçu votre message et vous répondra si vous avez indiqué vos coordonnées.',
+    'We are glad you shared this step of faith.': 'Nous sommes heureux que vous ayez partagé cette étape de foi.',
+    'Thank you for letting us know. Our team would be honoured to encourage you as you begin following Jesus. If you shared contact details, we will reach out.':
+      'Merci de nous l’avoir confié. Notre équipe serait honorée de vous encourager alors que vous commencez à suivre Jésus. Si vous avez indiqué vos coordonnées, nous vous contacterons.',
+    'Thank you for your interest in serving.': 'Merci de votre intérêt pour le service.',
+    'We are encouraged by your desire to take part. Our team will review your message and follow up using the contact details you provided.':
+      'Nous sommes encouragés par votre désir de participer. Notre équipe examinera votre message et vous répondra en utilisant les coordonnées que vous avez indiquées.',
+    'Your prayer request has reached our team.': 'Votre demande de prière est parvenue à notre équipe.',
+    'Thank you for trusting us with what is on your heart. We will pray with you. If you asked us to follow up and shared contact details, a member of our team will be in touch.':
+      'Merci de nous confier ce qui vous préoccupe. Nous prierons avec vous. Si vous avez demandé un suivi et indiqué vos coordonnées, un membre de notre équipe vous contactera.',
+    'Thank you for offering to serve.': 'Merci de vous engager à servir.',
+    'We appreciate your willingness to serve. The mission team will review your interest and contact you using the details you provided.':
+      'Nous apprécions votre volonté de servir. L’équipe de la mission examinera votre intérêt et vous contactera aux coordonnées indiquées.',
+    'Your message has reached our team.': 'Votre message est parvenu à notre équipe.',
+    'Thank you for getting in touch. Our team will review your message and reply using the contact details you shared.':
+      'Merci de nous avoir contactés. Notre équipe examinera votre message et vous répondra en utilisant les coordonnées que vous avez indiquées.',
+    'Thank you for inviting Harvest Field.': 'Merci d’avoir invité Harvest Field.',
+    'We are honoured that you are considering Harvest Field for your programme. Our team will review the details and contact the coordinator you listed.':
+      'Nous sommes honorés que vous envisagiez Harvest Field pour votre programme. Notre équipe examinera les détails et contactera le coordonnateur indiqué.',
+    'We could not send your request right now. Please try again in a few minutes or contact our office.':
+      'Votre demande n’a pas pu être envoyée. Réessayez dans quelques minutes ou contactez notre bureau.',
+    'Sending...': 'Envoi en cours…',
     'Send Another Request': 'Envoyer une autre demande',
     'Salvation Decision': 'Décision de suivre Jésus',
     'Prayer Request': 'Demande de prière',
@@ -738,7 +761,9 @@ const translations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
     'A Gospel Mission to the Nations': 'Una misión evangélica para las naciones',
     'Taking the Gospel to the nations. Bringing hope to every generation.':
       'Llevamos el Evangelio a las naciones y esperanza a cada generación.',
-    "We're Ready !! Are Ready?": '¡Estamos listos! ¿Estás listo?',
+    'Practical care. Lasting hope. The Gospel in action.':
+      'Ayuda práctica. Esperanza duradera. El Evangelio en acción.',
+    'Faith in action across every generation.': 'Fe en acción para cada generación.',
     'Bringing hope to every generation.': 'Llevando esperanza a cada generación.',
     'From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.':
       'Desde comunidades rurales hasta campos misioneros transfronterizos, Harvest Field Gospel Mission International capacita a creyentes para compartir a Cristo, servir a las personas y fortalecer las comunidades.',
@@ -950,9 +975,30 @@ const translations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
       '¿Necesitas que alguien ore contigo ahora?',
     'Call our counseling desk Monday–Friday (9:00 AM – 3:00 PM) or send your prayer request directly using this form.':
       'Llama a nuestro servicio de orientación de lunes a viernes (9:00–15:00) o envía tu petición de oración con este formulario.',
-    'Your email request is ready.': 'Tu correo está listo.',
-    'Your email application should open with your request addressed to Harvest Field Gospel Mission Int’l. Please send that email to complete your request. If it does not open, contact our office directly.':
-      'Tu aplicación de correo debería abrirse con la solicitud dirigida a Harvest Field Gospel Mission International. Envía ese correo para completar la solicitud. Si no se abre, contacta directamente con nuestra oficina.',
+    'Your request has been sent.': 'Tu solicitud ha sido enviada.',
+    'Thank you for reaching out. Our team has received your message and will follow up if you shared contact details.':
+      'Gracias por escribirnos. Nuestro equipo ha recibido tu mensaje y te responderá si compartiste tus datos de contacto.',
+    'We are glad you shared this step of faith.': 'Nos alegra que hayas compartido este paso de fe.',
+    'Thank you for letting us know. Our team would be honoured to encourage you as you begin following Jesus. If you shared contact details, we will reach out.':
+      'Gracias por contárnoslo. Nuestro equipo estará encantado de animarte mientras comienzas a seguir a Jesús. Si compartiste tus datos de contacto, nos pondremos en contacto contigo.',
+    'Thank you for your interest in serving.': 'Gracias por tu interés en servir.',
+    'We are encouraged by your desire to take part. Our team will review your message and follow up using the contact details you provided.':
+      'Nos anima tu deseo de participar. Nuestro equipo revisará tu mensaje y te responderá utilizando los datos de contacto que compartiste.',
+    'Your prayer request has reached our team.': 'Tu petición de oración ya llegó a nuestro equipo.',
+    'Thank you for trusting us with what is on your heart. We will pray with you. If you asked us to follow up and shared contact details, a member of our team will be in touch.':
+      'Gracias por confiar en nosotros y compartir lo que llevas en el corazón. Oraremos contigo. Si pediste que te contactemos y compartiste tus datos, alguien de nuestro equipo se pondrá en contacto contigo.',
+    'Thank you for offering to serve.': 'Gracias por ofrecerte a servir.',
+    'We appreciate your willingness to serve. The mission team will review your interest and contact you using the details you provided.':
+      'Agradecemos tu disposición para servir. El equipo de la misión revisará tu interés y se pondrá en contacto contigo usando los datos que compartiste.',
+    'Your message has reached our team.': 'Tu mensaje ya llegó a nuestro equipo.',
+    'Thank you for getting in touch. Our team will review your message and reply using the contact details you shared.':
+      'Gracias por escribirnos. Nuestro equipo revisará tu mensaje y te responderá usando los datos de contacto que compartiste.',
+    'Thank you for inviting Harvest Field.': 'Gracias por invitar a Harvest Field.',
+    'We are honoured that you are considering Harvest Field for your programme. Our team will review the details and contact the coordinator you listed.':
+      'Nos honra que estés considerando a Harvest Field para tu programa. Nuestro equipo revisará los detalles y se pondrá en contacto con el coordinador que indicaste.',
+    'We could not send your request right now. Please try again in a few minutes or contact our office.':
+      'No pudimos enviar tu solicitud ahora. Inténtalo de nuevo en unos minutos o contacta con nuestra oficina.',
+    'Sending...': 'Enviando...',
     'Send Another Request': 'Enviar otra solicitud',
     'Salvation Decision': 'Decisión de seguir a Jesús',
     'Prayer Request': 'Petición de oración',

@@ -12,7 +12,7 @@ type LanguageCopy = {
   read: string; close: string; viewPhoto: string; closePhoto: string; invitation: string; invitationText: string; contact: string;
   oldTitle: string; oldSubtitle: string; oldParagraphs: string[]; oldClosing: string;
   youngTitle: string; youngSubtitle: string; youngParagraphs: string[]; youngClosing: string;
-  boyTitle: string; boySubtitle: string; boyParagraphs: string[]; boyClosing: string;
+  boyTitle: string; boySubtitle: string; boyImageAlt: string; boyParagraphs: string[]; boyClosing: string;
   photoNote: string;
 };
 
@@ -52,6 +52,7 @@ const COPY: Record<'en' | 'fr' | 'es', LanguageCopy> = {
     youngClosing: 'JESUS MAKES THE DIFFERENCE.',
     boyTitle: 'The Boy on the Tree',
     boySubtitle: 'A school-fees need met with compassion',
+    boyImageAlt: 'A young student seated in a tree during a school outreach',
     boyParagraphs: [
       'During a visit to St. Michael School, which hosted four schools, our team noticed a primary school boy sitting in a tree during school hours, still wearing his uniform.',
       'When asked why, he replied, “For school fees drive, sir.” He explained that he did not live with his parents and had been sent home for unpaid fees the previous term, missing school until the examinations were over. His class teacher confirmed his account.',
@@ -96,6 +97,7 @@ const COPY: Record<'en' | 'fr' | 'es', LanguageCopy> = {
     youngClosing: 'JÉSUS FAIT LA DIFFÉRENCE.',
     boyTitle: 'Le garçon dans l’arbre',
     boySubtitle: 'Des frais de scolarité pris en charge avec compassion',
+    boyImageAlt: 'Un jeune élève assis dans un arbre lors d’une action scolaire',
     boyParagraphs: [
       'Lors d’une visite à l’école St. Michael, qui accueillait quatre établissements scolaires, notre équipe a remarqué un élève du primaire assis dans un arbre pendant les heures de classe, toujours vêtu de son uniforme.',
       'Interrogé sur la raison de sa présence, il a répondu : « Pour la collecte des frais de scolarité, monsieur. » Il a expliqué qu’il ne vivait pas avec ses parents et qu’au trimestre précédent, il avait été renvoyé chez lui faute de paiement, sans pouvoir retourner en classe avant la fin des examens. Son enseignant a confirmé son récit.',
@@ -140,6 +142,7 @@ const COPY: Record<'en' | 'fr' | 'es', LanguageCopy> = {
     youngClosing: 'JESÚS HACE LA DIFERENCIA.',
     boyTitle: 'El niño en el árbol',
     boySubtitle: 'Una necesidad escolar atendida con compasión',
+    boyImageAlt: 'Un joven estudiante sentado en un árbol durante una jornada escolar',
     boyParagraphs: [
       'Durante una visita a las instalaciones de St. Michael School, que albergaban cuatro escuelas, nuestro equipo vio a un alumno de primaria sentado en un árbol durante el horario escolar y todavía con su uniforme.',
       'Cuando le preguntamos por qué estaba allí, respondió: «Por la campaña para pagar las cuotas escolares, señor». Explicó que no vivía con sus padres y que el trimestre anterior lo habían enviado a casa por falta de pago; no pudo volver a clases hasta después de los exámenes. Su maestro confirmó lo que contó.',
@@ -238,7 +241,7 @@ export const TestimonialsPage: React.FC<TestimonialsPageProps> = ({ onNavigate }
         <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-2">
           <StoryCard image="/assets/field/mission-outreach-team.jpeg" imageAlt="Harvest Field mission outreach team serving in a community" title={copy.oldTitle} subtitle={copy.oldSubtitle} paragraphs={copy.oldParagraphs} closing={copy.oldClosing} readLabel={copy.read} closeLabel={copy.close} index="01" viewPhoto={copy.viewPhoto} closePhoto={copy.closePhoto} />
           <StoryCard image="/assets/field/school-outreach-counseling.jpeg" imageAlt="School outreach counselling activity" title={copy.youngTitle} subtitle={copy.youngSubtitle} paragraphs={copy.youngParagraphs} closing={copy.youngClosing} readLabel={copy.read} closeLabel={copy.close} index="02" viewPhoto={copy.viewPhoto} closePhoto={copy.closePhoto} />
-          <StoryCard image="/assets/field/school-outreach-students.jpeg" imageAlt="Students gathered during a Harvest Field school outreach" title={copy.boyTitle} subtitle={copy.boySubtitle} paragraphs={copy.boyParagraphs} closing={copy.boyClosing} readLabel={copy.read} closeLabel={copy.close} index="03" viewPhoto={copy.viewPhoto} closePhoto={copy.closePhoto} />
+          <StoryCard image="/assets/field/student-under-tree.jpeg" imageAlt={copy.boyImageAlt} title={copy.boyTitle} subtitle={copy.boySubtitle} paragraphs={copy.boyParagraphs} closing={copy.boyClosing} readLabel={copy.read} closeLabel={copy.close} index="03" viewPhoto={copy.viewPhoto} closePhoto={copy.closePhoto} />
         </div>
         <p className="mt-6 text-xs text-slate-500">{copy.photoNote}</p>
         <div className="mt-12 grid gap-6 rounded-3xl bg-[#edf3f1] p-6 sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
