@@ -131,18 +131,31 @@ export const HomePage: React.FC<HomePageProps> = ({
   const secondaryPosts = localizedJournalPosts.slice(1, 3);
   const previewGallery = localizedGalleryPhotos.slice(0, 6);
 
-  const handlePrayerSubmit = (e: React.FormEvent) => {
+  const handlePrayerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!prayerType || !prayerName.trim() || !prayerMessage.trim()) return;
-    const subject = encodeURIComponent(`Harvestfield ${prayerType}`);
-    const body = encodeURIComponent(
-      `Name: ${prayerName.trim()}\nContact: ${prayerContact.trim() || 'Not provided'}\nRequest type: ${prayerType}\n\nMessage:\n${prayerMessage.trim()}`
-    );
-    window.location.href = `mailto:${MISSION_INFO.emails[0]}?subject=${subject}&body=${body}`;
-    setPrayerSent(true);
-    setPrayerName('');
-    setPrayerContact('');
-    setPrayerMessage('');
+
+    const form = new URLSearchParams({
+      'form-name': 'prayer-request',
+      name: prayerName.trim(),
+      reply_contact: prayerContact.trim(),
+      prayer_request: `Request type: ${prayerType}\\n\\nMessage:\\n${prayerMessage.trim()}`,
+    });
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: form.toString(),
+      });
+      if (!response.ok) throw new Error('The message could not be delivered.');
+      setPrayerSent(true);
+      setPrayerName('');
+      setPrayerContact('');
+      setPrayerMessage('');
+    } catch {
+      window.alert('We could not send your request right now. Please try again in a few minutes.');
+    }
   };
 
   return (
