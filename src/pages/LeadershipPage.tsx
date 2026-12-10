@@ -342,9 +342,7 @@ export const LeadershipPage: React.FC<LeadershipPageProps> = ({ onNavigate }) =>
           <form
               name="ministry-invitation"
               method="POST"
-              action="/thank-you.html"
-              data-netlify="true"
-              data-netlify-honeypot="bot-field"
+              action="/api/contact"
               className="grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
               <input type="hidden" name="form-name" value="ministry-invitation" />
