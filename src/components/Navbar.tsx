@@ -22,11 +22,10 @@ const NAV_GROUPS: { label: string; items: { id: PageId; label: string }[] }[] = 
     label: 'nav.groups.work',
     items: [
       { id: 'academy', label: 'nav.academy' },
-      { id: 'impact', label: 'nav.impact' },
     ],
   },
   {
-    label: 'nav.groups.stories',
+    label: 'nav.groups.resources',
     items: [
       { id: 'gallery', label: 'nav.gallery' },
       { id: 'journal', label: 'nav.journal' },
