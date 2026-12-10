@@ -1,5 +1,22 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Camera,
+  ChevronDown,
+  Compass,
+  GraduationCap,
+  HandHeart,
+  Heart,
+  Home,
+  Mail,
+  Menu,
+  MessageCircle,
+  Users,
+  UserPlus,
+  X,
+  type LucideIcon,
+} from 'lucide-react';
 import { PageId } from '../data/missionData';
 import { getPagePath } from '../routing';
 import { useTranslation } from 'react-i18next';
@@ -44,9 +61,22 @@ const NAV_GROUPS: { label: string; items: { id: PageId; label: string }[] }[] = 
 ];
 
 const MOBILE_LINK_CLASS =
-  'flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
+  'flex min-h-10 max-[700px]:min-h-9 w-full items-center gap-3 rounded-xl px-3 py-2 max-[700px]:py-1 text-sm font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
 const DESKTOP_LINK_CLASS =
   'block rounded-lg px-3 py-2.5 text-sm text-stone-700 transition-colors hover:bg-stone-100 hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800';
+const MOBILE_LINK_ICONS: Partial<Record<PageId, LucideIcon>> = {
+  home: Home,
+  mission: Compass,
+  leadership: Users,
+  academy: GraduationCap,
+  gallery: Camera,
+  journal: BookOpen,
+  testimonials: MessageCircle,
+  prayer: Heart,
+  partner: HandHeart,
+  join: UserPlus,
+  contact: Mail,
+};
 
 export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -86,6 +116,20 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
     };
   }, [closeNavigation, mobileOpen, openDropdown]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const bodyOverflow = document.body.style.overflow;
+    const documentOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = bodyOverflow;
+      document.documentElement.style.overflow = documentOverflow;
+    };
+  }, [mobileOpen]);
+
   const languageSelector = (className: string, compact = false) => (
     <label className={className}>
       <span className="sr-only">{t('nav.selectLanguage')}</span>
@@ -112,7 +156,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
     onNavigate(page);
   };
 
-  const pageLink = (id: PageId, label: string, className: string) => (
+  const pageLink = (id: PageId, label: string, className: string, icon?: React.ReactNode) => (
     <a
       key={id}
       href={getPagePath(id)}
@@ -124,9 +168,30 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
       }}
       className={className}
     >
-      {label}
+      {icon ? (
+        <>
+          <span className="flex h-8 w-8 max-[700px]:h-6 max-[700px]:w-6 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#78c9b2]">
+            {icon}
+          </span>
+          <span>{label}</span>
+        </>
+      ) : label}
     </a>
   );
+  const mobilePageLink = (id: PageId, label: string) => {
+    const Icon = MOBILE_LINK_ICONS[id];
+    const active = currentPage === id;
+    return pageLink(
+      id,
+      label,
+      `group flex min-h-10 max-[700px]:min-h-8 w-full items-center gap-2 rounded-xl border px-2 py-1.5 max-[700px]:py-0.5 text-left text-xs font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white max-[700px]:text-[10px] sm:text-[13px] ${
+        active
+          ? 'border-[#72c5ad]/40 bg-[#008064] text-white shadow-sm'
+          : 'border-white/[0.06] bg-white/[0.035] text-white/80 hover:border-white/15 hover:bg-white/10 hover:text-white'
+      }`,
+      Icon ? <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-white' : 'text-[#78c9b2]'}`} aria-hidden="true" /> : undefined,
+    );
+  };
 
   return (
     <LocalizedContent>
@@ -140,7 +205,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             <img
               src="/assets/harvest-field-logo.png"
               alt="Harvest Field Gospel Mission International"
-              className="h-[3.6rem] w-auto max-w-[40vw] object-contain brightness-0 invert sm:max-w-[11rem]"
+              className="h-12 w-auto max-w-[38vw] object-contain brightness-0 invert sm:h-[3.6rem] sm:max-w-[11rem]"
             />
           </button>
 
@@ -197,7 +262,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
               type="button"
               ref={menuToggleRef}
               onClick={() => setMobileOpen((previous) => !previous)}
-              className="relative z-[80] inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:hidden"
+              className="relative z-[80] inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-xl border border-white/15 bg-white/[0.08] text-white shadow-sm transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:hidden"
               aria-label={mobileOpen ? t('nav.close') : t('nav.open')}
               aria-expanded={mobileOpen}
               aria-controls="hf-mobile-navigation"
@@ -213,7 +278,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             aria-label={t('nav.close')}
             onClick={() => closeNavigation(true)}
             tabIndex={-1}
-            className="fixed inset-x-0 bottom-0 top-[4.1rem] z-[55] bg-[#001b35]/55 lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[4.1rem] z-[55] bg-[#001b35]/55 backdrop-blur-sm lg:hidden"
           />
         )}
 
@@ -223,33 +288,55 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           aria-label="Mobile navigation"
           aria-hidden={!mobileOpen}
           inert={!mobileOpen}
-          className={`fixed right-0 top-[4.1rem] z-[60] flex h-[calc(100dvh-4.1rem)] w-[clamp(300px,40vw,420px)] max-w-[calc(100vw-0.75rem)] flex-col overflow-hidden border-l border-white/15 bg-[#07386b] text-white shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none lg:hidden ${mobileOpen ? 'translate-x-0' : 'translate-x-full'}`}
+          className={`fixed right-0 top-[4.1rem] z-[60] flex h-[calc(100dvh-4.1rem)] w-full max-w-[26rem] flex-col overflow-hidden border-l border-white/15 bg-[#062e57] text-white shadow-[-24px_0_64px_rgba(0,0,0,0.28)] transition-transform duration-300 ease-out motion-reduce:transition-none lg:hidden ${mobileOpen ? 'translate-x-0' : 'translate-x-full'}`}
         >
-          <div className="border-b border-white/15 px-5 py-3">
-            <p className="font-serif text-lg font-semibold text-white">{t('nav.explore')}</p>
-            <p className="mt-0.5 text-xs text-white/65">{t('nav.exploreHint')}</p>
-          </div>
-
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-2">
-            <div className="space-y-1">
-              {pageLink('home', t('nav.home'), `${MOBILE_LINK_CLASS} ${currentPage === 'home' ? 'bg-[#008064] text-white hover:bg-[#008064] hover:text-white' : ''}`)}
-              {NAV_GROUPS.map((group) => (
-                <section key={group.label} className="border-t border-white/15 py-1.5">
-                  <h2 className="px-3 pb-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#5db39f]">
-                    {t(group.label)}
-                  </h2>
-                  <div className="space-y-0">
-                    {group.items.map((item) => pageLink(
-                      item.id,
-                      t(item.label),
-                      `flex min-h-9 w-full items-center rounded-lg px-3 py-1.5 text-[13px] font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${currentPage === item.id ? 'bg-[#008064] text-white hover:bg-[#008064] hover:text-white' : ''}`,
-                    ))}
-                  </div>
-                </section>
-              ))}
+          <div className="relative shrink-0 overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#07386b] via-[#07386b] to-[#075b63] px-4 py-3 max-[700px]:py-2 max-[560px]:py-1.5">
+            <div className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-[#39a88d]/20 blur-2xl" />
+            <div className="relative flex min-w-0 items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white p-1 shadow-sm">
+                <img src="/assets/harvest-field-favicon.png" alt="" className="h-full w-full object-contain" />
+              </span>
+              <div className="min-w-0">
+                <p className="font-serif text-base font-semibold leading-tight text-white">{t('nav.explore')}</p>
+                <p className="mt-0.5 text-[11px] leading-snug text-white/65">{t('nav.exploreHint')}</p>
+              </div>
             </div>
           </div>
 
+          <div className="min-h-0 flex-1 overflow-hidden px-3 py-2.5 max-[700px]:py-1.5 max-[560px]:py-0.5">
+            <div className="space-y-2 max-[700px]:space-y-1 max-[560px]:space-y-0.5">
+              <div className="rounded-xl border border-white/10 bg-white/[0.045] p-1 max-[700px]:p-0.5">
+                {pageLink(
+                  'home',
+                  t('nav.home'),
+                  `${MOBILE_LINK_CLASS} ${currentPage === 'home' ? 'bg-[#008064] text-white shadow-sm hover:bg-[#008064]' : 'hover:bg-white/10'}`,
+                  <Home className="h-4 w-4" aria-hidden="true" />,
+                )}
+              </div>
+              <div className="grid grid-cols-2 items-start gap-2 max-[700px]:gap-1.5 max-[560px]:gap-1">
+                {NAV_GROUPS.map((group) => (
+                  <section key={group.label} className="rounded-xl border border-white/10 bg-white/[0.045] p-2 max-[700px]:p-1.5 max-[560px]:p-1">
+                    <h2 className="px-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#78c9b2]">
+                      {t(group.label)}
+                    </h2>
+                    <div className="mt-1.5 space-y-1 max-[700px]:mt-1 max-[700px]:space-y-0.5">
+                      {group.items.map((item) => mobilePageLink(item.id, t(item.label)))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="shrink-0 border-t border-white/10 bg-[#05284b] p-3 max-[700px]:p-2 max-[560px]:p-1.5">
+            <button
+              type="button"
+              onClick={() => handleNav('partner')}
+              className="inline-flex min-h-11 max-[700px]:min-h-9 w-full items-center justify-center gap-2 rounded-xl bg-[#c9183e] px-5 py-2.5 max-[700px]:py-1.5 text-sm font-bold text-white shadow-lg shadow-black/15 transition-colors hover:bg-[#a31333] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              {t('nav.give')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         </nav>
 
       </header>
