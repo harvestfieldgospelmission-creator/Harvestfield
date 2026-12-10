@@ -61,7 +61,7 @@ const NAV_GROUPS: { label: string; items: { id: PageId; label: string }[] }[] = 
 ];
 
 const MOBILE_LINK_CLASS =
-  'flex min-h-10 max-[700px]:min-h-9 w-full items-center gap-3 rounded-xl px-3 py-2 max-[700px]:py-1 text-sm font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
+  'flex min-h-10 max-[700px]:min-h-10 w-full items-center gap-3 rounded-xl px-3 py-2 max-[700px]:py-1.5 text-sm font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
 const DESKTOP_LINK_CLASS =
   'block rounded-lg px-3 py-2.5 text-sm text-stone-700 transition-colors hover:bg-stone-100 hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800';
 const MOBILE_LINK_ICONS: Partial<Record<PageId, LucideIcon>> = {
@@ -170,7 +170,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
     >
       {icon ? (
         <>
-          <span className="flex h-8 w-8 max-[700px]:h-6 max-[700px]:w-6 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#78c9b2]">
+          <span className="flex h-8 w-8 max-[700px]:h-7 max-[700px]:w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#78c9b2]">
             {icon}
           </span>
           <span>{label}</span>
@@ -184,12 +184,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
     return pageLink(
       id,
       label,
-      `group flex min-h-10 max-[700px]:min-h-8 w-full items-center gap-2 rounded-xl border px-2 py-1.5 max-[700px]:py-0.5 text-left text-xs font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white max-[700px]:text-[10px] sm:text-[13px] ${
+      `group flex min-h-10 max-[700px]:min-h-10 w-full items-center gap-2 rounded-xl border px-2 py-1.5 max-[700px]:py-1.5 text-left text-xs font-semibold leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white max-[700px]:text-[11px] sm:text-[13px] ${
         active
           ? 'border-[#72c5ad]/40 bg-[#008064] text-white shadow-sm'
           : 'border-white/[0.06] bg-white/[0.035] text-white/80 hover:border-white/15 hover:bg-white/10 hover:text-white'
       }`,
-      Icon ? <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-white' : 'text-[#78c9b2]'}`} aria-hidden="true" /> : undefined,
+      Icon ? <Icon className={`h-[18px] w-[18px] shrink-0 ${active ? 'text-white' : 'text-[#78c9b2]'}`} aria-hidden="true" /> : undefined,
     );
   };
 
@@ -303,9 +303,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             </div>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-hidden px-3 py-2.5 max-[700px]:py-1.5 max-[560px]:py-0.5">
-            <div className="space-y-2 max-[700px]:space-y-1 max-[560px]:space-y-0.5">
-              <div className="rounded-xl border border-white/10 bg-white/[0.045] p-1 max-[700px]:p-0.5">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-2.5 max-[700px]:py-2 max-[560px]:py-1.5">
+            <div className="space-y-2 max-[700px]:space-y-1.5 max-[560px]:space-y-1">
+              <div className="rounded-xl border border-white/10 bg-white/[0.045] p-1 max-[700px]:p-1">
                 {pageLink(
                   'home',
                   t('nav.home'),
@@ -313,13 +313,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                   <Home className="h-4 w-4" aria-hidden="true" />,
                 )}
               </div>
-              <div className="grid grid-cols-2 items-start gap-2 max-[700px]:gap-1.5 max-[560px]:gap-1">
+              <div className="grid grid-cols-2 items-start gap-2 max-[700px]:gap-2 max-[560px]:gap-1.5">
                 {NAV_GROUPS.map((group) => (
-                  <section key={group.label} className="rounded-xl border border-white/10 bg-white/[0.045] p-2 max-[700px]:p-1.5 max-[560px]:p-1">
+                  <section key={group.label} className="rounded-xl border border-white/10 bg-white/[0.045] p-2 max-[700px]:p-2 max-[560px]:p-1.5">
                     <h2 className="px-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#78c9b2]">
                       {t(group.label)}
                     </h2>
-                    <div className="mt-1.5 space-y-1 max-[700px]:mt-1 max-[700px]:space-y-0.5">
+                    <div className="mt-1.5 space-y-1.5 max-[700px]:mt-1.5 max-[700px]:space-y-1 max-[560px]:space-y-1">
                       {group.items.map((item) => mobilePageLink(item.id, t(item.label)))}
                     </div>
                   </section>
@@ -332,7 +332,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             <button
               type="button"
               onClick={() => handleNav('partner')}
-              className="inline-flex min-h-11 max-[700px]:min-h-9 w-full items-center justify-center gap-2 rounded-xl bg-[#c9183e] px-5 py-2.5 max-[700px]:py-1.5 text-sm font-bold text-white shadow-lg shadow-black/15 transition-colors hover:bg-[#a31333] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex min-h-11 max-[700px]:min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#c9183e] px-5 py-2.5 max-[700px]:py-2 text-sm font-bold text-white shadow-lg shadow-black/15 transition-colors hover:bg-[#a31333] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               {t('nav.give')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
