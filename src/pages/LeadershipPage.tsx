@@ -28,10 +28,10 @@ const FEATURED_PROFILES = [
 
 const LEADERSHIP_TEAM: { name: string; role?: string; image: string; alt: string }[] = [
   {
-    name: DIRECTOR_PROFILE.name,
-    role: DIRECTOR_PROFILE.role,
-    image: DIRECTOR_PROFILE.image,
-    alt: DIRECTOR_PROFILE.alt,
+    name: 'Pst Innocent Ebeku',
+    role: 'Mission Pastor',
+    image: '/assets/field/innocent-ebeku-akpotu.jpeg',
+    alt: 'Pastor Innocent Ebeku, Mission Pastor',
   },
   {
     name: 'Pst Jonathan Omonogun',
@@ -40,10 +40,10 @@ const LEADERSHIP_TEAM: { name: string; role?: string; image: string; alt: string
     alt: 'Pastor Jonathan Omonogun, Prayer Director',
   },
   {
-    name: 'Pst Innocent Ebeku Akpotu',
-    role: 'Mission Pastor',
-    image: '/assets/field/innocent-ebeku-akpotu.jpeg',
-    alt: 'Pastor Innocent Ebeku Akpotu, Mission Pastor',
+    name: DIRECTOR_PROFILE.name,
+    role: DIRECTOR_PROFILE.role,
+    image: DIRECTOR_PROFILE.image,
+    alt: DIRECTOR_PROFILE.alt,
   },
   {
     name: 'Teacher Ernest Elems-Peter Olowu',
