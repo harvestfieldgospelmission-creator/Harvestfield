@@ -1,0 +1,9 @@
+name = "harvestfield-email-service"
+main = "src/index.js"
+compatibility_date = "2026-12-10"
+
+[[send_email]]
+name = "EMAIL"
+remote = true
+allowed_destination_addresses = ["harvestfieldgospelsmission@gmail.com"]
+allowed_sender_addresses = ["website@harvestfieldgospelmission.org"]
