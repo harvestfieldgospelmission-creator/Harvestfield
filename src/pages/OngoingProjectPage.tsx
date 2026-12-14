@@ -92,7 +92,7 @@ export const OngoingProjectPage: React.FC<OngoingProjectPageProps> = ({ onNaviga
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <figure className="overflow-hidden rounded-2xl border border-stone-200 bg-[#f8f7f3] shadow-sm sm:col-span-2">
-              <img src={PROJECT_PROGRESS_IMAGE} alt="Block walls of the four-bedroom mission house under construction" className="max-h-[ thirty ] aspect-[4/3] w-full object-cover sm:aspect-[16/10]" />
+              <img src={PROJECT_PROGRESS_IMAGE} alt="Block walls of the four-bedroom mission house under construction" className="aspect-[4/3] w-full object-cover sm:aspect-[16/10]" />
               <figcaption className="px-4 py-3 text-xs leading-5 text-stone-600">Current site photograph: blockwork and room divisions taking shape.</figcaption>
             </figure>
             <figure className="overflow-hidden rounded-2xl border border-stone-200 bg-[#f8f7f3] shadow-sm sm:col-span-2">
