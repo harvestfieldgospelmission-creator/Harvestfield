@@ -119,6 +119,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
     };
   }, [closeNavigation, mobileOpen, openDropdown]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) closeNavigation();
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [closeNavigation, mobileOpen]);
+
   const languageSelector = (className: string, compact = false) => (
     <label className={className}>
       <span className="sr-only">{t('nav.selectLanguage')}</span>
@@ -267,18 +285,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
           aria-label="Mobile navigation"
           aria-hidden={!mobileOpen}
           inert={!mobileOpen}
-          className={`absolute right-4 top-full z-[60] max-h-[calc(100dvh-5rem)] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-b-2xl border border-stone-200 bg-white text-stone-800 shadow-xl transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none lg:hidden ${mobileOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}
+          className={`absolute left-2 right-2 top-full z-[60] max-h-[calc(100dvh-5rem)] w-auto origin-top overflow-y-auto overscroll-contain rounded-b-2xl border border-stone-200 bg-white text-stone-800 shadow-[0_18px_45px_rgba(5,45,86,.22)] transition-[opacity,transform,visibility] duration-200 ease-out motion-safe:will-change-[opacity,transform] sm:left-auto sm:right-6 sm:w-[min(24rem,calc(100vw-3rem))] motion-reduce:transition-none lg:hidden ${mobileOpen ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-2 scale-[0.98] opacity-0'}`}
         >
-          <div className="flex items-center gap-3 border-b border-stone-200 px-4 py-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-white p-1 shadow-sm">
-              <img src="/assets/harvest-field-favicon.png" alt="" className="h-full w-full object-contain" />
-            </span>
-            <div className="min-w-0">
-              <p className="font-serif text-base font-semibold leading-tight text-forest-950">{t('nav.explore')}</p>
-              <p className="mt-0.5 text-[11px] leading-snug text-stone-500">{t('nav.exploreHint')}</p>
-            </div>
-          </div>
-
           <div className="bg-white px-4 py-2 text-black">
             <div className="flex flex-col">
               <div className="border-b border-stone-200 pb-2">
