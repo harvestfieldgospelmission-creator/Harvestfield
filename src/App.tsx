@@ -14,6 +14,7 @@ import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { MissionPage } from './pages/MissionPage';
 import { AcademyPage } from './pages/AcademyPage';
+import { OngoingProjectPage } from './pages/OngoingProjectPage';
 import { PrayerPage } from './pages/PrayerPage';
 import { LeadershipPage } from './pages/LeadershipPage';
 import { GalleryPage } from './pages/GalleryPage';
@@ -31,6 +32,7 @@ const VALID_PAGES: PageId[] = [
   'home',
   'mission',
   'academy',
+  'ongoing-project',
   'leadership',
   'gallery',
   'journal',
@@ -46,6 +48,7 @@ const PAGE_METADATA_KEYS: Record<PageId, { title: string; description: string }>
   home: { title: 'metadata.home.title', description: 'metadata.home.description' },
   mission: { title: 'metadata.mission.title', description: 'metadata.mission.description' },
   academy: { title: 'metadata.academy.title', description: 'metadata.academy.description' },
+  'ongoing-project': { title: 'metadata.ongoingProject.title', description: 'metadata.ongoingProject.description' },
   leadership: { title: 'metadata.leadership.title', description: 'metadata.leadership.description' },
   gallery: { title: 'metadata.gallery.title', description: 'metadata.gallery.description' },
   journal: { title: 'metadata.journal.title', description: 'metadata.journal.description' },
@@ -266,6 +269,7 @@ export default function App() {
         )}
         {currentPage === 'mission' && <MissionPage onNavigate={(page) => handleNavigate(page)} />}
         {currentPage === 'academy' && <AcademyPage onNavigate={(page) => handleNavigate(page)} />}
+        {currentPage === 'ongoing-project' && <OngoingProjectPage onNavigate={(page) => handleNavigate(page)} />}
         {currentPage === 'leadership' && <LeadershipPage onNavigate={(page) => handleNavigate(page)} />}
         {currentPage === 'gallery' && (
           <GalleryPage

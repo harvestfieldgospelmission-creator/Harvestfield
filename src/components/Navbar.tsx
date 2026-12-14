@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
+  Building2,
   Camera,
   ChevronDown,
   Compass,
@@ -39,6 +40,7 @@ const NAV_GROUPS: { label: string; items: { id: PageId; label: string }[] }[] = 
     label: 'nav.groups.work',
     items: [
       { id: 'academy', label: 'nav.academy' },
+      { id: 'ongoing-project', label: 'Ongoing Project' },
     ],
   },
   {
@@ -69,6 +71,7 @@ const MOBILE_LINK_ICONS: Partial<Record<PageId, LucideIcon>> = {
   mission: Compass,
   leadership: Users,
   academy: GraduationCap,
+  'ongoing-project': Building2,
   gallery: Camera,
   journal: BookOpen,
   testimonials: MessageCircle,

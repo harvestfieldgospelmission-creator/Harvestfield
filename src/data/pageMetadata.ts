@@ -11,6 +11,10 @@ export const PAGE_METADATA: Record<PageId, { title: string; description: string 
     description:
       'Learn about Harvest Field Gospel Mission, its outreach, discipleship, and community work.',
   },
+  'ongoing-project': {
+    title: "Ongoing Mission House Project | Harvest Field Gospel Mission Int'l",
+    description: 'Follow the four-bedroom bungalow mission house project in Omoku, see construction progress, and support the work.',
+  },
   academy: {
     title: "Harvest Field Academy | Harvest Field Gospel Mission Int'l",
     description: 'Discover the school Harvest Field Gospel Mission is working to establish in Omoku, raising godly children and restoring hope to less privileged families.',
