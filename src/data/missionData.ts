@@ -2,6 +2,7 @@ export type PageId =
   | 'home'
   | 'mission'
   | 'academy'
+  | 'ongoing-project'
   | 'leadership'
   | 'gallery'
   | 'journal'
