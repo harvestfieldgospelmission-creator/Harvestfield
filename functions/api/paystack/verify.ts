@@ -26,10 +26,12 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     return json({ verified: false, status: "unknown", message: "We could not confirm this transaction with Paystack yet. Please try again shortly." }, 502);
   }
 
-  if (payment.status === "failed" || payment.status === "reversed") {
+  if (payment.status === "failed" || payment.status === "reversed" || payment.status === "abandoned") {
     return json({ verified: false, status: "failed", message: payment.status === "reversed"
       ? "Paystack reports that this transaction was reversed. If you need help, contact our team with the reference below."
-      : "Paystack reports that this payment was not completed. You can return to the giving page and try again." });
+      : payment.status === "abandoned"
+        ? "This payment was not completed at checkout. You can return to the giving page and try again."
+        : "Paystack reports that this payment was not completed. You can return to the giving page and try again." });
   }
 
   if (payment.status !== "success") {
