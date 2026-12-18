@@ -17,7 +17,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     return json({ verified: false, status: "unknown", message: "We could not connect to Paystack to verify your payment. Please try again shortly." }, 502);
   }
 
-  let result: { status?: boolean; data?: { status?: string; reference?: string; amount?: number; currency?: string; customer?: { email?: string }; metadata?: { donor_name?: string } } };
+  let result: { status?: boolean; data?: { status?: string; reference?: string; amount?: number; currency?: string; paid_at?: string | null; channel?: string; customer?: { email?: string }; metadata?: { donor_name?: string } } };
   try { result = await response.json() as typeof result; }
   catch { return json({ verified: false, status: "unknown", message: "Paystack returned an empty or invalid verification response. Please keep your receipt and try again." }, 502); }
 
@@ -42,5 +42,15 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     return json({ verified: false, status: "unknown", message: "The transaction details could not be validated. Please contact our team with your payment reference." }, 502);
   }
 
-  return json({ verified: true, status: "success", amount: payment.amount! / 100, currency: "NGN", donorName: payment.metadata?.donor_name || "", email: payment.customer?.email || "", reference });
+  return json({
+    verified: true,
+    status: "success",
+    amount: payment.amount! / 100,
+    currency: "NGN",
+    donorName: payment.metadata?.donor_name || "",
+    email: payment.customer?.email || "",
+    paidAt: typeof payment.paid_at === "string" ? payment.paid_at : null,
+    channel: typeof payment.channel === "string" ? payment.channel : null,
+    reference,
+  });
 };

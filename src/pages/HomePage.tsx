@@ -42,6 +42,7 @@ const HERO_SPOTS = [
     image: '/assets/replacement-photos/WhatsApp Image 2026-11-16 at 5.46.53 PM.jpeg',
     location: 'Harvest Field Student Conference',
     caption: 'Students arriving for the Students’ Conference.',
+    isFlyer: false,
   },
   {
     id: 'community-support',
@@ -51,6 +52,7 @@ const HERO_SPOTS = [
     image: '/assets/replacement-photos/WhatsApp Image 2026-11-16 at 5.01.52 PM.jpeg',
     location: 'Harvest Field Community Outreach',
     caption: 'Mission representatives present food items and drinking water for community support.',
+    isFlyer: false,
   },
   {
     id: 'students-conference',
@@ -60,6 +62,17 @@ const HERO_SPOTS = [
     image: '/assets/replacement-photos/WhatsApp Image 2026-11-16 at 5.46.14 PM.jpeg',
     location: 'Harvest Field Student Conference',
     caption: 'Students come together for the Students Conference.',
+    isFlyer: false,
+  },
+  {
+    id: 'mercy-and-manifestation-2027',
+    photoId: 'g90',
+    label: 'Mercy and Manifestation 2027 flyer',
+    heading: 'Mercy and Manifestation 2027',
+    image: '/assets/field/mercy-and-manifestation-2027.jpeg',
+    location: 'Omoku, Rivers State',
+    caption: 'Official flyer for the Mercy and Manifestation 2027 programme.',
+    isFlyer: true,
   },
 ];
 
@@ -148,6 +161,37 @@ export const HomePage: React.FC<HomePageProps> = ({
   const featuredPost = localizedJournalPosts[0];
   const secondaryPosts = localizedJournalPosts.slice(1, 3);
   const previewGallery = localizedGalleryPhotos.slice(0, 6);
+  const heroControls = (
+    <div className={`flex max-w-sm items-center justify-between pt-1 ${heroSpot.isFlyer ? 'rounded-full border border-white/40 bg-black/55 px-3 py-1' : ''}`}>
+      <div className="flex items-center gap-2" role="group" aria-label="Choose hero image">
+        {HERO_SPOTS.map((spot, index) => (
+          <button
+            key={spot.id}
+            type="button"
+            onClick={() => setHeroIndex(index)}
+            aria-label={t('Show {{label}} image', { label: spot.label })}
+            aria-pressed={heroIndex === index}
+            className="inline-flex h-8 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span className={`h-2 rounded-full transition-all ${heroIndex === index ? 'w-7 bg-harvest-400' : 'w-2 bg-white/70'}`} />
+          </button>
+        ))}
+      </div>
+      {!prefersReducedMotion && (
+        <button
+          type="button"
+          onClick={() => {
+            if (heroPaused) setHeroHovered(false);
+            setHeroPaused(!heroPaused);
+          }}
+          aria-label={heroPaused ? 'Resume slideshow' : 'Pause slideshow'}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/20 text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          {heroPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
+        </button>
+      )}
+    </div>
+  );
 
   const handlePrayerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -188,7 +232,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     <div>
       {/* Cinematic mission welcome — uses the ministry's own field photographs */}
       <section
-        className="relative isolate min-h-[70svh] overflow-hidden bg-forest-950"
+        className={`relative isolate overflow-hidden ${heroSpot.isFlyer ? 'aspect-[16/9] max-h-[85svh] bg-[#f4f3e7]' : 'min-h-[70svh] bg-forest-950'}`}
         onMouseEnter={() => setHeroHovered(true)}
         onMouseLeave={() => setHeroHovered(false)}
         role="region"
@@ -200,17 +244,18 @@ export const HomePage: React.FC<HomePageProps> = ({
             <img
               key={spot.id}
               src={spot.image}
-              alt=""
+              alt={spot.isFlyer ? 'Mercy and Manifestation 2027 programme flyer in Omoku, Rivers State.' : ''}
               fetchPriority={index === 0 ? 'high' : 'auto'}
-              className={`absolute inset-0 h-full w-full object-cover object-[center_28%] transition-opacity duration-1000 ${
+              className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${spot.isFlyer ? 'bg-[#f4f3e7] object-contain' : 'object-cover object-[center_28%]'} ${
                 index === heroIndex ? 'opacity-100' : 'opacity-0'
               }`}
             />
           ))}
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,24,15,0.82)_0%,rgba(5,24,15,0.56)_48%,rgba(5,24,15,0.08)_100%),linear-gradient(0deg,rgba(5,24,15,0.22),transparent_55%)]" />
+          {!heroSpot.isFlyer && <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,24,15,0.82)_0%,rgba(5,24,15,0.56)_48%,rgba(5,24,15,0.08)_100%),linear-gradient(0deg,rgba(5,24,15,0.22),transparent_55%)]" />}
         </div>
 
-        <div className="relative z-10 mx-auto flex min-h-[70svh] max-w-7xl items-center px-5 py-4 sm:px-8 sm:py-6 lg:px-10">
+        <div className={`relative z-10 mx-auto flex ${heroSpot.isFlyer ? 'aspect-[16/9] max-h-[85svh] items-end justify-center px-3 py-2 sm:px-8' : 'min-h-[70svh] max-w-7xl items-center px-5 py-4 sm:px-8 sm:py-6 lg:px-10'}`}>
+          {heroSpot.isFlyer ? heroControls : (
           <div className="max-w-3xl space-y-4 text-white sm:space-y-5">
             <p className="inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-harvest-400">
               <span className="h-px w-9 bg-harvest-400" />
@@ -249,44 +294,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span>Rural &amp; Foreign Missions</span>
             </div>
 
-            <div className="flex max-w-sm items-center justify-between pt-1">
-              <div className="flex items-center gap-2" role="group" aria-label="Choose hero image">
-                {HERO_SPOTS.map((spot, index) => (
-                  <button
-                    key={spot.id}
-                    type="button"
-                    onClick={() => setHeroIndex(index)}
-                    aria-label={t('Show {{label}} image', { label: spot.label })}
-                    aria-pressed={heroIndex === index}
-                    className="inline-flex h-8 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <span
-                      className={`h-2 rounded-full transition-all ${
-                        heroIndex === index ? 'w-7 bg-harvest-400' : 'w-2 bg-white/70'
-                      }`}
-                    />
-                  </button>
-                ))}
-              </div>
-              {!prefersReducedMotion && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (heroPaused) setHeroHovered(false);
-                    setHeroPaused(!heroPaused);
-                  }}
-                  aria-label={heroPaused ? 'Resume slideshow' : 'Pause slideshow'}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/20 text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  {heroPaused ? (
-                    <Play className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <Pause className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </button>
-              )}
-            </div>
+            {heroControls}
           </div>
+          )}
         </div>
       </section>
 

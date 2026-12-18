@@ -7,8 +7,25 @@ import { LocalizedContent } from '../i18n';
 
 interface PartnerPageProps { onNavigate: (page: PageId) => void; }
 
+const SUGGESTED_AMOUNTS = [1000, 5000, 10000, 25000];
+const formatNaira = (amount: number) =>
+  new Intl.NumberFormat('en-NG', {
+    style: 'currency',
+    currency: 'NGN',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+
 export const PartnerPage: React.FC<PartnerPageProps> = ({ onNavigate }) => {
-  const [amount, setAmount] = useState(''); const [email, setEmail] = useState(''); const [donorName, setDonorName] = useState(''); const [error, setError] = useState(''); const [loading, setLoading] = useState(false);
+  const [amount, setAmount] = useState('');
+  const [email, setEmail] = useState('');
+  const [donorName, setDonorName] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const numericAmount = Number(amount);
+  const amountForDisplay = Number.isFinite(numericAmount) && numericAmount > 0
+    ? formatNaira(numericAmount)
+    : 'Enter an amount to see your total.';
   const scrollToGivingDetails = () => document.getElementById('giving-details')?.scrollIntoView({ behavior: 'smooth' });
   const startPayment = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault(); setError(''); const value = Number(amount);
@@ -34,7 +51,41 @@ export const PartnerPage: React.FC<PartnerPageProps> = ({ onNavigate }) => {
       <div className="max-w-2xl space-y-2"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-harvest-600">Secure online giving</p><h2 id="giving-details-heading" className="font-serif text-3xl font-semibold text-forest-950 sm:text-4xl">Give a gift of hope</h2><p className="text-sm leading-relaxed text-stone-600">Enter the amount you would like to give. You will complete your donation securely on Paystack.</p></div>
       <div className="grid gap-7 lg:grid-cols-[1fr_0.85fr]">
         <form onSubmit={startPayment} className="space-y-5 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <div><label htmlFor="donation-amount" className="mb-2 block text-sm font-semibold text-forest-950">Donation amount (NGN)</label><div className="flex overflow-hidden rounded-xl border border-stone-300 focus-within:border-forest-700 focus-within:ring-2 focus-within:ring-forest-100"><span className="flex items-center bg-stone-50 px-4 font-semibold text-stone-600">₦</span><input id="donation-amount" type="number" min="100" max="5000000" step="0.01" required value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="Enter amount" className="min-h-14 w-full border-0 px-4 text-lg font-semibold text-forest-950 outline-none focus:ring-0" /></div><p className="mt-2 text-xs text-stone-500">Minimum ₦100. Give any amount within your means.</p></div>
+          <div>
+            <label htmlFor="donation-amount" className="mb-2 block text-sm font-semibold text-forest-950">Donation amount (NGN)</label>
+            <div className="flex overflow-hidden rounded-xl border border-stone-300 focus-within:border-forest-700 focus-within:ring-2 focus-within:ring-forest-100">
+              <span className="flex items-center bg-stone-50 px-4 font-semibold text-stone-600" aria-hidden="true">₦</span>
+              <input id="donation-amount" type="number" min="100" max="5000000" step="0.01" required value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="Enter amount" className="min-h-14 w-full min-w-0 border-0 px-4 text-lg font-semibold text-forest-950 outline-none focus:ring-0" />
+            </div>
+            <p className="mt-2 text-xs text-stone-500">Minimum ₦100; maximum ₦5,000,000. Enter up to two decimal places.</p>
+            <div className="mt-4">
+              <p className="mb-2 text-xs font-semibold text-stone-600">Choose an amount or enter your own.</p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {SUGGESTED_AMOUNTS.map((suggestedAmount) => (
+                  <button
+                    key={suggestedAmount}
+                    type="button"
+                    onClick={() => setAmount(String(suggestedAmount))}
+                    aria-pressed={amount === String(suggestedAmount)}
+                    className={`min-h-11 rounded-lg border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 ${
+                      amount === String(suggestedAmount)
+                        ? 'border-forest-800 bg-forest-50 text-forest-950'
+                        : 'border-stone-300 bg-white text-stone-700 hover:border-forest-700'
+                    }`}
+                  >
+                    {formatNaira(suggestedAmount)}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div aria-live="polite" className="mt-4 rounded-xl border border-emerald-100 bg-emerald-50/70 px-4 py-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-sm font-semibold text-forest-950">Amount to pay</span>
+                <span className="text-lg font-bold text-forest-900">{amountForDisplay}</span>
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-stone-600">This is the donation amount sent to Paystack. Any applicable charges will be shown at checkout.</p>
+            </div>
+          </div>
           <div><label htmlFor="donor-name" className="mb-2 block text-sm font-semibold text-forest-950">Your name <span className="font-normal text-stone-400">(optional)</span></label><input id="donor-name" value={donorName} onChange={(e) => setDonorName(e.target.value)} maxLength={100} autoComplete="name" placeholder="Enter your name" className="min-h-12 w-full rounded-xl border border-stone-300 px-4 outline-none focus:border-forest-700 focus:ring-2 focus:ring-forest-100" /></div>
           <div><label htmlFor="donor-email" className="mb-2 block text-sm font-semibold text-forest-950">Email address</label><input id="donor-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com" className="min-h-12 w-full rounded-xl border border-stone-300 px-4 outline-none focus:border-forest-700 focus:ring-2 focus:ring-forest-100" /><p className="mt-2 text-xs text-stone-500">Paystack uses this to send your payment receipt.</p></div>
           {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}

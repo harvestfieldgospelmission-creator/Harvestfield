@@ -90,7 +90,9 @@ export const MISSION_INFO = {
   name: "Harvest Field Gospel Mission Int'l",
   shortName: 'Harvest Field',
   tagline: 'Kingdom-minded believers, taking the nations for Christ.',
-  headOffice: 'No. 17 Rev. Dr. Okoroma St, Omoku, Rivers State',
+  headOffice:
+    'No. 17 Rev. Dr. Okoroma Street, by Frankried Hotel Road, Omoku, ONELGA, Rivers State, Nigeria',
+  officeCoordinates: { latitude: 5.3449, longitude: 6.6526 },
   fellowshipVenue:
     'All Power Liberation Church Hall, behind Osere Dengo Petrol Station, Ikiri Road, Omoku, Rivers State',
   officeHours: 'Mon – Fri · 9:00 AM – 3:00 PM',
@@ -1052,6 +1054,16 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     program: 'Three-Day Soul-Winning Crusade',
     caption: 'Official flyer for the Jesus, the Light of Men crusade, 17–19 December 2026.',
     aspect: 'portrait',
+  },
+  {
+    id: 'g90',
+    src: '/assets/field/mercy-and-manifestation-2027.jpeg',
+    title: 'Mercy and Manifestation 2027',
+    region: 'Official Flyers',
+    location: 'Omoku, Rivers State',
+    program: 'Mercy and Manifestation',
+    caption: 'Official flyer for the Mercy and Manifestation 2027 programme.',
+    aspect: 'landscape',
   },
   {
     id: 'g13',

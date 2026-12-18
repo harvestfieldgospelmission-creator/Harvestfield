@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Check, CheckCircle2, HeartHandshake, LoaderCircle, RefreshCw, ShieldCheck, XCircle, Sparkles, Copy, Mail } from 'lucide-react';
+import { ArrowLeft, Check, CheckCircle2, HeartHandshake, LoaderCircle, RefreshCw, ShieldCheck, XCircle, Sparkles, Copy, Mail, Share2, Printer } from 'lucide-react';
 import { LocalizedContent } from '../i18n';
 
 type PaymentState =
   | { status: 'checking' }
-  | { status: 'verified'; amount: number; donorName: string; reference: string }
+  | { status: 'verified'; amount: number; donorName: string; email: string; paidAt: string | null; channel: string | null; reference: string }
   | { status: 'failed'; message: string; reference: string }
   | { status: 'pending'; message: string; reference: string }
   | { status: 'unverified'; message: string; reference: string }
@@ -36,6 +36,13 @@ const isFormName = (value: string | null): value is FormName =>
 const formatNaira = (amount: number) =>
   new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
 
+const formatPaymentDate = (value: string) => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? ''
+    : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+};
+
 export const ThankYouPage: React.FC = () => {
   const params = new URLSearchParams(window.location.search);
   const reference = params.get('reference') || params.get('trxref') || '';
@@ -44,6 +51,7 @@ export const ThankYouPage: React.FC = () => {
   const [payment, setPayment] = useState<PaymentState>(reference ? { status: 'checking' } : { status: 'not-payment' });
   const [attempt, setAttempt] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [receiptNotice, setReceiptNotice] = useState('');
 
   useEffect(() => {
     if (!reference) { setPayment({ status: 'not-payment' }); return; }
@@ -58,7 +66,15 @@ export const ThankYouPage: React.FC = () => {
         const data = await response.json();
         if (cancelled) return;
         if (response.ok && data.verified && data.status === 'success') {
-          setPayment({ status: 'verified', amount: Number(data.amount), donorName: data.donorName || '', reference });
+          setPayment({
+            status: 'verified',
+            amount: Number(data.amount),
+            donorName: typeof data.donorName === 'string' ? data.donorName : '',
+            email: typeof data.email === 'string' ? data.email : '',
+            paidAt: typeof data.paidAt === 'string' ? data.paidAt : null,
+            channel: typeof data.channel === 'string' ? data.channel : null,
+            reference,
+          });
         } else if (data.status === 'failed') {
           setPayment({ status: 'failed', message: data.message || 'This payment was not completed.', reference });
         } else if (data.status === 'pending') {
@@ -78,9 +94,39 @@ export const ThankYouPage: React.FC = () => {
     try {
       await navigator.clipboard.writeText(reference);
       setCopied(true);
+      setReceiptNotice('Transaction reference copied.');
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
+      setReceiptNotice('Could not copy the transaction reference on this device.');
+    }
+  };
+  const shareReceipt = async () => {
+    if (payment.status !== 'verified') return;
+    const receiptText = [
+      'Harvest Field Gospel Mission International',
+      'Verified donation receipt',
+      `Amount: ${formatNaira(payment.amount)}`,
+      payment.donorName ? `Donor: ${payment.donorName}` : '',
+      payment.paidAt ? `Paid on: ${formatPaymentDate(payment.paidAt) || payment.paidAt}` : '',
+      `Reference: ${payment.reference}`,
+    ].filter(Boolean).join('\n');
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Harvest Field donation receipt', text: receiptText });
+        setReceiptNotice('Receipt shared successfully.');
+        return;
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(receiptText);
+      setReceiptNotice('Receipt details copied. Paste them into a message to share.');
+    } catch {
+      setReceiptNotice('Sharing and copying are unavailable on this device. Use Print / Save receipt instead.');
     }
   };
 
@@ -109,36 +155,40 @@ export const ThankYouPage: React.FC = () => {
         </div>}
 
         {payment.status === 'verified' && <div className="animate-[hf-payment-pop_650ms_cubic-bezier(.2,.8,.2,1)_both]">
-          <div className="relative mx-auto flex h-28 w-28 items-center justify-center">
-            <span className="absolute inset-0 rounded-full border border-emerald-200 bg-emerald-50 shadow-[0_0_0_10px_rgba(16,185,129,0.07)]" />
-            <span className="absolute -right-1 top-1 flex h-8 w-8 items-center justify-center rounded-full bg-amber-400 text-white shadow-lg"><Sparkles className="h-4 w-4" /></span>
-            <span className="relative flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-[#12a875] to-[#08734f] text-white shadow-[0_12px_28px_rgba(8,115,79,0.35)] ring-4 ring-white"><Check className="h-11 w-11 stroke-[3]" /></span>
-          </div>
-          <p className="mt-8 text-[11px] font-extrabold uppercase tracking-[0.25em] text-emerald-700">Payment confirmed · Paystack</p>
-          <h1 className="mt-3 font-serif text-4xl font-bold leading-tight tracking-tight text-[#07386b] sm:text-5xl">Payment successful!</h1>
-          <p className="mt-3 text-base text-slate-500 sm:text-lg">Thank you for standing with us{payment.donorName ? `, ${payment.donorName}` : ''}.</p>
-
-          <div className="mx-auto mt-8 max-w-md rounded-3xl border border-emerald-100 bg-gradient-to-br from-[#f3fcf8] to-white p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Your gift</p>
-            <p className="mt-2 break-words text-4xl font-extrabold tracking-tight text-[#08734f] sm:text-5xl">{formatNaira(payment.amount)}</p>
-            <div className="mx-auto mt-6 h-px max-w-xs bg-emerald-100" />
-            <div className="mt-5 flex items-center justify-center gap-2 text-sm font-semibold text-emerald-800"><CheckCircle2 className="h-4 w-4" /> Verified successfully</div>
-          </div>
-
-          <p className="mx-auto mt-7 max-w-lg text-sm leading-7 text-slate-600 sm:text-base">Your generosity helps us share the Gospel, encourage children and young people, and bring hope to communities. Multiple Multiplied Harvest In Jesus Name. Thanks a million, dearly beloved.</p>
-          <div className="mx-auto mt-7 max-w-lg rounded-2xl bg-[#f8f7f2] px-5 py-5">
-            <p className="font-serif text-lg italic leading-7 text-[#174a37]">“The Lord bless you and keep you; the Lord make His face shine upon you and be gracious to you.”</p>
-            <p className="mt-2 text-xs font-bold uppercase tracking-wider text-amber-700">Numbers 6:24–25</p>
-          </div>
-          <div className="mx-auto mt-7 max-w-md rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 text-left">
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">Transaction reference</p>
-            <div className="mt-1 flex min-w-0 items-center justify-between gap-2">
-              <span className="min-w-0 break-all font-mono text-xs text-slate-600">{payment.reference}</span>
-              <button type="button" onClick={copyReference} className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-[#07386b] hover:bg-white" aria-label="Copy transaction reference"><Copy className="h-3.5 w-3.5" />{copied ? 'Copied' : 'Copy'}</button>
+          <div className="mx-auto max-w-xl text-left">
+            <div className="flex items-start gap-3">
+              <span className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><Check className="h-6 w-6 stroke-[3]" /></span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-emerald-700">Payment confirmed · Paystack</p>
+                <h1 className="mt-1 font-serif text-3xl font-bold leading-tight tracking-tight text-[#07386b] sm:text-4xl">Donation receipt</h1>
+                <p className="mt-1 text-sm text-slate-500">Thank you for standing with us.{payment.donorName && <span> {payment.donorName}</span>}</p>
+              </div>
             </div>
+
+            <div id="payment-receipt" className="mt-7 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div className="border-b border-dashed border-slate-200 bg-[#f3fcf8] px-5 py-5 sm:px-7">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Amount received</p>
+                <p className="mt-1 break-words text-3xl font-extrabold tracking-tight text-[#08734f] sm:text-4xl">{formatNaira(payment.amount)}</p>
+                <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800"><CheckCircle2 className="h-4 w-4" /> Payment verified</div>
+              </div>
+              <dl className="grid grid-cols-1 gap-x-8 gap-y-4 px-5 py-5 text-left sm:grid-cols-2 sm:px-7">
+                {payment.donorName && <div className="min-w-0"><dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Donor</dt><dd className="mt-1 break-words text-sm font-semibold text-slate-700">{payment.donorName}</dd></div>}
+                {payment.email && <div className="min-w-0"><dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Email</dt><dd className="mt-1 break-all text-sm font-semibold text-slate-700">{payment.email}</dd></div>}
+                {payment.paidAt && <div className="min-w-0"><dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Paid on</dt><dd className="mt-1 break-words text-sm font-semibold text-slate-700">{formatPaymentDate(payment.paidAt) || payment.paidAt}</dd></div>}
+                {payment.channel && <div className="min-w-0"><dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Payment method</dt><dd className="mt-1 break-words text-sm font-semibold capitalize text-slate-700">{payment.channel.replace(/[_-]/g, ' ')}</dd></div>}
+                <div className="min-w-0 sm:col-span-2"><dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Transaction reference</dt><dd className="mt-1 flex min-w-0 items-start justify-between gap-2"><span className="min-w-0 break-all font-mono text-xs text-slate-600">{payment.reference}</span><button type="button" onClick={copyReference} className="receipt-no-print inline-flex min-h-8 shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-[#07386b] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600" aria-label="Copy transaction reference"><Copy className="h-3.5 w-3.5" />{copied ? 'Copied' : 'Copy'}</button></dd></div>
+              </dl>
+              <div className="border-t border-slate-100 px-5 py-4 text-xs leading-5 text-slate-500 sm:px-7">Your generosity helps us share the Gospel and bring hope to communities. With gratitude and prayers, Harvest Field Gospel Mission International.</div>
+            </div>
+
+            <div className="receipt-no-print mt-5 flex flex-col gap-2 sm:flex-row">
+              <button type="button" onClick={shareReceipt} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#08734f] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#075d41] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"><Share2 className="h-4 w-4" /> Share receipt</button>
+              <button type="button" onClick={() => window.print()} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-[#07386b] transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"><Printer className="h-4 w-4" /> Print / Save receipt</button>
+            </div>
+            <p className="mt-3 text-center text-sm font-medium text-slate-500" aria-live="polite">{receiptNotice}</p>
           </div>
-          <p className="mt-7 text-sm font-semibold text-[#07386b]">May God richly bless you and your household.</p>
-          <p className="mt-1 text-xs text-slate-400">With gratitude and prayers · Harvest Field Gospel Mission International</p>
+          <p className="mt-6 text-sm font-semibold text-[#07386b]">May God richly bless you and your household.</p>
+          <p className="mt-1 text-xs text-slate-400">“The Lord bless you and keep you.” · Numbers 6:24</p>
         </div>}
 
         {(payment.status === 'failed' || payment.status === 'pending' || payment.status === 'unverified') && <div className="mx-auto max-w-lg py-4" aria-live="polite">
@@ -169,6 +219,6 @@ export const ThankYouPage: React.FC = () => {
         <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.16em] text-slate-400">Secure giving · Powered by Paystack</p>
       </div>
     </section>
-    <style>{`@keyframes hf-payment-pop { 0% { opacity: 0; transform: translateY(14px) scale(.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }`}</style>
+    <style>{`@keyframes hf-payment-pop { 0% { opacity: 0; transform: translateY(14px) scale(.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } } @media print { body * { visibility: hidden !important; } #payment-receipt, #payment-receipt * { visibility: visible !important; } #payment-receipt { position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important; border: 0 !important; box-shadow: none !important; } .receipt-no-print { display: none !important; } }`}</style>
   </main></LocalizedContent>;
 };
