@@ -152,6 +152,10 @@ const translations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
     'Authentic field documentation from school outreaches, rural crusades, discipleship classes, and foreign missions across Cameroon, Tchad Republic, and Côte d’Ivoire.':
       'Des témoignages authentiques de nos actions dans les écoles, campagnes rurales, formations de disciples et missions au Cameroun, au Tchad et en Côte d’Ivoire.',
     'Filter gallery by mission field': 'Filtrer la galerie par champ missionnaire',
+    'Mission Partner Update': 'Actualités des partenaires de la mission',
+    'Appreciation for Support to Repair Our Mission Car': 'Remerciements pour le soutien à la réparation de notre véhicule missionnaire',
+    'Read our letter of thanks to Grace Tabernacle International Church for helping restore the mission vehicle.': 'Lisez notre lettre de remerciement à Grace Tabernacle International Church pour son aide à la remise en état du véhicule missionnaire.',
+    'Download appreciation letter (PDF)': 'Télécharger la lettre de remerciement (PDF)',
     All: 'Tout',
     Cameroon: 'Cameroun',
     'Tchad Republic': 'République du Tchad',
@@ -816,6 +820,10 @@ const translations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
     'Authentic field documentation from school outreaches, rural crusades, discipleship classes, and foreign missions across Cameroon, Tchad Republic, and Côte d’Ivoire.':
       'Imágenes auténticas de actividades escolares, campañas rurales, formación de discípulos y misiones en Camerún, Chad y Costa de Marfil.',
     'Filter gallery by mission field': 'Filtrar galería por campo misionero',
+    'Mission Partner Update': 'Novedades para los colaboradores de la misión',
+    'Appreciation for Support to Repair Our Mission Car': 'Agradecimiento por el apoyo para reparar nuestro vehículo misionero',
+    'Read our letter of thanks to Grace Tabernacle International Church for helping restore the mission vehicle.': 'Lee nuestra carta de agradecimiento a Grace Tabernacle International Church por ayudar a reparar el vehículo misionero.',
+    'Download appreciation letter (PDF)': 'Descargar carta de agradecimiento (PDF)',
     All: 'Todo',
     Cameroon: 'Camerún',
     'Tchad Republic': 'República del Chad',

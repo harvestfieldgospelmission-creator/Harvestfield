@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Facebook, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { MISSION_INFO } from '../data/missionData';
 import { LocalizedContent } from '../i18n';
 
@@ -18,8 +18,9 @@ export const ContactPage: React.FC = () => (
           <section className="rounded-2xl bg-forest-950 p-6 text-white sm:p-8">
             <h2 className="font-serif text-2xl font-semibold">Reach the mission team</h2>
             <div className="mt-6 space-y-4">
-              {MISSION_INFO.phones.map(phone => <a key={phone} href={`tel:${phone.replace(/\s+/g, '')}`} className="flex items-center gap-3 text-sm text-stone-100 hover:text-harvest-400"><Phone className="h-4 w-4 text-harvest-400" />{phone}</a>)}
+              {MISSION_INFO.phones.map(phone => <a key={phone} href={`https://wa.me/${phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" aria-label={`Message us on WhatsApp at ${phone}`} className="flex items-center gap-3 text-sm text-stone-100 hover:text-harvest-400"><MessageCircle className="h-4 w-4 text-harvest-400" />{phone}</a>)}
               {MISSION_INFO.emails.map(email => <a key={email} href={`mailto:${email}`} className="flex items-center gap-3 break-all text-sm text-stone-100 hover:text-harvest-400"><Mail className="h-4 w-4 shrink-0 text-harvest-400" />{email}</a>)}
+              <a href={MISSION_INFO.facebookUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-stone-100 hover:text-harvest-400"><Facebook className="h-4 w-4 text-harvest-400" />Find us on Facebook</a>
             </div>
           </section>
           <section className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">

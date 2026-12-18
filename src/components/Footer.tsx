@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Facebook, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { MISSION_INFO, PageId } from '../data/missionData';
 import { LocalizedContent } from '../i18n';
 import { useTranslation } from 'react-i18next';
@@ -109,13 +109,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
               </a>
-              <button
-                type="button"
-                onClick={() => onNavigate('admin')}
-                className="text-xs text-stone-400 transition-colors hover:text-harvest-400"
+              <a
+                href={MISSION_INFO.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Find Harvest Field Gospel Mission on Facebook"
+                title="Find us on Facebook"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-forest-700 text-stone-100 transition-colors hover:border-harvest-400 hover:text-harvest-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-harvest-400"
               >
-                {t('footer.staff')}
-              </button>
+                <Facebook className="h-5 w-5" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

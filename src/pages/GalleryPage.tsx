@@ -152,6 +152,30 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
         })}
       </div>
 
+      <section
+        aria-labelledby="appreciation-letter-heading"
+        className="flex flex-col gap-5 rounded-2xl border border-stone-200 bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+      >
+        <div className="max-w-2xl space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-harvest-600">
+            Mission Partner Update
+          </p>
+          <h2 id="appreciation-letter-heading" className="font-serif text-2xl font-semibold text-forest-950">
+            Appreciation for Support to Repair Our Mission Car
+          </h2>
+          <p className="text-sm leading-relaxed text-stone-600">
+            Read our letter of thanks to Grace Tabernacle International Church for helping restore the mission vehicle.
+          </p>
+        </div>
+        <a
+          href="/assets/documents/mission-car-repair-appreciation-letter.pdf"
+          download
+          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-forest-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-forest-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-700 focus-visible:ring-offset-2"
+        >
+          Download appreciation letter (PDF)
+        </a>
+      </section>
+
       {/* Fullscreen Lightbox */}
       {activePhoto && lightboxIndex !== null && (
         <div
