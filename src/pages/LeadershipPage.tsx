@@ -16,17 +16,13 @@ const DIRECTOR_PROFILE = {
   summary: 'Pst Wobo Praise serves as the Mission Director of Harvest Field Gospel Mission.',
 };
 
-const FEATURED_PROFILES = [
+const LEADERSHIP_TEAM: { name: string; role?: string; image: string; alt: string }[
   {
     name: 'Susan David',
     role: 'Vice President',
     image: '/assets/field/madamw.jpeg',
     alt: 'Susan David, Vice President',
-    summary: 'Susan David serves as Vice President of Harvest Field Gospel Mission.',
-  },
-];
-
-const LEADERSHIP_TEAM: { name: string; role?: string; image: string; alt: string }[] = [
+  },] = [
   {
     name: 'Pst Innocent Ebeku',
     role: 'Mission Pastor',
@@ -154,40 +150,6 @@ export const LeadershipPage: React.FC<LeadershipPageProps> = ({ onNavigate }) =>
           </div>
         </article>
 
-        <h2 className="mt-8 font-sans text-xl font-bold text-[#07386b]">Mission leadership</h2>
-        <div className="mt-4 grid max-w-3xl grid-cols-1 items-stretch gap-5">
-          {FEATURED_PROFILES.map((profile) => (
-            <article
-              key={profile.name}
-              className="flex h-full flex-col rounded-2xl border border-[#d6e0ea] bg-white p-4 shadow-sm sm:p-6"
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="mx-auto aspect-[4/5] w-full max-w-[13rem] overflow-hidden rounded-2xl border border-harvest-400 bg-white p-1 shadow-sm sm:max-w-[14rem]">
-                  <SafeImage
-                    src={profile.image}
-                    alt={profile.alt}
-                    className="h-full w-full rounded-xl object-cover object-[center_8%]"
-                    fallbackTitle={profile.name}
-                  />
-                </div>
-                <h2 className="mt-1 w-full max-w-md rounded-full bg-forest-900 px-4 py-2 font-serif text-base font-semibold text-white shadow-sm sm:text-lg">
-                  {profile.name}
-                </h2>
-                <div className="my-4 flex w-full max-w-sm items-center gap-3">
-                  <span className="h-px flex-1 bg-harvest-400" aria-hidden="true" />
-                  <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-forest-900 sm:text-xs">
-                    {profile.role}
-                  </p>
-                  <span className="h-px flex-1 bg-harvest-400" aria-hidden="true" />
-                </div>
-                <p className="max-w-xl text-sm leading-relaxed text-stone-700">
-                  {profile.summary}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <button
             type="button"
@@ -224,7 +186,7 @@ export const LeadershipPage: React.FC<LeadershipPageProps> = ({ onNavigate }) =>
             id="team-heading"
             className="font-serif text-3xl font-semibold text-forest-950 sm:text-4xl"
           >
-            Additional Mission Leaders
+            Mission Leadership Team
           </h2>
         </div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -233,12 +195,11 @@ export const LeadershipPage: React.FC<LeadershipPageProps> = ({ onNavigate }) =>
               key={leader.name}
               className="overflow-hidden rounded-2xl border border-[#d6e0ea] bg-white shadow-sm"
             >
-              <div className="aspect-square overflow-hidden bg-stone-200 sm:aspect-[4/3]">
+              <div className="aspect-[4/5] overflow-hidden bg-stone-100 sm:aspect-[4/3]">
                 <SafeImage
                   src={leader.image}
                   alt={leader.alt}
-                  className="h-full w-full object-cover"
-                  objectPosition="center 25%"
+                  className="h-full w-full object-cover object-[center_20%]"
                   fallbackTitle={leader.name}
                 />
               </div>
