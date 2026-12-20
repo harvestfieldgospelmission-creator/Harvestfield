@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { missionPageTranslations } from './data/missionPageTranslations';
+import { supportPageTranslations } from './data/supportPageTranslations';
 
 export type Language = 'en' | 'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw';
 
@@ -1660,12 +1661,12 @@ const additionalTranslations: Record<'de' | 'pt' | 'ha' | 'sw', Record<string, s
 // exact resources supplied to i18next, including legacy and semantic entries.
 export const translationResources = {
   en: semanticResources.en,
-  fr: { ...translations.fr, ...missionPageTranslations.fr, ...semanticResources.fr },
-  es: { ...translations.es, ...missionPageTranslations.es, ...semanticResources.es },
-  de: additionalTranslations.de,
-  pt: additionalTranslations.pt,
-  ha: additionalTranslations.ha,
-  sw: additionalTranslations.sw,
+  fr: { ...translations.fr, ...missionPageTranslations.fr, ...supportPageTranslations.fr, ...semanticResources.fr },
+  es: { ...translations.es, ...missionPageTranslations.es, ...supportPageTranslations.es, ...semanticResources.es },
+  de: { ...additionalTranslations.de, ...supportPageTranslations.de },
+  pt: { ...additionalTranslations.pt, ...supportPageTranslations.pt },
+  ha: { ...additionalTranslations.ha, ...supportPageTranslations.ha },
+  sw: { ...additionalTranslations.sw, ...supportPageTranslations.sw },
 } as const;
 
 // i18next is the single translation engine. Existing reviewed translations are
