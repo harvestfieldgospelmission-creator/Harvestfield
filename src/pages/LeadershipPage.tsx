@@ -16,13 +16,13 @@ const DIRECTOR_PROFILE = {
   summary: 'Pst Wobo Praise serves as the Mission Director of Harvest Field Gospel Mission.',
 };
 
-const LEADERSHIP_TEAM: { name: string; role?: string; image: string; alt: string }[
+const LEADERSHIP_TEAM: { name: string; role?: string; image: string; alt: string }[] = [
   {
     name: 'Susan David',
     role: 'Vice President',
     image: '/assets/field/madamw.jpeg',
     alt: 'Susan David, Vice President',
-  },] = [
+  },
   {
     name: 'Pst Innocent Ebeku',
     role: 'Mission Pastor',
