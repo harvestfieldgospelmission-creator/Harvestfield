@@ -1722,7 +1722,7 @@ function localizeNode(node: React.ReactNode, language: Language): React.ReactNod
       return translate(child, language);
     }
 
-    if (!React.isValidElement<{ children?: React.ReactNode }>(child)) {
+    if (!React.isValidElement<{ children?: React.ReactNode; className?: string }>(child)) {
       return child;
     }
 
@@ -1731,6 +1731,11 @@ function localizeNode(node: React.ReactNode, language: Language): React.ReactNod
       if (TRANSLATABLE_ATTRIBUTES.has(key) && typeof value === 'string') {
         localizedProps[key] = translate(value, language);
       }
+    }
+
+    // Keep headings comfortable when translated copy is longer than English.
+    if (child.type === 'h1' || child.type === 'h2' || child.type === 'h3') {
+      localizedProps.className = [child.props.className, 'hf-responsive-heading'].filter(Boolean).join(' ');
     }
 
     return React.cloneElement(child, localizedProps, localizeNode(child.props.children, language));
