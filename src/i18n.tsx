@@ -5,7 +5,7 @@ import { missionPageTranslations } from './data/missionPageTranslations';
 
 export type Language = 'en' | 'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw';
 
-const translations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
+const translations: Partial<Record<Exclude<Language, 'en'>, Record<string, string>>> = {
   fr: {
     'Meet Our Team': 'Rencontrez notre équipe',
     'Mission Leadership Team': 'Équipe dirigeante de la mission',
