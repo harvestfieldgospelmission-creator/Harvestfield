@@ -217,7 +217,7 @@ const StoryCard: React.FC<{
 
 export const TestimonialsPage: React.FC<TestimonialsPageProps> = ({ onNavigate }) => {
   const { language } = useLanguage();
-  const copy = COPY[language] ?? COPY.en;
+  const copy = COPY[language as keyof typeof COPY] ?? COPY.en;
   return (
     <main className="bg-[#f7f8f5]">
       <section className="relative isolate overflow-hidden bg-[#07386b] text-white">
