@@ -466,7 +466,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         <span>{t(item.category)}</span>
                       </div>
                       <h3 className="font-serif text-lg font-semibold text-forest-950 leading-snug">
-                        {item.title}
+                        {t(item.title)}
                       </h3>
                       <p className="text-sm text-stone-600 leading-relaxed">
                         {t(isExpanded ? item.description : item.summary)}
