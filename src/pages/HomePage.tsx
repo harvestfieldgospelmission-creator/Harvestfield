@@ -615,7 +615,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       {post.date}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span>{post.category}</span>
+                    <span>{t(post.category)}</span>
                     <span aria-hidden="true">·</span>
                     <span>{post.readTime}</span>
                   </div>
