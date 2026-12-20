@@ -203,7 +203,7 @@ const journalCopy: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', Record<string
       marginNote: { heading: 'Biblischer Schwerpunkt', detail: 'Apostelgeschichte 20,20. Paulus verkündigte die Botschaft öffentlich und von Haus zu Haus. Tragen wir das Evangelium über die Kirchenmauern hinaus zu den Menschen.' }
     },
     'post-4': {
-      category: 'Jüngerschaft',
+      category: 'Jüngerschaft' as JournalPost['category'],
       title: 'Gehen, beten oder unterstützen: Mitarbeiter in der Harvest Field Academy ausrüsten',
       subtitle: 'Ein Einblick in den Auftrag des Dienstes, Gläubige auszurüsten',
       authorRole: 'Dienst',
