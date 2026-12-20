@@ -1,5 +1,7 @@
 export const contactJoinTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', Record<string, string>> = {
   fr: {
+    'Other': 'Autre',
+    'Mon – Fri · 9:00 AM – 3:00 PM': 'Lun – ven · 9 h 00 – 15 h 00',
     'Contact Us': 'Contactez-nous', "We're here to connect.": 'Nous sommes là pour échanger avec vous.', 'Contact us about a question, prayer request or mission visit.': 'Contactez-nous pour une question, une demande de prière ou une visite missionnaire.',
     'Reach the mission team': 'Joindre l’équipe missionnaire', 'Message us on WhatsApp': 'Écrivez-nous sur WhatsApp', 'Visit Us': 'Nous rendre visite', 'Head Office': 'Siège principal', 'Office Hours:': 'Heures de bureau :',
     'Open directions in Google Maps': 'Ouvrir l’itinéraire dans Google Maps', 'Please contact the mission team before visiting so we can confirm the appropriate meeting location and arrangements.': 'Veuillez contacter l’équipe missionnaire avant votre visite afin de confirmer le lieu et les dispositions du rendez-vous.',
@@ -12,6 +14,8 @@ export const contactJoinTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 
     'What inspires you to join the mission? *': 'Qu’est-ce qui vous motive à rejoindre la mission ? *', 'Share what inspires you and how you hope to serve...': 'Expliquez ce qui vous motive et comment vous souhaitez servir...', 'Submit interest': 'Envoyer ma candidature'
   },
   es: {
+    'Other': 'Otro',
+    'Mon – Fri · 9:00 AM – 3:00 PM': 'Lun. – vie. · 9:00 – 15:00',
     'Contact Us': 'Contáctanos', "We're here to connect.": 'Estamos aquí para conectar contigo.', 'Contact us about a question, prayer request or mission visit.': 'Contáctanos si tienes alguna pregunta, petición de oración o deseas realizar una visita misionera.',
     'Reach the mission team': 'Contacta con el equipo misionero', 'Message us on WhatsApp': 'Escríbenos por WhatsApp', 'Visit Us': 'Visítanos', 'Head Office': 'Oficina principal', 'Office Hours:': 'Horario de oficina:',
     'Open directions in Google Maps': 'Abrir indicaciones en Google Maps', 'Please contact the mission team before visiting so we can confirm the appropriate meeting location and arrangements.': 'Comunícate con el equipo misionero antes de visitarnos para confirmar el lugar y los preparativos.',
@@ -24,6 +28,8 @@ export const contactJoinTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 
     'What inspires you to join the mission? *': '¿Qué te inspira a unirte a la misión? *', 'Share what inspires you and how you hope to serve...': 'Comparte qué te inspira y cómo esperas servir...', 'Submit interest': 'Enviar interés'
   },
   de: {
+    'Other': 'Sonstiges',
+    'Mon – Fri · 9:00 AM – 3:00 PM': 'Mo. – Fr. · 9:00–15:00 Uhr',
     'Contact Us': 'Kontakt', "We're here to connect.": 'Wir freuen uns auf Ihre Nachricht.', 'Contact us about a question, prayer request or mission visit.': 'Kontaktieren Sie uns bei Fragen, Gebetsanliegen oder einem Missionsbesuch.',
     'Reach the mission team': 'Das Missionsteam erreichen', 'Message us on WhatsApp': 'Schreiben Sie uns auf WhatsApp', 'Visit Us': 'Besuchen Sie uns', 'Head Office': 'Hauptbüro', 'Office Hours:': 'Bürozeiten:',
     'Open directions in Google Maps': 'Wegbeschreibung in Google Maps öffnen', 'Please contact the mission team before visiting so we can confirm the appropriate meeting location and arrangements.': 'Bitte kontaktieren Sie das Missionsteam vor Ihrem Besuch, damit wir Treffpunkt und Einzelheiten bestätigen können.',
@@ -36,6 +42,8 @@ export const contactJoinTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 
     'What inspires you to join the mission? *': 'Was bewegt Sie, sich der Mission anzuschließen? *', 'Share what inspires you and how you hope to serve...': 'Teilen Sie mit, was Sie motiviert und wie Sie dienen möchten...', 'Submit interest': 'Interesse senden'
   },
   pt: {
+    'Other': 'Outro',
+    'Mon – Fri · 9:00 AM – 3:00 PM': 'Seg. – sex. · 9h00 – 15h00',
     'Contact Us': 'Contacte-nos', "We're here to connect.": 'Estamos aqui para estar em contacto.', 'Contact us about a question, prayer request or mission visit.': 'Contacte-nos para esclarecer dúvidas, partilhar um pedido de oração ou marcar uma visita missionária.',
     'Reach the mission team': 'Contactar a equipa missionária', 'Message us on WhatsApp': 'Envie-nos uma mensagem pelo WhatsApp', 'Visit Us': 'Visite-nos', 'Head Office': 'Sede principal', 'Office Hours:': 'Horário de atendimento:',
     'Open directions in Google Maps': 'Abrir direções no Google Maps', 'Please contact the mission team before visiting so we can confirm the appropriate meeting location and arrangements.': 'Contacte a equipa missionária antes da visita para confirmarmos o local e os preparativos.',
@@ -48,6 +56,8 @@ export const contactJoinTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 
     'What inspires you to join the mission? *': 'O que o inspira a juntar-se à missão? *', 'Share what inspires you and how you hope to serve...': 'Partilhe o que o inspira e como espera servir...', 'Submit interest': 'Enviar interesse'
   },
   ha: {
+    'Other': 'Wani',
+    'Mon – Fri · 9:00 AM – 3:00 PM': 'Litinin – Juma’a · 9:00 na safe – 3:00 na rana',
     'Contact Us': 'Tuntube mu', "We're here to connect.": 'Muna nan domin mu yi hulɗa da ku.', 'Contact us about a question, prayer request or mission visit.': 'Ku tuntube mu idan kuna da tambaya, buƙatar addu’a ko kuna son ziyartar aikin wa’azi.',
     'Reach the mission team': 'Tuntuɓi tawagar wa’azi', 'Message us on WhatsApp': 'Aiko mana da saƙo a WhatsApp', 'Visit Us': 'Ku ziyarce mu', 'Head Office': 'Babban ofishi', 'Office Hours:': 'Lokutan aiki:',
     'Open directions in Google Maps': 'Buɗe hanya a Google Maps', 'Please contact the mission team before visiting so we can confirm the appropriate meeting location and arrangements.': 'Ku tuntubi tawagar wa’azi kafin ziyara domin mu tabbatar da wurin haɗuwa da shirye-shiryen da suka dace.',
@@ -60,6 +70,8 @@ export const contactJoinTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 
     'What inspires you to join the mission? *': 'Me ke motsa ku ku shiga aikin wa’azi? *', 'Share what inspires you and how you hope to serve...': 'Ku bayyana abin da ke motsa ku da yadda kuke fatan yin hidima...', 'Submit interest': 'Aika sha’awa'
   },
   sw: {
+    'Other': 'Nyingine',
+    'Mon – Fri · 9:00 AM – 3:00 PM': 'Jumatatu – Ijumaa · 9:00 asubuhi – 3:00 alasiri',
     'Contact Us': 'Wasiliana nasi', "We're here to connect.": 'Tuko hapa kuwasiliana nawe.', 'Contact us about a question, prayer request or mission visit.': 'Wasiliana nasi ukiwa na swali, ombi la maombi au mpango wa kutembelea huduma.',
     'Reach the mission team': 'Wasiliana na timu ya huduma', 'Message us on WhatsApp': 'Tutumie ujumbe WhatsApp', 'Visit Us': 'Tutembelee', 'Head Office': 'Ofisi kuu', 'Office Hours:': 'Saa za kazi:',
     'Open directions in Google Maps': 'Fungua maelekezo kwenye Google Maps', 'Please contact the mission team before visiting so we can confirm the appropriate meeting location and arrangements.': 'Tafadhali wasiliana na timu ya huduma kabla ya kututembelea ili tuthibitishe mahali pa kukutana na mipango.',
