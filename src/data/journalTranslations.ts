@@ -8,6 +8,8 @@ type JournalCopy = Partial<Pick<JournalPost,
 
 const journalCopy: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', Record<string, JournalCopy>> = {
   fr: {
+    "kingdom-advancement-12": { category: "Méditation", title: "Pour quoi travaillons-nous ? | Kingdom Advancement 12", subtitle: "Une méditation sur Jean 6,27 et le travail qui demeure pour la vie éternelle.", authorRole: "Kingdom Advancement", readTime: "2 min de lecture", coverCaption: "Un orateur de Harvest Field partage un message avec des élèves lors d’une conférence.", excerpt: "Pour quoi travaillez-vous ? Méditez sur Jean 6,27 et l’appel à gagner des âmes par une œuvre qui demeure pour la vie éternelle.", marginNote: {"heading":"Passage biblique","detail":"Jean 6,27 nous appelle à travailler non pour ce qui périt, mais pour ce qui demeure jusque dans la vie éternelle."} },
+
     'post-1': {
       category: 'Récits de mission' as JournalPost['category'],
       title: 'Sur les traces de Linde-Massa et Maroua : faire avancer l’Évangile dans le nord du Cameroun',
@@ -86,6 +88,8 @@ const journalCopy: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', Record<string
     },
   },
   es: {
+    "kingdom-advancement-12": { category: "Devocional", title: "¿Para qué estamos trabajando? | Kingdom Advancement 12", subtitle: "Una reflexión devocional sobre Juan 6:27 y la labor que permanece para la vida eterna.", authorRole: "Kingdom Advancement", readTime: "2 min de lectura", coverCaption: "Un predicador de Harvest Field comparte un mensaje con estudiantes en una conferencia.", excerpt: "¿Por qué estás trabajando? Reflexiona sobre Juan 6:27 y el llamado a ganar almas mediante una labor que permanece para la vida eterna.", marginNote: {"heading":"Texto bíblico","detail":"Juan 6:27 nos llama a trabajar no por lo que perece, sino por lo que permanece para la vida eterna."} },
+
     'post-1': {
       category: 'Crónicas misioneras' as JournalPost['category'],
       title: 'Huellas en Linde-Massa y Maroua: el avance del Evangelio en el norte de Camerún',
