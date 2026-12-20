@@ -8,6 +8,7 @@ const publicPages: Exclude<PageId, 'admin'>[] = [
   'home',
   'mission',
   'academy',
+  'ongoing-project',
   'prayer',
   'leadership',
   'gallery',
