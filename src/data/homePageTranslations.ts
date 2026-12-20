@@ -285,6 +285,6 @@ export const homePageTranslations = {
     "Explore": "Chunguza",
     "Discover Our Mission": "Gundua misheni yetu",
     "Rural & Foreign Missions": "Misheni za vijijini na nchi za nje",
-    "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Kuanzia jamii za vijijini hadi maeneo ya misheni ya kuvuka mipaka, Harvest Field Gospel Mission huw equipisha waumini kumshiriki Kristo, kuwahudumia watu na kuimarisha jamii za eneo lao.",
+    "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Kuanzia jamii za vijijini hadi maeneo ya misheni ya kuvuka mipaka, Harvest Field Gospel Mission huwatia moyo waumini kumshiriki Kristo, kuwahudumia watu na kuimarisha jamii za eneo lao.",
   }
 } as const;
