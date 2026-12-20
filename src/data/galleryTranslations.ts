@@ -5,6 +5,12 @@ type GalleryCopy = Partial<Pick<GalleryPhoto, 'title' | 'program' | 'caption'>>;
 
 const galleryCopy: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', Record<string, GalleryCopy>> = {
   fr: {
+    g46: { title: "Les élèves prient pendant une action en classe", program: "Évangélisation scolaire et auprès des étudiants", caption: "Les élèves prient pendant une visite en classe dirigée par un membre de la mission." },
+    g54: { title: "Les élèves reçoivent des Bibles", program: "Distribution de Bibles", caption: "Les élèves tiennent les Bibles distribuées lors d’une action scolaire." },
+    g55: { title: "Prière lors d’une rencontre de réveil", program: "Rencontres de réveil", caption: "Un ministre prie avec une femme lors d’une rencontre à l’église." },
+    g56: { title: "Campagne d’évangélisation communautaire en soirée", program: "Campagnes d’évangélisation communautaire", caption: "Un membre de la mission dirige une rencontre en soirée dans une communauté." },
+    g57: { title: "L’assemblée prie ensemble", program: "Louange et prière", caption: "Une assemblée se joint dans la prière pendant un culte à l’intérieur." },
+    g58: { title: "Prédication lors d’un culte missionnaire", program: "Prédication et enseignement", caption: "Un orateur missionnaire partage un message pendant un culte." },
     g74: { title: 'Un missionnaire encourage un élève', program: 'Accompagnement des élèves', caption: 'Un missionnaire encourage personnellement un élève devant sa classe.' },
     g75: { title: 'Une enseignante encourage un élève', program: 'Accompagnement des élèves', caption: 'Une enseignante apporte soutien et encouragement à un élève avant les cours.' },
     g76: { title: 'Les élèves prient ensemble en classe', program: 'Évangélisation scolaire et auprès des étudiants', caption: 'Les élèves prient pendant une action missionnaire en classe.' },
@@ -60,6 +66,12 @@ const galleryCopy: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', Record<string
     g16: { title: 'Fiche d’information du fondateur et du ministère', program: 'Bureau du fondateur', caption: 'Fiche d’information présentant le fondateur, l’évangéliste David Abrebor, et les activités du ministère.' },
   },
   es: {
+    g46: { title: "Estudiantes oran durante una actividad en el aula", program: "Alcance escolar y estudiantil", caption: "Los estudiantes oran durante una visita al aula dirigida por un trabajador de la misión." },
+    g54: { title: "Estudiantes reciben Biblias", program: "Distribución de Biblias", caption: "Los estudiantes sostienen las Biblias entregadas durante una actividad escolar." },
+    g55: { title: "Ministerio de oración en una reunión de avivamiento", program: "Reuniones de avivamiento", caption: "Un ministro ora con una mujer durante una reunión en la iglesia." },
+    g56: { title: "Cruzada comunitaria por la noche", program: "Cruzadas comunitarias", caption: "Un trabajador de la misión dirige una reunión nocturna en una comunidad." },
+    g57: { title: "La congregación ora unida", program: "Adoración y oración", caption: "La congregación se une en oración durante un culto en el interior." },
+    g58: { title: "Predicación en un culto misionero", program: "Predicación y enseñanza", caption: "Un predicador misionero comparte un mensaje durante un servicio de iglesia." },
     g74: { title: 'Un misionero anima a un estudiante', program: 'Orientación estudiantil', caption: 'Un misionero ofrece ánimo personal a un estudiante frente a su aula.' },
     g75: { title: 'Una maestra anima a un estudiante', program: 'Orientación estudiantil', caption: 'Una maestra brinda cuidado y ánimo a un estudiante antes de comenzar las clases.' },
     g76: { title: 'Estudiantes oran juntos en el aula', program: 'Alcance escolar y estudiantil', caption: 'Los estudiantes oran durante una visita misionera al aula.' },
