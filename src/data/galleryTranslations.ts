@@ -118,5 +118,6 @@ const galleryCopy: Record<'fr' | 'es', Record<string, GalleryCopy>> = {
 
 export function localizeGalleryPhoto(photo: GalleryPhoto, language: Language): GalleryPhoto {
   if (language === 'en') return photo;
-  return { ...photo, ...galleryCopy[language][photo.id] };
+  const copy = (galleryCopy as Partial<Record<Language, Record<string, GalleryCopy>>>)[language]?.[photo.id];
+  return copy ? { ...photo, ...copy } : photo;
 }
