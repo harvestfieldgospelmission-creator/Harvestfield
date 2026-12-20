@@ -10,6 +10,7 @@ import { journalPageTranslations } from './data/journalPageTranslations';
 import { contactJoinTranslations } from './data/contactJoinTranslations';
 import { prayerPageTranslations } from './data/prayerPageTranslations';
 import { paymentPageTranslations } from './data/paymentPageTranslations';
+import { homePageTranslations } from './data/homePageTranslations';
 
 export type Language = 'en' | 'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw';
 
@@ -1668,8 +1669,8 @@ const additionalTranslations: Record<'de' | 'pt' | 'ha' | 'sw', Record<string, s
 // exact resources supplied to i18next, including legacy and semantic entries.
 export const translationResources = {
   en: semanticResources.en,
-  fr: { ...translations.fr, ...missionPageTranslations.fr, ...supportPageTranslations.fr, ...academyPageTranslations.fr, ...leadershipPageTranslations.fr, ...galleryPageTranslations.fr, ...journalPageTranslations.fr, ...contactJoinTranslations.fr, ...prayerPageTranslations.fr, ...paymentPageTranslations.fr, ...semanticResources.fr },
-  es: { ...translations.es, ...missionPageTranslations.es, ...supportPageTranslations.es, ...academyPageTranslations.es, ...leadershipPageTranslations.es, ...galleryPageTranslations.es, ...journalPageTranslations.es, ...contactJoinTranslations.es, ...prayerPageTranslations.es, ...paymentPageTranslations.es, ...semanticResources.es },
+  fr: { ...translations.fr, ...missionPageTranslations.fr, ...supportPageTranslations.fr, ...academyPageTranslations.fr, ...leadershipPageTranslations.fr, ...galleryPageTranslations.fr, ...journalPageTranslations.fr, ...contactJoinTranslations.fr, ...prayerPageTranslations.fr, ...paymentPageTranslations.fr, ...homePageTranslations.fr, ...semanticResources.fr },
+  es: { ...translations.es, ...missionPageTranslations.es, ...supportPageTranslations.es, ...academyPageTranslations.es, ...leadershipPageTranslations.es, ...galleryPageTranslations.es, ...journalPageTranslations.es, ...contactJoinTranslations.es, ...prayerPageTranslations.es, ...paymentPageTranslations.es, ...homePageTranslations.es, ...semanticResources.es },
   de: { ...additionalTranslations.de, ...missionPageTranslations.de, ...supportPageTranslations.de, ...academyPageTranslations.de, ...leadershipPageTranslations.de, ...galleryPageTranslations.de, ...journalPageTranslations.de, ...contactJoinTranslations.de, ...prayerPageTranslations.de, ...paymentPageTranslations.de },
   pt: { ...additionalTranslations.pt, ...missionPageTranslations.pt, ...supportPageTranslations.pt, ...academyPageTranslations.pt, ...leadershipPageTranslations.pt, ...galleryPageTranslations.pt, ...journalPageTranslations.pt, ...contactJoinTranslations.pt, ...prayerPageTranslations.pt, ...paymentPageTranslations.pt },
   ha: { ...additionalTranslations.ha, ...missionPageTranslations.ha, ...supportPageTranslations.ha, ...academyPageTranslations.ha, ...leadershipPageTranslations.ha, ...galleryPageTranslations.ha, ...journalPageTranslations.ha, ...contactJoinTranslations.ha, ...prayerPageTranslations.ha, ...paymentPageTranslations.ha },
