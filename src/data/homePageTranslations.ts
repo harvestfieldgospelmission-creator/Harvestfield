@@ -45,6 +45,7 @@ export const homePageTranslations = {
     "Explore": "Découvrir",
     "Discover Our Mission": "Découvrir notre mission",
     "Rural & Foreign Missions": "Missions rurales et à l’étranger",
+    "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Des communautés rurales aux champs missionnaires transfrontaliers, Harvest Field Gospel Mission équipe les croyants pour partager Christ, servir les personnes et fortifier les communautés locales.",
   },
   es: {
     'Students Coming for Students Conference':'Estudiantes que llegan a la Conferencia de Estudiantes',
@@ -92,6 +93,7 @@ export const homePageTranslations = {
     "Explore": "Explorar",
     "Discover Our Mission": "Descubre nuestra misión",
     "Rural & Foreign Missions": "Misiones rurales e internacionales",
+    "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Desde las comunidades rurales hasta los campos misioneros transfronterizos, Harvest Field Gospel Mission capacita a los creyentes para compartir a Cristo, servir a las personas y fortalecer las comunidades locales.",
   },
   de: {
     'Students Coming for Students Conference':'Studierende kommen zur Studierendenkonferenz',
@@ -139,6 +141,7 @@ export const homePageTranslations = {
     "Explore": "Entdecken",
     "Discover Our Mission": "Unsere Mission entdecken",
     "Rural & Foreign Missions": "Ländliche und internationale Missionen",
+    "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Von ländlichen Gemeinden bis zu grenzüberschreitenden Missionsfeldern befähigt Harvest Field Gospel Mission Gläubige, Christus weiterzugeben, Menschen zu dienen und lokale Gemeinschaften zu stärken.",
   },
   pt: {
     'Students Coming for Students Conference':'Estudantes chegando à Conferência de Estudantes',
@@ -186,6 +189,7 @@ export const homePageTranslations = {
     "Explore": "Explorar",
     "Discover Our Mission": "Conheça nossa missão",
     "Rural & Foreign Missions": "Missões rurais e internacionais",
+    "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Das comunidades rurais aos campos missionários além-fronteiras, a Harvest Field Gospel Mission capacita os cristãos a compartilhar Cristo, servir pessoas e fortalecer as comunidades locais.",
   },
   ha: {
     'Students Coming for Students Conference':'Dalibai suna zuwa taron ɗalibai',
@@ -233,6 +237,7 @@ export const homePageTranslations = {
     "Explore": "Bincika",
     "Discover Our Mission": "Koyi game da mishan ɗinmu",
     "Rural & Foreign Missions": "Mishan na karkara da ƙasashen waje",
+    "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Daga al’ummomin karkara zuwa filayen mishan na ƙetare iyaka, Harvest Field Gospel Mission tana horar da masu bi su yaɗa bisharar Almasihu, su yi wa mutane hidima, kuma su ƙarfafa al’ummomin yankinsu.",
   },
   sw: {
     'Students Coming for Students Conference':'Wanafunzi wakifika kwenye Mkutano wa Wanafunzi',
@@ -280,5 +285,6 @@ export const homePageTranslations = {
     "Explore": "Chunguza",
     "Discover Our Mission": "Gundua misheni yetu",
     "Rural & Foreign Missions": "Misheni za vijijini na nchi za nje",
+    "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Kuanzia jamii za vijijini hadi maeneo ya misheni ya kuvuka mipaka, Harvest Field Gospel Mission huw equipisha waumini kumshiriki Kristo, kuwahudumia watu na kuimarisha jamii za eneo lao.",
   }
 } as const;
