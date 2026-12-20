@@ -9,6 +9,7 @@ import { galleryPageTranslations } from './data/galleryPageTranslations';
 import { journalPageTranslations } from './data/journalPageTranslations';
 import { contactJoinTranslations } from './data/contactJoinTranslations';
 import { prayerPageTranslations } from './data/prayerPageTranslations';
+import { paymentPageTranslations } from './data/paymentPageTranslations';
 
 export type Language = 'en' | 'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw';
 
@@ -1667,12 +1668,12 @@ const additionalTranslations: Record<'de' | 'pt' | 'ha' | 'sw', Record<string, s
 // exact resources supplied to i18next, including legacy and semantic entries.
 export const translationResources = {
   en: semanticResources.en,
-  fr: { ...translations.fr, ...missionPageTranslations.fr, ...supportPageTranslations.fr, ...academyPageTranslations.fr, ...leadershipPageTranslations.fr, ...galleryPageTranslations.fr, ...journalPageTranslations.fr, ...contactJoinTranslations.fr, ...prayerPageTranslations.fr, ...semanticResources.fr },
-  es: { ...translations.es, ...missionPageTranslations.es, ...supportPageTranslations.es, ...academyPageTranslations.es, ...leadershipPageTranslations.es, ...galleryPageTranslations.es, ...journalPageTranslations.es, ...contactJoinTranslations.es, ...prayerPageTranslations.es, ...semanticResources.es },
-  de: { ...additionalTranslations.de, ...supportPageTranslations.de, ...academyPageTranslations.de, ...leadershipPageTranslations.de, ...galleryPageTranslations.de, ...journalPageTranslations.de, ...contactJoinTranslations.de, ...prayerPageTranslations.de },
-  pt: { ...additionalTranslations.pt, ...supportPageTranslations.pt, ...academyPageTranslations.pt, ...leadershipPageTranslations.pt, ...galleryPageTranslations.pt, ...journalPageTranslations.pt, ...contactJoinTranslations.pt, ...prayerPageTranslations.pt },
-  ha: { ...additionalTranslations.ha, ...supportPageTranslations.ha, ...academyPageTranslations.ha, ...leadershipPageTranslations.ha, ...galleryPageTranslations.ha, ...journalPageTranslations.ha, ...contactJoinTranslations.ha, ...prayerPageTranslations.ha },
-  sw: { ...additionalTranslations.sw, ...supportPageTranslations.sw, ...academyPageTranslations.sw, ...leadershipPageTranslations.sw, ...galleryPageTranslations.sw, ...journalPageTranslations.sw, ...contactJoinTranslations.sw, ...prayerPageTranslations.sw },
+  fr: { ...translations.fr, ...missionPageTranslations.fr, ...supportPageTranslations.fr, ...academyPageTranslations.fr, ...leadershipPageTranslations.fr, ...galleryPageTranslations.fr, ...journalPageTranslations.fr, ...contactJoinTranslations.fr, ...prayerPageTranslations.fr, ...paymentPageTranslations.fr, ...semanticResources.fr },
+  es: { ...translations.es, ...missionPageTranslations.es, ...supportPageTranslations.es, ...academyPageTranslations.es, ...leadershipPageTranslations.es, ...galleryPageTranslations.es, ...journalPageTranslations.es, ...contactJoinTranslations.es, ...prayerPageTranslations.es, ...paymentPageTranslations.es, ...semanticResources.es },
+  de: { ...additionalTranslations.de, ...supportPageTranslations.de, ...academyPageTranslations.de, ...leadershipPageTranslations.de, ...galleryPageTranslations.de, ...journalPageTranslations.de, ...contactJoinTranslations.de, ...prayerPageTranslations.de, ...paymentPageTranslations.de },
+  pt: { ...additionalTranslations.pt, ...supportPageTranslations.pt, ...academyPageTranslations.pt, ...leadershipPageTranslations.pt, ...galleryPageTranslations.pt, ...journalPageTranslations.pt, ...contactJoinTranslations.pt, ...prayerPageTranslations.pt, ...paymentPageTranslations.pt },
+  ha: { ...additionalTranslations.ha, ...supportPageTranslations.ha, ...academyPageTranslations.ha, ...leadershipPageTranslations.ha, ...galleryPageTranslations.ha, ...journalPageTranslations.ha, ...contactJoinTranslations.ha, ...prayerPageTranslations.ha, ...paymentPageTranslations.ha },
+  sw: { ...additionalTranslations.sw, ...supportPageTranslations.sw, ...academyPageTranslations.sw, ...leadershipPageTranslations.sw, ...galleryPageTranslations.sw, ...journalPageTranslations.sw, ...contactJoinTranslations.sw, ...prayerPageTranslations.sw, ...paymentPageTranslations.sw },
 } as const;
 
 // i18next is the single translation engine. Existing reviewed translations are
