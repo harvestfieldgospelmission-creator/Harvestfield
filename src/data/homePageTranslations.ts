@@ -1,5 +1,6 @@
 export const homePageTranslations = {
   fr: {
+    "Nigeria & Schools": "Nigeria et écoles",
     "See our mission": "Voir notre mission",
     "Support the mission": "Soutenir la mission",
     "Send a prayer request": "Envoyer une demande de prière",
@@ -95,6 +96,7 @@ export const homePageTranslations = {
     "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Des communautés rurales aux champs missionnaires transfrontaliers, Harvest Field Gospel Mission équipe les croyants pour partager Christ, servir les personnes et fortifier les communautés locales.",
   },
   es: {
+    "Nigeria & Schools": "Nigeria y escuelas",
     "See our mission": "Ver nuestra misión",
     "Support the mission": "Apoyar la misión",
     "Send a prayer request": "Enviar una petición de oración",
@@ -190,6 +192,7 @@ export const homePageTranslations = {
     "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Desde las comunidades rurales hasta los campos misioneros transfronterizos, Harvest Field Gospel Mission capacita a los creyentes para compartir a Cristo, servir a las personas y fortalecer las comunidades locales.",
   },
   de: {
+    "Nigeria & Schools": "Nigeria und Schulen",
     "See our mission": "Unsere Mission ansehen",
     "Support the mission": "Die Mission unterstützen",
     "Send a prayer request": "Ein Gebetsanliegen senden",
@@ -285,6 +288,7 @@ export const homePageTranslations = {
     "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Von ländlichen Gemeinden bis zu grenzüberschreitenden Missionsfeldern befähigt Harvest Field Gospel Mission Gläubige, Christus weiterzugeben, Menschen zu dienen und lokale Gemeinschaften zu stärken.",
   },
   pt: {
+    "Nigeria & Schools": "Nigéria e escolas",
     "See our mission": "Conheça nossa missão",
     "Support the mission": "Apoiar a missão",
     "Send a prayer request": "Enviar um pedido de oração",
@@ -380,6 +384,7 @@ export const homePageTranslations = {
     "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Das comunidades rurais aos campos missionários além-fronteiras, a Harvest Field Gospel Mission capacita os cristãos a compartilhar Cristo, servir pessoas e fortalecer as comunidades locais.",
   },
   ha: {
+    "Nigeria & Schools": "Najeriya da makarantu",
     "See our mission": "Duba mishan ɗinmu",
     "Support the mission": "Tallafa wa mishan ɗin",
     "Send a prayer request": "Aika buƙatar addu'a",
@@ -475,6 +480,7 @@ export const homePageTranslations = {
     "From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.": "Daga al’ummomin karkara zuwa filayen mishan na ƙetare iyaka, Harvest Field Gospel Mission tana horar da masu bi su yaɗa bisharar Almasihu, su yi wa mutane hidima, kuma su ƙarfafa al’ummomin yankinsu.",
   },
   sw: {
+    "Nigeria & Schools": "Nigeria na shule",
     "See our mission": "Tazama huduma yetu",
     "Support the mission": "Saidia huduma",
     "Send a prayer request": "Tuma ombi la maombi",
