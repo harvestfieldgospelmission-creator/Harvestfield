@@ -311,7 +311,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <h2 className="text-xl font-semibold leading-tight text-[#07386b]">{t('Explore our mission')}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">{t('Discover how we share the Gospel, equip believers, and serve communities.')}</p>
             <button type="button" onClick={() => onNavigate('mission')} className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-left text-sm font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800">
-              See our mission <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {t('See our mission')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
           <article className="flex min-h-[13rem] flex-col rounded-2xl border border-[#008064] bg-white p-4 shadow-[0_16px_40px_rgba(7,56,107,0.08)] sm:min-h-[15rem] sm:p-5">
@@ -321,7 +321,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <h2 className="text-xl font-semibold leading-tight text-[#07386b]">{t('Give to the mission')}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">{t('Help carry the Gospel and practical care to people in our mission fields.')}</p>
             <button type="button" onClick={() => onNavigate('partner')} className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-left text-sm font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800">
-              Support the mission <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {t('Support the mission')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
 
@@ -338,7 +338,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => onNavigate('prayer')}
               className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-left text-sm font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800"
             >
-              Send a prayer request <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {t('Send a prayer request')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
         </div>
@@ -654,13 +654,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               {t('An Open Invitation')}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
-              {MISSION_INFO.salvationCall.headline}
+              {t(MISSION_INFO.salvationCall.headline)}
             </h2>
             <p className="text-base sm:text-lg text-stone-200 leading-relaxed">
-              {MISSION_INFO.salvationCall.body}
+              {t(MISSION_INFO.salvationCall.body)}
             </p>
             <p className="font-serif italic text-xl text-harvest-400">
-              {MISSION_INFO.salvationCall.closing}
+              {t(MISSION_INFO.salvationCall.closing)}
             </p>
             <div className="pt-4 border-t border-forest-800 space-y-2 text-sm text-stone-300">
               <p className="font-medium text-white">{t('Need someone to pray with you right now?')}</p>
@@ -712,7 +712,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                             : 'bg-stone-200/70 text-stone-700 hover:bg-stone-200'
                         }`}
                       >
-                        {type}
+                        {t(type)}
                       </button>
                     )
                   )}
