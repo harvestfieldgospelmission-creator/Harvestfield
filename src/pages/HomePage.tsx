@@ -452,7 +452,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     >
                       <SafeImage
                         src={item.image}
-                        alt={item.imageAlt}
+                        alt={t(item.imageAlt)}
                         className="w-full h-full object-cover object-[center_28%] group-hover:scale-105 transition-transform duration-500 ease-out"
                         fallbackTitle={item.title}
                       />
@@ -529,7 +529,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={() => onNavigate('gallery')}
             className="inline-flex items-center gap-2 text-sm font-semibold text-forest-900 hover:text-harvest-600 transition-colors whitespace-nowrap self-start sm:self-auto cursor-pointer"
           >
-            <span>Open Full Gallery ({GALLERY_PHOTOS.length} items)</span>
+            <span>{t('Open Full Gallery ({{count}} items)', { count: GALLERY_PHOTOS.length })}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
