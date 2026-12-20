@@ -25,7 +25,7 @@ import { AdminPage } from './pages/AdminPage';
 import { JoinUsPage } from './pages/JoinUsPage';
 import { ThankYouPage } from './pages/ThankYouPage';
 import { TestimonialsPage } from './pages/TestimonialsPage';
-import { LanguageProvider, type Language } from './i18n';
+import { LanguageProvider, LocalizedContent, type Language } from './i18n';
 import { localizeJournalPost } from './data/journalTranslations';
 
 const VALID_PAGES: PageId[] = [
@@ -254,6 +254,7 @@ export default function App() {
 
   return (
     <LanguageProvider>
+      <LocalizedContent>
       <div className="min-h-screen flex flex-col bg-paper text-ink overflow-x-hidden">
         <Navbar currentPage={currentPage} onNavigate={(page) => handleNavigate(page)} />
         <div aria-hidden="true" className="h-[4.1rem] shrink-0" />
@@ -307,6 +308,7 @@ export default function App() {
           </button>
         )}
       </div>
+      </LocalizedContent>
     </LanguageProvider>
   );
 }
