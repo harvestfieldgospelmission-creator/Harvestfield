@@ -325,7 +325,7 @@ const StoryCard: React.FC<{
         >
           <img src={image} alt={imageAlt} loading="lazy" className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]" />
           <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-gradient-to-t from-black/75 to-transparent px-4 pb-4 pt-12 text-sm font-semibold text-white">
-            <ZoomIn className="h-4 w-4" aria-hidden="true" /> View photo
+            <ZoomIn className="h-4 w-4" aria-hidden="true" /> {viewPhoto}
           </span>
         </button>
         <span className="pointer-events-none absolute left-5 top-5 rounded-full bg-[#07386b]/90 px-4 py-2 text-xs font-bold tracking-[0.16em] text-white">{index}</span>
