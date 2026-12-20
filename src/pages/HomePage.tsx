@@ -554,7 +554,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
               <div className="space-y-1 p-2.5 sm:p-3">
                 <p className="text-[10px] leading-snug text-stone-500 sm:text-xs">
-                  {photo.region} <span aria-hidden="true">·</span> {photo.program}
+                  {t(photo.region)} <span aria-hidden="true">·</span> {photo.program}
                 </p>
                 <p className="line-clamp-2 font-serif text-sm font-semibold leading-snug text-forest-950 transition-colors group-hover:text-forest-800 sm:text-base">
                   {photo.title}
