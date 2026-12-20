@@ -1,7 +1,7 @@
 import type { GalleryPhoto } from '../data/missionData';
 import type { Language } from '../i18n';
 
-type GalleryCopy = Partial<Pick<GalleryPhoto, 'title' | 'region' | 'location' | 'program' | 'caption'>>;
+type GalleryCopy = Partial<Pick<GalleryPhoto, 'title' | 'program' | 'caption'>>;
 
 const galleryCopy: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', Record<string, GalleryCopy>> = {
   fr: {
@@ -115,36 +115,36 @@ const galleryCopy: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', Record<string
     g16: { title: 'Tarjeta informativa del fundador y del ministerio', program: 'Oficina del fundador', caption: 'Tarjeta informativa con el fundador, el evangelista David Abrebor, y detalles del trabajo del ministerio.' },
   },
   de: {
-    "g46": { title: "Schüler beten bei einer Unterrichtsmission", region: "Nigeria und Schulen", location: "Schulmission", program: "Schul- und Schülerarbeit", caption: "Schüler beten während eines Klassenbesuchs eines Mitarbeiters der Mission." },
-    "g54": { title: "Schüler erhalten Bibeln", region: "Nigeria und Schulen", location: "Schulmission", program: "Bibelverteilung", caption: "Schüler halten Bibeln, die ihnen bei einer Schulmission überreicht wurden." },
-    "g55": { title: "Gebetsdienst bei einer Erweckungsversammlung", region: "Nigeria und Schulen", location: "Gemeindeversammlung", program: "Erweckungsversammlungen", caption: "Ein Mitarbeiter betet während einer Gemeindeveranstaltung mit einer Frau." },
-    "g56": { title: "Abendliche Evangelisationsveranstaltung", region: "Nigeria und Schulen", location: "Gemeindeeinsatz", program: "Evangelistische Gemeindeveranstaltungen", caption: "Ein Mitarbeiter der Mission leitet eine abendliche Versammlung in einer Gemeinde." },
-    "g57": { title: "Gemeinde betet gemeinsam", region: "Nigeria und Schulen", location: "Gemeindeversammlung", program: "Anbetung und Gebet", caption: "Eine Gemeinde betet gemeinsam während eines Gottesdienstes in einem Innenraum." },
-    "g58": { title: "Predigt bei einem Missionsgottesdienst", region: "Nigeria und Schulen", location: "Gemeindeversammlung", program: "Predigt und Lehre", caption: "Ein Missionsredner verkündet eine Botschaft während eines Gottesdienstes." },
+    "g46": { title: "Schüler beten bei einer Unterrichtsmission",  location: "Schulmission", program: "Schul- und Schülerarbeit", caption: "Schüler beten während eines Klassenbesuchs eines Mitarbeiters der Mission." },
+    "g54": { title: "Schüler erhalten Bibeln",  location: "Schulmission", program: "Bibelverteilung", caption: "Schüler halten Bibeln, die ihnen bei einer Schulmission überreicht wurden." },
+    "g55": { title: "Gebetsdienst bei einer Erweckungsversammlung",  location: "Gemeindeversammlung", program: "Erweckungsversammlungen", caption: "Ein Mitarbeiter betet während einer Gemeindeveranstaltung mit einer Frau." },
+    "g56": { title: "Abendliche Evangelisationsveranstaltung",  location: "Gemeindeeinsatz", program: "Evangelistische Gemeindeveranstaltungen", caption: "Ein Mitarbeiter der Mission leitet eine abendliche Versammlung in einer Gemeinde." },
+    "g57": { title: "Gemeinde betet gemeinsam",  location: "Gemeindeversammlung", program: "Anbetung und Gebet", caption: "Eine Gemeinde betet gemeinsam während eines Gottesdienstes in einem Innenraum." },
+    "g58": { title: "Predigt bei einem Missionsgottesdienst",  location: "Gemeindeversammlung", program: "Predigt und Lehre", caption: "Ein Missionsredner verkündet eine Botschaft während eines Gottesdienstes." },
   },
   pt: {
-    "g46": { title: "Estudantes oram durante uma ação na sala de aula", region: "Nigéria e escolas", location: "Ação escolar", program: "Ação com escolas e estudantes", caption: "Estudantes oram durante uma visita à sala de aula conduzida por um missionário." },
-    "g54": { title: "Estudantes recebem Bíblias", region: "Nigéria e escolas", location: "Ação escolar", program: "Distribuição de Bíblias", caption: "Estudantes seguram Bíblias entregues durante uma ação escolar." },
-    "g55": { title: "Ministração de oração em um encontro de avivamento", region: "Nigéria e escolas", location: "Encontro na igreja", program: "Reuniões de avivamento", caption: "Um ministro ora com uma mulher durante um encontro na igreja." },
-    "g56": { title: "Cruzada comunitária à noite", region: "Nigéria e escolas", location: "Ação comunitária", program: "Cruzadas comunitárias", caption: "Um missionário conduz um encontro noturno em uma comunidade." },
-    "g57": { title: "Congregação ora em conjunto", region: "Nigéria e escolas", location: "Encontro na igreja", program: "Adoração e oração", caption: "Uma congregação se une em oração durante um culto realizado em ambiente fechado." },
-    "g58": { title: "Pregação em um culto missionário", region: "Nigéria e escolas", location: "Encontro na igreja", program: "Pregação e ensino", caption: "Um pregador compartilha uma mensagem durante um culto." },
+    "g46": { title: "Estudantes oram durante uma ação na sala de aula",  location: "Ação escolar", program: "Ação com escolas e estudantes", caption: "Estudantes oram durante uma visita à sala de aula conduzida por um missionário." },
+    "g54": { title: "Estudantes recebem Bíblias",  location: "Ação escolar", program: "Distribuição de Bíblias", caption: "Estudantes seguram Bíblias entregues durante uma ação escolar." },
+    "g55": { title: "Ministração de oração em um encontro de avivamento",  location: "Encontro na igreja", program: "Reuniões de avivamento", caption: "Um ministro ora com uma mulher durante um encontro na igreja." },
+    "g56": { title: "Cruzada comunitária à noite",  location: "Ação comunitária", program: "Cruzadas comunitárias", caption: "Um missionário conduz um encontro noturno em uma comunidade." },
+    "g57": { title: "Congregação ora em conjunto",  location: "Encontro na igreja", program: "Adoração e oração", caption: "Uma congregação se une em oração durante um culto realizado em ambiente fechado." },
+    "g58": { title: "Pregação em um culto missionário",  location: "Encontro na igreja", program: "Pregação e ensino", caption: "Um pregador compartilha uma mensagem durante um culto." },
   },
   ha: {
-    "g46": { title: "Dalibai suna addu’a yayin wa’azin aji", region: "Najeriya da makarantu", location: "Wa’azin makaranta", program: "Aikin makarantu da dalibai", caption: "Dalibai suna addu’a yayin ziyarar aji da ma’aikacin mishan ya jagoranta." },
-    "g54": { title: "Dalibai sun karɓi Littattafan Mai Tsarki", region: "Najeriya da makarantu", location: "Wa’azin makaranta", program: "Rarraba Littattafan Mai Tsarki", caption: "Dalibai suna riƙe da Littattafan Mai Tsarki da aka ba su yayin wa’azin makaranta." },
-    "g55": { title: "Addu’a a taron farfaɗowa", region: "Najeriya da makarantu", location: "Taron coci", program: "Taron farfaɗowa", caption: "Wani mai hidima yana yi wa wata mata addu’a yayin taron coci." },
-    "g56": { title: "Babban taron wa’azin al’umma da yamma", region: "Najeriya da makarantu", location: "Wa’azin al’umma", program: "Taron wa’azin al’umma", caption: "Ma’aikacin mishan yana jagorantar taron yamma a cikin al’umma." },
-    "g57": { title: "Ikilisiya tana addu’a tare", region: "Najeriya da makarantu", location: "Taron coci", program: "Ibada da addu’a", caption: "Ikilisiya tana haɗa kai cikin addu’a yayin ibada a cikin coci." },
-    "g58": { title: "Wa’azi a taron mishan", region: "Najeriya da makarantu", location: "Taron coci", program: "Wa’azi da koyarwa", caption: "Mai wa’azin mishan yana gabatar da saƙo yayin hidimar coci." },
+    "g46": { title: "Dalibai suna addu’a yayin wa’azin aji",  location: "Wa’azin makaranta", program: "Aikin makarantu da dalibai", caption: "Dalibai suna addu’a yayin ziyarar aji da ma’aikacin mishan ya jagoranta." },
+    "g54": { title: "Dalibai sun karɓi Littattafan Mai Tsarki",  location: "Wa’azin makaranta", program: "Rarraba Littattafan Mai Tsarki", caption: "Dalibai suna riƙe da Littattafan Mai Tsarki da aka ba su yayin wa’azin makaranta." },
+    "g55": { title: "Addu’a a taron farfaɗowa",  location: "Taron coci", program: "Taron farfaɗowa", caption: "Wani mai hidima yana yi wa wata mata addu’a yayin taron coci." },
+    "g56": { title: "Babban taron wa’azin al’umma da yamma",  location: "Wa’azin al’umma", program: "Taron wa’azin al’umma", caption: "Ma’aikacin mishan yana jagorantar taron yamma a cikin al’umma." },
+    "g57": { title: "Ikilisiya tana addu’a tare",  location: "Taron coci", program: "Ibada da addu’a", caption: "Ikilisiya tana haɗa kai cikin addu’a yayin ibada a cikin coci." },
+    "g58": { title: "Wa’azi a taron mishan",  location: "Taron coci", program: "Wa’azi da koyarwa", caption: "Mai wa’azin mishan yana gabatar da saƙo yayin hidimar coci." },
   },
   sw: {
-    "g46": { title: "Wanafunzi wanaomba wakati wa huduma darasani", region: "Nigeria na shule", location: "Huduma shuleni", program: "Huduma kwa shule na wanafunzi", caption: "Wanafunzi wanaomba wakati wa ziara ya darasani inayoongozwa na mhudumu wa misheni." },
-    "g54": { title: "Wanafunzi wanapokea Biblia", region: "Nigeria na shule", location: "Huduma shuleni", program: "Ugawaji wa Biblia", caption: "Wanafunzi wameshikilia Biblia walizopewa wakati wa huduma shuleni." },
-    "g55": { title: "Huduma ya maombi katika mkutano wa uamsho", region: "Nigeria na shule", location: "Mkutano wa kanisa", program: "Mikutano ya uamsho", caption: "Mhudumu anamwombea mwanamke wakati wa mkutano wa kanisa." },
-    "g56": { title: "Mkutano wa injili wa jamii jioni", region: "Nigeria na shule", location: "Huduma kwa jamii", program: "Mikutano ya injili ya jamii", caption: "Mhudumu wa misheni anaongoza mkutano wa jioni katika jamii." },
-    "g57": { title: "Waumini wanaomba pamoja", region: "Nigeria na shule", location: "Mkutano wa kanisa", program: "Ibada na maombi", caption: "Waumini wanaungana katika maombi wakati wa ibada ya ndani." },
-    "g58": { title: "Mahubiri katika ibada ya misheni", region: "Nigeria na shule", location: "Mkutano wa kanisa", program: "Mahubiri na mafundisho", caption: "Mhubiri wa misheni anatoa ujumbe wakati wa ibada ya kanisa." },
+    "g46": { title: "Wanafunzi wanaomba wakati wa huduma darasani",  location: "Huduma shuleni", program: "Huduma kwa shule na wanafunzi", caption: "Wanafunzi wanaomba wakati wa ziara ya darasani inayoongozwa na mhudumu wa misheni." },
+    "g54": { title: "Wanafunzi wanapokea Biblia",  location: "Huduma shuleni", program: "Ugawaji wa Biblia", caption: "Wanafunzi wameshikilia Biblia walizopewa wakati wa huduma shuleni." },
+    "g55": { title: "Huduma ya maombi katika mkutano wa uamsho",  location: "Mkutano wa kanisa", program: "Mikutano ya uamsho", caption: "Mhudumu anamwombea mwanamke wakati wa mkutano wa kanisa." },
+    "g56": { title: "Mkutano wa injili wa jamii jioni",  location: "Huduma kwa jamii", program: "Mikutano ya injili ya jamii", caption: "Mhudumu wa misheni anaongoza mkutano wa jioni katika jamii." },
+    "g57": { title: "Waumini wanaomba pamoja",  location: "Mkutano wa kanisa", program: "Ibada na maombi", caption: "Waumini wanaungana katika maombi wakati wa ibada ya ndani." },
+    "g58": { title: "Mahubiri katika ibada ya misheni",  location: "Mkutano wa kanisa", program: "Mahubiri na mafundisho", caption: "Mhubiri wa misheni anatoa ujumbe wakati wa ibada ya kanisa." },
   },
 };
 
