@@ -125,6 +125,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [prayerType, setPrayerType] = useState<HomePrayerType | null>(null);
   const [prayerSent, setPrayerSent] = useState(false);
   const prayerConfirmation = HOME_PRAYER_CONFIRMATIONS[prayerType ?? 'Prayer Request'];
+  const localizedPrayerConfirmation = { title: t(prayerConfirmation.title), message: t(prayerConfirmation.message) };
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -149,6 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { t } = useTranslation();
   const { language } = useLanguage();
   const heroSpot = HERO_SPOTS[heroIndex];
+  const localizedHeroSpot = { ...heroSpot, label: t(localizedHeroSpot.label), heading: t(localizedHeroSpot.heading), location: t(localizedHeroSpot.location), caption: t(localizedHeroSpot.caption) };
   const localizedJournalPosts = JOURNAL_POSTS.map((post) => localizeJournalPost(post, language));
   const localizedGalleryPhotos = GALLERY_PHOTOS.map((photo) => localizeGalleryPhoto(photo, language));
 
@@ -265,7 +267,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               key={heroSpot.id}
               className="hf-hero-heading max-w-2xl font-serif text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl lg:text-6xl"
             >
-              {heroSpot.heading}
+              {localizedHeroSpot.heading}
             </h1>
             <p className="hidden max-w-2xl text-sm leading-relaxed text-stone-200 sm:block sm:text-base lg:text-xl">
               From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.
@@ -289,7 +291,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/20 pt-5 text-xs font-medium text-stone-200 sm:text-sm">
-              <span>{heroSpot.location}</span>
+              <span>{localizedHeroSpot.location}</span>
               <span className="text-harvest-400" aria-hidden="true">•</span>
               <span>Rural &amp; Foreign Missions</span>
             </div>
@@ -370,23 +372,23 @@ export const HomePage: React.FC<HomePageProps> = ({
               type="button"
               onClick={() => onOpenPhoto(heroSpot.photoId)}
               className="group relative block aspect-[4/3] min-h-[240px] w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800 sm:min-h-[280px] lg:max-h-[400px] lg:min-h-0"
-              aria-label={t('Open {{location}} photograph in gallery', { location: heroSpot.location })}
+              aria-label={t('Open {{location}} photograph in gallery', { location: localizedHeroSpot.location })}
             >
               <SafeImage
                 src={heroSpot.image}
-                alt={heroSpot.caption}
+                alt={localizedHeroSpot.caption}
                 className="w-full h-full lg:h-full object-cover object-[center_28%] group-hover:scale-105 transition-transform duration-500 ease-out"
-                fallbackTitle={heroSpot.location}
+                fallbackTitle={localizedHeroSpot.location}
               />
               <div className="absolute top-4 right-4 w-9 h-9 rounded-lg bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                 <Expand className="w-4 h-4" />
               </div>
               <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/85 via-black/45 to-transparent text-white">
                 <p className="text-xs font-medium text-harvest-400 mb-1">
-                  {heroSpot.location}
+                  {localizedHeroSpot.location}
                 </p>
                 <p className="text-sm sm:text-base font-medium leading-snug text-stone-100">
-                  {heroSpot.caption}
+                  {localizedHeroSpot.caption}
                 </p>
               </div>
             </button>
@@ -676,10 +678,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div role="status" aria-live="polite" className="space-y-3 py-6 text-center">
                 <CheckCircle2 className="w-10 h-10 text-forest-900 mx-auto" />
                 <h3 className="font-serif text-2xl font-semibold text-forest-950">
-                  {prayerConfirmation.title}
+                  {localizedPrayerConfirmation.title}
                 </h3>
                 <p className="text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
-                  {prayerConfirmation.message}
+                  {localizedPrayerConfirmation.message}
                 </p>
                 <button
                   type="button"
