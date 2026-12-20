@@ -8,6 +8,13 @@ interface LeadershipPageProps {
   onNavigate: (page: PageId) => void;
 }
 
+const VICE_PRESIDENT_PROFILE = {
+  name: 'Susan David',
+  role: 'Vice President',
+  image: '/assets/field/madamw.jpeg',
+  alt: 'Susan David, Vice President of Harvest Field Gospel Mission',
+};
+
 const DIRECTOR_PROFILE = {
   name: 'Pst Wobo Praise',
   role: 'Mission Director',
@@ -17,12 +24,6 @@ const DIRECTOR_PROFILE = {
 };
 
 const LEADERSHIP_TEAM: { name: string; role?: string; image: string; alt: string }[] = [
-  {
-    name: 'Susan David',
-    role: 'Vice President',
-    image: '/assets/field/madamw.jpeg',
-    alt: 'Susan David, Vice President',
-  },
   {
     name: 'Pst Innocent Ebeku',
     role: 'Mission Pastor',
@@ -147,6 +148,50 @@ export const LeadershipPage: React.FC<LeadershipPageProps> = ({ onNavigate }) =>
                 Support the mission
               </button>
             </div>
+          </div>
+        </article>
+
+        <article className="mt-7 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-[#d6e0ea] bg-white p-4 shadow-sm sm:p-6 md:grid-cols-2 md:gap-8 lg:p-8">
+          <div
+            className="relative mx-auto aspect-[4/5] w-full max-w-[25rem] overflow-hidden rounded-[1.5rem] bg-[#07386b] p-3"
+            style={{
+              backgroundImage:
+                'repeating-radial-gradient(circle at 70% 22%, transparent 0, transparent 24px, rgba(255,255,255,.16) 25px, transparent 26px)',
+            }}
+          >
+            <div className="absolute inset-3 overflow-hidden rounded-[1.1rem] bg-slate-100">
+              <SafeImage
+                src={VICE_PRESIDENT_PROFILE.image}
+                alt={VICE_PRESIDENT_PROFILE.alt}
+                className="h-full w-full object-cover object-[center_8%]"
+                fallbackTitle={VICE_PRESIDENT_PROFILE.name}
+              />
+            </div>
+            <div className="absolute inset-x-3 bottom-3 z-10 rounded-2xl bg-gradient-to-t from-[#041f42]/45 to-transparent p-2">
+              <div className="rounded-xl bg-white/95 px-4 py-3 text-center shadow-lg">
+                <h2 className="font-sans text-lg font-bold leading-tight text-[#07386b] sm:text-xl">
+                  {VICE_PRESIDENT_PROFILE.name}
+                </h2>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-600 sm:text-sm">
+                  {VICE_PRESIDENT_PROFILE.role}
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-col items-start py-2 sm:py-4">
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#008064]">
+              <span className="h-0.5 w-8 bg-[#008064]" aria-hidden="true" />
+              Mission Leadership
+            </p>
+            <h2 className="mt-5 font-sans text-3xl font-bold leading-tight tracking-tight text-[#07386b] sm:text-4xl">
+              {VICE_PRESIDENT_PROFILE.name}
+            </h2>
+            <p className="mt-2 text-base font-semibold text-[#008064]">
+              Vice President, Harvest Field Gospel Mission Int&apos;l
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Serving alongside the President in the leadership and advancement of the mission.
+            </p>
           </div>
         </article>
 
