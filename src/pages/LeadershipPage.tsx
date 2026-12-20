@@ -162,11 +162,11 @@ export const LeadershipPage: React.FC<LeadershipPageProps> = ({ onNavigate }) =>
               className="flex h-full flex-col rounded-2xl border border-[#d6e0ea] bg-white p-4 shadow-sm sm:p-6"
             >
               <div className="flex flex-col items-center text-center">
-                <div className="h-40 w-40 overflow-hidden rounded-xl border border-harvest-400 bg-white p-1 shadow-sm sm:h-44 sm:w-44">
+                <div className="mx-auto aspect-[4/5] w-full max-w-[13rem] overflow-hidden rounded-2xl border border-harvest-400 bg-white p-1 shadow-sm sm:max-w-[14rem]">
                   <SafeImage
                     src={profile.image}
                     alt={profile.alt}
-                    className="h-full w-full rounded-lg object-cover object-[center_18%]"
+                    className="h-full w-full rounded-xl object-cover object-[center_8%]"
                     fallbackTitle={profile.name}
                   />
                 </div>
