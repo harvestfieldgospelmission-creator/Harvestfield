@@ -5,6 +5,7 @@ import { missionPageTranslations } from './data/missionPageTranslations';
 import { supportPageTranslations } from './data/supportPageTranslations';
 import { academyPageTranslations } from './data/academyPageTranslations';
 import { leadershipPageTranslations } from './data/leadershipPageTranslations';
+import { galleryPageTranslations } from './data/galleryPageTranslations';
 
 export type Language = 'en' | 'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw';
 
@@ -1663,12 +1664,12 @@ const additionalTranslations: Record<'de' | 'pt' | 'ha' | 'sw', Record<string, s
 // exact resources supplied to i18next, including legacy and semantic entries.
 export const translationResources = {
   en: semanticResources.en,
-  fr: { ...translations.fr, ...missionPageTranslations.fr, ...supportPageTranslations.fr, ...academyPageTranslations.fr, ...leadershipPageTranslations.fr, ...semanticResources.fr },
-  es: { ...translations.es, ...missionPageTranslations.es, ...supportPageTranslations.es, ...academyPageTranslations.es, ...leadershipPageTranslations.es, ...semanticResources.es },
-  de: { ...additionalTranslations.de, ...supportPageTranslations.de, ...academyPageTranslations.de, ...leadershipPageTranslations.de },
-  pt: { ...additionalTranslations.pt, ...supportPageTranslations.pt, ...academyPageTranslations.pt, ...leadershipPageTranslations.pt },
-  ha: { ...additionalTranslations.ha, ...supportPageTranslations.ha, ...academyPageTranslations.ha, ...leadershipPageTranslations.ha },
-  sw: { ...additionalTranslations.sw, ...supportPageTranslations.sw, ...academyPageTranslations.sw, ...leadershipPageTranslations.sw },
+  fr: { ...translations.fr, ...missionPageTranslations.fr, ...supportPageTranslations.fr, ...academyPageTranslations.fr, ...leadershipPageTranslations.fr, ...galleryPageTranslations.fr, ...semanticResources.fr },
+  es: { ...translations.es, ...missionPageTranslations.es, ...supportPageTranslations.es, ...academyPageTranslations.es, ...leadershipPageTranslations.es, ...galleryPageTranslations.es, ...semanticResources.es },
+  de: { ...additionalTranslations.de, ...supportPageTranslations.de, ...academyPageTranslations.de, ...leadershipPageTranslations.de, ...galleryPageTranslations.de },
+  pt: { ...additionalTranslations.pt, ...supportPageTranslations.pt, ...academyPageTranslations.pt, ...leadershipPageTranslations.pt, ...galleryPageTranslations.pt },
+  ha: { ...additionalTranslations.ha, ...supportPageTranslations.ha, ...academyPageTranslations.ha, ...leadershipPageTranslations.ha, ...galleryPageTranslations.ha },
+  sw: { ...additionalTranslations.sw, ...supportPageTranslations.sw, ...academyPageTranslations.sw, ...leadershipPageTranslations.sw, ...galleryPageTranslations.sw },
 } as const;
 
 // i18next is the single translation engine. Existing reviewed translations are
