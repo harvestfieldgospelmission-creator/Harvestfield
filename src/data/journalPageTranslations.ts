@@ -26,7 +26,7 @@ export const journalPageTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 
     'Article image viewer': 'Visionneuse d’images de l’article', 'Close image viewer': 'Fermer la visionneuse',
     'Read {{title}}': 'Lire {{title}}', 'view': 'vue', 'views': 'vues',
     'We could not refresh the latest blog articles just now. Please try again shortly.': 'Nous ne pouvons pas actualiser les derniers articles pour le moment. Veuillez réessayer bientôt.',
-    'Related Articles': 'Articles associés'
+    'Related Articles': 'Articles associés', 'Saved ({{count}})': 'Enregistrés ({{count}})', '{{count}} {{unit}}': '{{count}} {{unit}}', 'Unable to share the article. Copy its URL from the address bar.': 'Impossible de partager l’article. Copiez son adresse depuis la barre du navigateur.', 'view': 'vue', 'views': 'vues', 'Youth & Schools': 'Jeunesse et écoles', 'Field Reports': 'Rapports de terrain', 'Devotional': 'Méditation', 'Discipleship': 'Formation de disciples'
   },
   es: {
     'Harvest Field · Journal': 'Harvest Field · Revista',
@@ -55,7 +55,7 @@ export const journalPageTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 
     'Article image viewer': 'Visor de imágenes del artículo', 'Close image viewer': 'Cerrar visor',
     'Read {{title}}': 'Leer {{title}}', 'view': 'visualización', 'views': 'visualizaciones',
     'We could not refresh the latest blog articles just now. Please try again shortly.': 'No pudimos actualizar los últimos artículos ahora. Inténtalo de nuevo en breve.',
-    'Related Articles': 'Artículos relacionados'
+    'Related Articles': 'Artículos relacionados', 'Saved ({{count}})': 'Guardados ({{count}})', '{{count}} {{unit}}': '{{count}} {{unit}}', 'Unable to share the article. Copy its URL from the address bar.': 'No se pudo compartir el artículo. Copia su dirección desde la barra del navegador.', 'view': 'visualización', 'views': 'visualizaciones'
   },
   de: {
     'Stories from the field': 'Berichte aus dem Missionsfeld',
@@ -74,7 +74,7 @@ export const journalPageTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 
     'Article link copied to clipboard.': 'Artikellink kopiert.',
     'Reader counts are temporarily unavailable.': 'Leserzahlen sind vorübergehend nicht verfügbar.',
     'Open image': 'Bild öffnen', 'Article image viewer': 'Artikel-Bildbetrachter', 'Close image viewer': 'Bildbetrachter schließen',
-    'Related Articles': 'Ähnliche Artikel'
+    'Related Articles': 'Ähnliche Artikel', 'Saved ({{count}})': 'Gespeichert ({{count}})', '{{count}} {{unit}}': '{{count}} {{unit}}', 'view': 'Aufruf', 'views': 'Aufrufe', 'Unable to share the article. Copy its URL from the address bar.': 'Der Artikel kann nicht geteilt werden. Kopieren Sie die URL aus der Adressleiste.', 'Youth & Schools': 'Jugend und Schulen', 'Field Reports': 'Feldberichte', 'Discipleship': 'Jüngerschaft', 'Devotional': 'Andacht'
   },
   pt: {
     'Stories from the field': 'Histórias do campo missionário',
@@ -93,7 +93,7 @@ export const journalPageTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 
     'Article link copied to clipboard.': 'Ligação do artigo copiada.',
     'Reader counts are temporarily unavailable.': 'A contagem de leitores está temporariamente indisponível.',
     'Open image': 'Abrir imagem', 'Article image viewer': 'Visualizador de imagens do artigo', 'Close image viewer': 'Fechar visualizador',
-    'Related Articles': 'Artigos relacionados'
+    'Related Articles': 'Artigos relacionados', 'Saved ({{count}})': 'Guardados ({{count}})', '{{count}} {{unit}}': '{{count}} {{unit}}', 'view': 'visualização', 'views': 'visualizações', 'Unable to share the article. Copy its URL from the address bar.': 'Não foi possível partilhar o artigo. Copie o URL na barra de endereço.', 'Youth & Schools': 'Juventude e escolas', 'Field Reports': 'Relatórios de campo', 'Discipleship': 'Discipulado', 'Devotional': 'Devocional'
   },
   ha: {
     'Stories from the field': 'Labarai daga filin wa’azi',
@@ -112,7 +112,7 @@ export const journalPageTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 
     'Article link copied to clipboard.': 'An kwafi hanyar labarin.',
     'Reader counts are temporarily unavailable.': 'Ba a samun adadin masu karatu na ɗan lokaci.',
     'Open image': 'Buɗe hoto', 'Article image viewer': 'Mai duba hoton labari', 'Close image viewer': 'Rufe mai duba hoto',
-    'Related Articles': 'Labarai masu alaƙa'
+    'Related Articles': 'Labarai masu alaƙa', 'Saved ({{count}})': 'An ajiye ({{count}})', '{{count}} {{unit}}': '{{count}} {{unit}}', 'view': 'kallo', 'views': 'kallo', 'Unable to share the article. Copy its URL from the address bar.': 'Ba a iya raba labarin ba. Kwafi adireshinsa daga mashigin adireshi.', 'Youth & Schools': 'Matasa da makarantu', 'Field Reports': 'Rahotannin filin wa’azi', 'Discipleship': 'Koyar da almajirai', 'Devotional': 'Tunani na ruhaniya'
   },
   sw: {
     'Stories from the field': 'Hadithi kutoka katika maeneo ya huduma',
@@ -131,6 +131,6 @@ export const journalPageTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 
     'Article link copied to clipboard.': 'Kiungo cha makala kimenakiliwa.',
     'Reader counts are temporarily unavailable.': 'Idadi ya wasomaji haipatikani kwa muda.',
     'Open image': 'Fungua picha', 'Article image viewer': 'Kitazamaji cha picha za makala', 'Close image viewer': 'Funga kitazamaji',
-    'Related Articles': 'Makala zinazohusiana'
+    'Related Articles': 'Makala zinazohusiana', 'Saved ({{count}})': 'Zilizohifadhiwa ({{count}})', '{{count}} {{unit}}': '{{count}} {{unit}}', 'view': 'tazamio', 'views': 'tazamio', 'Unable to share the article. Copy its URL from the address bar.': 'Imeshindikana kushiriki makala. Nakili anwani yake kutoka kwenye sehemu ya anwani.', 'Youth & Schools': 'Vijana na shule', 'Field Reports': 'Ripoti za maeneo ya huduma', 'Discipleship': 'Uanafunzi', 'Devotional': 'Tafakari ya kiroho'
   }
 };
