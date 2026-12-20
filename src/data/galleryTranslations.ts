@@ -3,8 +3,14 @@ import type { Language } from '../i18n';
 
 type GalleryCopy = Partial<Pick<GalleryPhoto, 'title' | 'program' | 'caption'>>;
 
-const galleryCopy: Record<'fr' | 'es', Record<string, GalleryCopy>> = {
+const galleryCopy: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', Record<string, GalleryCopy>> = {
   fr: {
+    g46: { title: "Les élèves prient pendant une action en classe", program: "Évangélisation scolaire et auprès des étudiants", caption: "Les élèves prient pendant une visite en classe dirigée par un membre de la mission." },
+    g54: { title: "Les élèves reçoivent des Bibles", program: "Distribution de Bibles", caption: "Les élèves tiennent les Bibles distribuées lors d’une action scolaire." },
+    g55: { title: "Prière lors d’une rencontre de réveil", program: "Rencontres de réveil", caption: "Un ministre prie avec une femme lors d’une rencontre à l’église." },
+    g56: { title: "Campagne d’évangélisation communautaire en soirée", program: "Campagnes d’évangélisation communautaire", caption: "Un membre de la mission dirige une rencontre en soirée dans une communauté." },
+    g57: { title: "L’assemblée prie ensemble", program: "Louange et prière", caption: "Une assemblée se joint dans la prière pendant un culte à l’intérieur." },
+    g58: { title: "Prédication lors d’un culte missionnaire", program: "Prédication et enseignement", caption: "Un orateur missionnaire partage un message pendant un culte." },
     g74: { title: 'Un missionnaire encourage un élève', program: 'Accompagnement des élèves', caption: 'Un missionnaire encourage personnellement un élève devant sa classe.' },
     g75: { title: 'Une enseignante encourage un élève', program: 'Accompagnement des élèves', caption: 'Une enseignante apporte soutien et encouragement à un élève avant les cours.' },
     g76: { title: 'Les élèves prient ensemble en classe', program: 'Évangélisation scolaire et auprès des étudiants', caption: 'Les élèves prient pendant une action missionnaire en classe.' },
@@ -60,6 +66,12 @@ const galleryCopy: Record<'fr' | 'es', Record<string, GalleryCopy>> = {
     g16: { title: 'Fiche d’information du fondateur et du ministère', program: 'Bureau du fondateur', caption: 'Fiche d’information présentant le fondateur, l’évangéliste David Abrebor, et les activités du ministère.' },
   },
   es: {
+    g46: { title: "Estudiantes oran durante una actividad en el aula", program: "Alcance escolar y estudiantil", caption: "Los estudiantes oran durante una visita al aula dirigida por un trabajador de la misión." },
+    g54: { title: "Estudiantes reciben Biblias", program: "Distribución de Biblias", caption: "Los estudiantes sostienen las Biblias entregadas durante una actividad escolar." },
+    g55: { title: "Ministerio de oración en una reunión de avivamiento", program: "Reuniones de avivamiento", caption: "Un ministro ora con una mujer durante una reunión en la iglesia." },
+    g56: { title: "Cruzada comunitaria por la noche", program: "Cruzadas comunitarias", caption: "Un trabajador de la misión dirige una reunión nocturna en una comunidad." },
+    g57: { title: "La congregación ora unida", program: "Adoración y oración", caption: "La congregación se une en oración durante un culto en el interior." },
+    g58: { title: "Predicación en un culto misionero", program: "Predicación y enseñanza", caption: "Un predicador misionero comparte un mensaje durante un servicio de iglesia." },
     g74: { title: 'Un misionero anima a un estudiante', program: 'Orientación estudiantil', caption: 'Un misionero ofrece ánimo personal a un estudiante frente a su aula.' },
     g75: { title: 'Una maestra anima a un estudiante', program: 'Orientación estudiantil', caption: 'Una maestra brinda cuidado y ánimo a un estudiante antes de comenzar las clases.' },
     g76: { title: 'Estudiantes oran juntos en el aula', program: 'Alcance escolar y estudiantil', caption: 'Los estudiantes oran durante una visita misionera al aula.' },
@@ -113,6 +125,38 @@ const galleryCopy: Record<'fr' | 'es', Record<string, GalleryCopy>> = {
     g14: { title: 'Folleto oficial de la misión — objetivos y contacto', program: 'Publicación de la misión', caption: 'Publicación de Harvest Field Gospel Mission International que presenta sus objetivos de alcance y datos de contacto.' },
     g15: { title: 'Folleto oficial — misiones internacionales y colaboración', program: 'Movilización misionera', caption: 'Documento de movilización que presenta las misiones en Linde-Massa, Maroua, Chad y Costa de Marfil.' },
     g16: { title: 'Tarjeta informativa del fundador y del ministerio', program: 'Oficina del fundador', caption: 'Tarjeta informativa con el fundador, el evangelista David Abrebor, y detalles del trabajo del ministerio.' },
+  },
+  de: {
+    "g46": { title: "Schüler beten bei einer Unterrichtsmission",  location: "Schulmission", program: "Schul- und Schülerarbeit", caption: "Schüler beten während eines Klassenbesuchs eines Mitarbeiters der Mission." },
+    "g54": { title: "Schüler erhalten Bibeln",  location: "Schulmission", program: "Bibelverteilung", caption: "Schüler halten Bibeln, die ihnen bei einer Schulmission überreicht wurden." },
+    "g55": { title: "Gebetsdienst bei einer Erweckungsversammlung",  location: "Gemeindeversammlung", program: "Erweckungsversammlungen", caption: "Ein Mitarbeiter betet während einer Gemeindeveranstaltung mit einer Frau." },
+    "g56": { title: "Abendliche Evangelisationsveranstaltung",  location: "Gemeindeeinsatz", program: "Evangelistische Gemeindeveranstaltungen", caption: "Ein Mitarbeiter der Mission leitet eine abendliche Versammlung in einer Gemeinde." },
+    "g57": { title: "Gemeinde betet gemeinsam",  location: "Gemeindeversammlung", program: "Anbetung und Gebet", caption: "Eine Gemeinde betet gemeinsam während eines Gottesdienstes in einem Innenraum." },
+    "g58": { title: "Predigt bei einem Missionsgottesdienst",  location: "Gemeindeversammlung", program: "Predigt und Lehre", caption: "Ein Missionsredner verkündet eine Botschaft während eines Gottesdienstes." },
+  },
+  pt: {
+    "g46": { title: "Estudantes oram durante uma ação na sala de aula",  location: "Ação escolar", program: "Ação com escolas e estudantes", caption: "Estudantes oram durante uma visita à sala de aula conduzida por um missionário." },
+    "g54": { title: "Estudantes recebem Bíblias",  location: "Ação escolar", program: "Distribuição de Bíblias", caption: "Estudantes seguram Bíblias entregues durante uma ação escolar." },
+    "g55": { title: "Ministração de oração em um encontro de avivamento",  location: "Encontro na igreja", program: "Reuniões de avivamento", caption: "Um ministro ora com uma mulher durante um encontro na igreja." },
+    "g56": { title: "Cruzada comunitária à noite",  location: "Ação comunitária", program: "Cruzadas comunitárias", caption: "Um missionário conduz um encontro noturno em uma comunidade." },
+    "g57": { title: "Congregação ora em conjunto",  location: "Encontro na igreja", program: "Adoração e oração", caption: "Uma congregação se une em oração durante um culto realizado em ambiente fechado." },
+    "g58": { title: "Pregação em um culto missionário",  location: "Encontro na igreja", program: "Pregação e ensino", caption: "Um pregador compartilha uma mensagem durante um culto." },
+  },
+  ha: {
+    "g46": { title: "Dalibai suna addu’a yayin wa’azin aji",  location: "Wa’azin makaranta", program: "Aikin makarantu da dalibai", caption: "Dalibai suna addu’a yayin ziyarar aji da ma’aikacin mishan ya jagoranta." },
+    "g54": { title: "Dalibai sun karɓi Littattafan Mai Tsarki",  location: "Wa’azin makaranta", program: "Rarraba Littattafan Mai Tsarki", caption: "Dalibai suna riƙe da Littattafan Mai Tsarki da aka ba su yayin wa’azin makaranta." },
+    "g55": { title: "Addu’a a taron farfaɗowa",  location: "Taron coci", program: "Taron farfaɗowa", caption: "Wani mai hidima yana yi wa wata mata addu’a yayin taron coci." },
+    "g56": { title: "Babban taron wa’azin al’umma da yamma",  location: "Wa’azin al’umma", program: "Taron wa’azin al’umma", caption: "Ma’aikacin mishan yana jagorantar taron yamma a cikin al’umma." },
+    "g57": { title: "Ikilisiya tana addu’a tare",  location: "Taron coci", program: "Ibada da addu’a", caption: "Ikilisiya tana haɗa kai cikin addu’a yayin ibada a cikin coci." },
+    "g58": { title: "Wa’azi a taron mishan",  location: "Taron coci", program: "Wa’azi da koyarwa", caption: "Mai wa’azin mishan yana gabatar da saƙo yayin hidimar coci." },
+  },
+  sw: {
+    "g46": { title: "Wanafunzi wanaomba wakati wa huduma darasani",  location: "Huduma shuleni", program: "Huduma kwa shule na wanafunzi", caption: "Wanafunzi wanaomba wakati wa ziara ya darasani inayoongozwa na mhudumu wa misheni." },
+    "g54": { title: "Wanafunzi wanapokea Biblia",  location: "Huduma shuleni", program: "Ugawaji wa Biblia", caption: "Wanafunzi wameshikilia Biblia walizopewa wakati wa huduma shuleni." },
+    "g55": { title: "Huduma ya maombi katika mkutano wa uamsho",  location: "Mkutano wa kanisa", program: "Mikutano ya uamsho", caption: "Mhudumu anamwombea mwanamke wakati wa mkutano wa kanisa." },
+    "g56": { title: "Mkutano wa injili wa jamii jioni",  location: "Huduma kwa jamii", program: "Mikutano ya injili ya jamii", caption: "Mhudumu wa misheni anaongoza mkutano wa jioni katika jamii." },
+    "g57": { title: "Waumini wanaomba pamoja",  location: "Mkutano wa kanisa", program: "Ibada na maombi", caption: "Waumini wanaungana katika maombi wakati wa ibada ya ndani." },
+    "g58": { title: "Mahubiri katika ibada ya misheni",  location: "Mkutano wa kanisa", program: "Mahubiri na mafundisho", caption: "Mhubiri wa misheni anatoa ujumbe wakati wa ibada ya kanisa." },
   },
 };
 

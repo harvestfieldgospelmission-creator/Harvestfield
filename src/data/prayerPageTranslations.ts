@@ -1,0 +1,80 @@
+export const prayerPageTranslations: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', Record<string, string>> = {
+  fr: {
+    'Prayer & Pastoral Care': 'Prière et accompagnement pastoral',
+    'How can we pray with you?': 'Comment pouvons-nous prier avec vous ?',
+    'Share a prayer request with the Harvest Field team. You may keep your request brief and share only what you are comfortable sharing.': 'Partagez un sujet de prière avec l’équipe Harvest Field. Vous pouvez rester bref et ne partager que ce que vous souhaitez.',
+    'For urgent pastoral support, you can also call the mission office:': 'Pour un accompagnement pastoral urgent, vous pouvez également appeler le bureau de la mission : ',
+    'Name (optional)': 'Nom (facultatif)',
+    'Email or phone (optional)': 'E-mail ou téléphone (facultatif)',
+    'Prayer request *': 'Sujet de prière *',
+    'Share your request...': 'Partagez votre sujet de prière...',
+    'I am happy for the mission team to contact me about this request.': 'J’accepte que l’équipe de la mission me contacte au sujet de cette demande.',
+    'Send prayer request': 'Envoyer le sujet de prière',
+    'Please avoid including sensitive medical, financial or identifying information. Share only what is necessary for the team to pray with you.': 'Évitez d’inclure des informations médicales, financières ou personnelles sensibles. Ne partagez que ce qui est nécessaire pour que l’équipe puisse prier avec vous.'
+  },
+  es: {
+    'Prayer & Pastoral Care': 'Oración y cuidado pastoral',
+    'How can we pray with you?': '¿Cómo podemos orar contigo?',
+    'Share a prayer request with the Harvest Field team. You may keep your request brief and share only what you are comfortable sharing.': 'Comparte una petición de oración con el equipo de Harvest Field. Puedes escribir brevemente y compartir solo lo que te resulte cómodo.',
+    'For urgent pastoral support, you can also call the mission office:': 'Si necesitas apoyo pastoral urgente, también puedes llamar a la oficina de la misión: ',
+    'Name (optional)': 'Nombre (opcional)',
+    'Email or phone (optional)': 'Correo electrónico o teléfono (opcional)',
+    'Prayer request *': 'Petición de oración *',
+    'Share your request...': 'Comparte tu petición...',
+    'I am happy for the mission team to contact me about this request.': 'Autorizo al equipo de la misión a ponerse en contacto conmigo sobre esta petición.',
+    'Send prayer request': 'Enviar petición de oración',
+    'Please avoid including sensitive medical, financial or identifying information. Share only what is necessary for the team to pray with you.': 'Evita incluir información médica, financiera o personal sensible. Comparte solo lo necesario para que el equipo pueda orar contigo.'
+  },
+  de: {
+    'Prayer & Pastoral Care': 'Gebet und seelsorgerische Begleitung',
+    'How can we pray with you?': 'Wie können wir mit Ihnen beten?',
+    'Share a prayer request with the Harvest Field team. You may keep your request brief and share only what you are comfortable sharing.': 'Teilen Sie dem Harvest-Field-Team Ihr Gebetsanliegen mit. Sie können sich kurz fassen und nur das mitteilen, womit Sie sich wohlfühlen.',
+    'For urgent pastoral support, you can also call the mission office:': 'Bei dringendem seelsorgerischem Beistand können Sie auch das Missionsbüro anrufen: ',
+    'Name (optional)': 'Name (optional)',
+    'Email or phone (optional)': 'E-Mail oder Telefonnummer (optional)',
+    'Prayer request *': 'Gebetsanliegen *',
+    'Share your request...': 'Teilen Sie Ihr Anliegen mit...',
+    'I am happy for the mission team to contact me about this request.': 'Das Missionsteam darf mich zu diesem Anliegen kontaktieren.',
+    'Send prayer request': 'Gebetsanliegen senden',
+    'Please avoid including sensitive medical, financial or identifying information. Share only what is necessary for the team to pray with you.': 'Bitte geben Sie keine sensiblen medizinischen, finanziellen oder identifizierenden Informationen an. Teilen Sie nur mit, was das Team zum Mitbeten wissen muss.'
+  },
+  pt: {
+    'Prayer & Pastoral Care': 'Oração e acompanhamento pastoral',
+    'How can we pray with you?': 'Como podemos orar consigo?',
+    'Share a prayer request with the Harvest Field team. You may keep your request brief and share only what you are comfortable sharing.': 'Partilhe um pedido de oração com a equipa da Harvest Field. Pode ser breve e partilhar apenas aquilo com que se sente confortável.',
+    'For urgent pastoral support, you can also call the mission office:': 'Para apoio pastoral urgente, também pode ligar para o escritório da missão: ',
+    'Name (optional)': 'Nome (opcional)',
+    'Email or phone (optional)': 'E-mail ou telefone (opcional)',
+    'Prayer request *': 'Pedido de oração *',
+    'Share your request...': 'Partilhe o seu pedido...',
+    'I am happy for the mission team to contact me about this request.': 'Autorizo a equipa da missão a contactar-me sobre este pedido.',
+    'Send prayer request': 'Enviar pedido de oração',
+    'Please avoid including sensitive medical, financial or identifying information. Share only what is necessary for the team to pray with you.': 'Evite incluir informações médicas, financeiras ou de identificação sensíveis. Partilhe apenas o necessário para que a equipa possa orar consigo.'
+  },
+  ha: {
+    'Prayer & Pastoral Care': 'Addu’a da kulawar makiyaya',
+    'How can we pray with you?': 'Yaya za mu yi addu’a tare da ku?',
+    'Share a prayer request with the Harvest Field team. You may keep your request brief and share only what you are comfortable sharing.': 'Ku raba buƙatar addu’arku da tawagar Harvest Field. Za ku iya taƙaita saƙonku kuma ku faɗi abin da kuka ji daɗin rabawa kawai.',
+    'For urgent pastoral support, you can also call the mission office:': 'Idan kuna buƙatar taimakon fasto cikin gaggawa, za ku iya kiran ofishin wa’azi: ',
+    'Name (optional)': 'Suna (ba dole ba)',
+    'Email or phone (optional)': 'Imel ko waya (ba dole ba)',
+    'Prayer request *': 'Buƙatar addu’a *',
+    'Share your request...': 'Ku bayyana buƙatarku...',
+    'I am happy for the mission team to contact me about this request.': 'Na yarda tawagar wa’azi ta tuntube ni game da wannan buƙata.',
+    'Send prayer request': 'Aika buƙatar addu’a',
+    'Please avoid including sensitive medical, financial or identifying information. Share only what is necessary for the team to pray with you.': 'Kada ku haɗa bayanan lafiya, kuɗi ko bayanan sirri masu muhimmanci. Ku raba abin da ya dace kawai domin tawagar ta yi addu’a tare da ku.'
+  },
+  sw: {
+    'Prayer & Pastoral Care': 'Maombi na huduma ya kichungaji',
+    'How can we pray with you?': 'Tunawezaje kuomba pamoja nawe?',
+    'Share a prayer request with the Harvest Field team. You may keep your request brief and share only what you are comfortable sharing.': 'Shiriki ombi lako la maombi na timu ya Harvest Field. Unaweza kuandika kwa ufupi na kushiriki yale tu unayojisikia kuwa huru kushiriki.',
+    'For urgent pastoral support, you can also call the mission office:': 'Kwa msaada wa haraka wa kichungaji, unaweza pia kupiga simu ofisini kwa huduma: ',
+    'Name (optional)': 'Jina (hiari)',
+    'Email or phone (optional)': 'Barua pepe au simu (hiari)',
+    'Prayer request *': 'Ombi la maombi *',
+    'Share your request...': 'Shiriki ombi lako...',
+    'I am happy for the mission team to contact me about this request.': 'Ninaruhusu timu ya huduma kuwasiliana nami kuhusu ombi hili.',
+    'Send prayer request': 'Tuma ombi la maombi',
+    'Please avoid including sensitive medical, financial or identifying information. Share only what is necessary for the team to pray with you.': 'Epuka kuweka taarifa nyeti za afya, fedha au utambulisho. Shiriki yale tu yanayohitajika ili timu iweze kuomba pamoja nawe.'
+  }
+};

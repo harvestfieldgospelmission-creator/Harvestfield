@@ -2,6 +2,15 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { missionPageTranslations } from './data/missionPageTranslations';
+import { supportPageTranslations } from './data/supportPageTranslations';
+import { academyPageTranslations } from './data/academyPageTranslations';
+import { leadershipPageTranslations } from './data/leadershipPageTranslations';
+import { galleryPageTranslations } from './data/galleryPageTranslations';
+import { journalPageTranslations } from './data/journalPageTranslations';
+import { contactJoinTranslations } from './data/contactJoinTranslations';
+import { prayerPageTranslations } from './data/prayerPageTranslations';
+import { paymentPageTranslations } from './data/paymentPageTranslations';
+import { homePageTranslations } from './data/homePageTranslations';
 
 export type Language = 'en' | 'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw';
 
@@ -1660,12 +1669,12 @@ const additionalTranslations: Record<'de' | 'pt' | 'ha' | 'sw', Record<string, s
 // exact resources supplied to i18next, including legacy and semantic entries.
 export const translationResources = {
   en: semanticResources.en,
-  fr: { ...translations.fr, ...missionPageTranslations.fr, ...semanticResources.fr },
-  es: { ...translations.es, ...missionPageTranslations.es, ...semanticResources.es },
-  de: additionalTranslations.de,
-  pt: additionalTranslations.pt,
-  ha: additionalTranslations.ha,
-  sw: additionalTranslations.sw,
+  fr: { ...translations.fr, ...missionPageTranslations.fr, ...supportPageTranslations.fr, ...academyPageTranslations.fr, ...leadershipPageTranslations.fr, ...galleryPageTranslations.fr, ...journalPageTranslations.fr, ...contactJoinTranslations.fr, ...prayerPageTranslations.fr, ...paymentPageTranslations.fr, ...homePageTranslations.fr, ...semanticResources.fr },
+  es: { ...translations.es, ...missionPageTranslations.es, ...supportPageTranslations.es, ...academyPageTranslations.es, ...leadershipPageTranslations.es, ...galleryPageTranslations.es, ...journalPageTranslations.es, ...contactJoinTranslations.es, ...prayerPageTranslations.es, ...paymentPageTranslations.es, ...homePageTranslations.es, ...semanticResources.es },
+  de: { ...additionalTranslations.de, ...missionPageTranslations.de, ...supportPageTranslations.de, ...academyPageTranslations.de, ...leadershipPageTranslations.de, ...galleryPageTranslations.de, ...journalPageTranslations.de, ...contactJoinTranslations.de, ...prayerPageTranslations.de, ...paymentPageTranslations.de, ...homePageTranslations.de },
+  pt: { ...additionalTranslations.pt, ...missionPageTranslations.pt, ...supportPageTranslations.pt, ...academyPageTranslations.pt, ...leadershipPageTranslations.pt, ...galleryPageTranslations.pt, ...journalPageTranslations.pt, ...contactJoinTranslations.pt, ...prayerPageTranslations.pt, ...paymentPageTranslations.pt, ...homePageTranslations.pt },
+  ha: { ...additionalTranslations.ha, ...missionPageTranslations.ha, ...supportPageTranslations.ha, ...academyPageTranslations.ha, ...leadershipPageTranslations.ha, ...galleryPageTranslations.ha, ...journalPageTranslations.ha, ...contactJoinTranslations.ha, ...prayerPageTranslations.ha, ...paymentPageTranslations.ha, ...homePageTranslations.ha },
+  sw: { ...additionalTranslations.sw, ...missionPageTranslations.sw, ...supportPageTranslations.sw, ...academyPageTranslations.sw, ...leadershipPageTranslations.sw, ...galleryPageTranslations.sw, ...journalPageTranslations.sw, ...contactJoinTranslations.sw, ...prayerPageTranslations.sw, ...paymentPageTranslations.sw, ...homePageTranslations.sw },
 } as const;
 
 // i18next is the single translation engine. Existing reviewed translations are
@@ -1722,7 +1731,7 @@ function localizeNode(node: React.ReactNode, language: Language): React.ReactNod
       return translate(child, language);
     }
 
-    if (!React.isValidElement<{ children?: React.ReactNode }>(child)) {
+    if (!React.isValidElement<{ children?: React.ReactNode; className?: string }>(child)) {
       return child;
     }
 
@@ -1731,6 +1740,11 @@ function localizeNode(node: React.ReactNode, language: Language): React.ReactNod
       if (TRANSLATABLE_ATTRIBUTES.has(key) && typeof value === 'string') {
         localizedProps[key] = translate(value, language);
       }
+    }
+
+    // Keep headings comfortable when translated copy is longer than English.
+    if (child.type === 'h1' || child.type === 'h2' || child.type === 'h3') {
+      localizedProps.className = [child.props.className, 'hf-responsive-heading'].filter(Boolean).join(' ');
     }
 
     return React.cloneElement(child, localizedProps, localizeNode(child.props.children, language));

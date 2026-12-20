@@ -16,7 +16,7 @@ type LanguageCopy = {
   photoNote: string;
 };
 
-const COPY: Record<'en' | 'fr' | 'es', LanguageCopy> = {
+const COPY: Record<'en' | 'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', LanguageCopy> = {
   en: {
     eyebrow: 'Stories of grace',
     title: 'Lives touched. Hope renewed.',
@@ -152,6 +152,159 @@ const COPY: Record<'en' | 'fr' | 'es', LanguageCopy> = {
     boyClosing: 'Tu colaboración ayuda a que los niños sigan estudiando y mantengan viva la esperanza. TODA LA GLORIA SEA PARA DIOS.',
     photoNote: 'Las fotografías ilustran actividades misioneras y escolares; no necesariamente muestran a las personas descritas en cada testimonio.'
   }
+
+  de: {
+    eyebrow: 'Geschichten der Gnade', title: 'Berührte Leben. Neue Hoffnung.',
+    intro: 'Jedes Zeugnis erinnert uns daran, dass die Liebe Christi mehr als Worte ist: das Evangelium weitergeben und Mitgefühl praktisch zeigen.',
+    section: 'Stimmen aus dem Missionsfeld', sectionIntro: 'Lies Berichte über Menschen, denen Harvest Field Gospel Mission durch Evangelisation, Gebet und praktische Hilfe begegnet ist.',
+    read: 'Ganzes Zeugnis lesen', close: 'Zeugnis schließen', viewPhoto: 'Foto ansehen', closePhoto: 'Foto schließen',
+    invitation: 'Gehört Harvest Field zu deiner Geschichte?', invitationText: 'Wir würden uns freuen zu hören, wie die Mission dich ermutigt, unterstützt oder geprägt hat.', contact: 'Deine Geschichte teilen',
+    oldTitle: 'Der alte Mann aus Ubimini', oldSubtitle: 'Eine praktische Demonstration der Liebe Christi',
+    oldParagraphs: [
+      'Bei einem unserer evangelistischen Einsätze trafen meine Frau und einer unserer Pastoren einen älteren Mann in einem unfertigen Gebäude ohne Fenster und Türen. Er lag auf einer Matte und trug schmutzige, unangenehm riechende Kleidung.',
+      'Nachdem wir ihm das Evangelium verkündet hatten, tat er Buße. Unter Tränen erzählte er, dass seine Frau ihn verlassen hatte, nachdem ihr Haus und ihr Besitz durch ein Feuer zerstört worden waren.',
+      'Von Mitgefühl bewegt, schenkte meine Frau ihm ihre eigene King-James-Bibel (KJV), worüber er sich sehr freute. Pastor Peter gab ihm außerdem Geld für eine Mahlzeit.',
+      'Wir teilten seine Not mit unserem Team und vereinbarten einen weiteren Besuch mit dem, was der Herr bereitstellen würde. Wir brachten eine Matratze aus unserem Haus und Kleidung aus meinem Schrank. Unsere Geschwister brachten auch Lebensmittel und finanzielle Hilfe. Unsere Ankunft war ein freudiger Anlass.',
+      'Dieses Foto zeigt den älteren Mann Monate später auf unserem Evangelisationsgelände, neben meiner Frau, als wir erneut die Gemeinde Ubimini im Verwaltungsbezirk Emohua im Bundesstaat Rivers besuchten.',
+      'Als wir ihn bei einer unserer Evangelisationen zuletzt sahen, zitterte er vor Kälte. Meine Frau ging zu ihm und schenkte ihm ihre eigene Strickjacke – eine praktische Demonstration der Liebe Christi.',
+      'Er ist inzwischen zum Herrn gegangen. Seine Geschichte erinnert uns daran, dass das Evangelium auch durch praktische Liebe und Mitgefühl sichtbar werden muss.'
+    ],
+    oldClosing: 'Schließt euch uns auf den vielen Erntefeldern an, damit die Ernte bewahrt bleibt. NUR JESUS MACHT DEN UNTERSCHIED.',
+    youngTitle: 'Jesus macht den Unterschied', youngSubtitle: 'Ein junges Leben durch Gebet und das Evangelium ermutigt',
+    youngParagraphs: [
+      'Wir brachten das Evangelium Christi zum Emmanuel College in Ebocha, im Verwaltungsbezirk Ogba/Egbema/Ndoni im Bundesstaat Rivers.',
+      'Während der Beratung wurden mehrere Situationen angesprochen. Eine junge Schülerin erzählte mir unter vier Augen von ihrem Kampf mit Alkohol.',
+      'Sie sagte, sie höre oft eine fremde Stimme, die ihr einrede, kleine Beutel alkoholischer Getränke aus dem Laden ihrer Mutter zu nehmen. Aus einem Beutel wurde eine Gewohnheit; manchmal trank sie nach eigener Aussage bis zu drei auf einmal.',
+      'Ich betete eindringlich mit ihr, und nach unserem Zeugnis wurde sie noch in derselben Stunde von dieser Abhängigkeit befreit.',
+      'Acht Monate später kehrten wir an dieselbe Schule zurück. Sie bestätigte, dass sie keinen Alkohol mehr getrunken hatte.',
+      'Danke, dass ihr mit uns im Evangelium steht und helft, die junge Generation mit der Botschaft Jesu Christi zu erreichen.'
+    ],
+    youngClosing: 'JESUS MACHT DEN UNTERSCHIED.',
+    boyTitle: 'Der Junge auf dem Baum', boySubtitle: 'Mitgefühl half, ein Schulgeldproblem zu lösen',
+    boyImageAlt: 'Ein junger Schüler sitzt während eines Schuleinsatzes auf einem Baum',
+    boyParagraphs: [
+      'Bei einem Besuch der St. Michael School, an der vier Schulen untergebracht waren, bemerkte unser Team einen Grundschüler, der während der Unterrichtszeit in seiner Uniform auf einem Baum saß.',
+      'Auf die Frage nach dem Grund antwortete er: „Wegen der Schulgeldaktion, Herr.“ Er erklärte, dass er nicht bei seinen Eltern lebe und im vorherigen Schulhalbjahr wegen unbezahlter Gebühren nach Hause geschickt worden sei. Bis zum Ende der Prüfungen habe er den Unterricht verpasst. Sein Klassenlehrer bestätigte seine Aussage.',
+      'Durch Gottes Gnade bezahlten wir an diesem Tag sein Schulgeld, damit er wieder lernen konnte. Wir haben denselben Jungen weiterhin unterstützt, wann immer Bedarf bestand.',
+      'Ehre sei Meister Jesus, und danke an alle, die mit uns zusammenarbeiten, um immer wieder Leben zu berühren.'
+    ],
+    boyClosing: 'Eure Partnerschaft hilft Kindern, in der Schule zu bleiben und Hoffnung zu bewahren. GOTT ALLEIN SEI DIE EHRE.',
+    photoNote: 'Die Fotos zeigen beispielhaft Missions- und Schulaktivitäten; sie zeigen nicht unbedingt die in den einzelnen Zeugnissen beschriebenen Personen.'
+  },
+  pt: {
+    eyebrow: 'Histórias de graça', title: 'Vidas alcançadas. Esperança renovada.',
+    intro: 'Cada testemunho nos lembra que o amor de Cristo é mais do que palavras: é anunciar o Evangelho e demonstrar compaixão por meio de ações.',
+    section: 'Vozes do campo missionário', sectionIntro: 'Leia relatos de pessoas alcançadas pela evangelização, oração e cuidado prático da Harvest Field Gospel Mission.',
+    read: 'Ler o testemunho completo', close: 'Fechar testemunho', viewPhoto: 'Ver foto', closePhoto: 'Fechar foto',
+    invitation: 'A Harvest Field faz parte da sua história?', invitationText: 'Será uma honra saber como a missão encorajou, apoiou ou impactou você.', contact: 'Compartilhe sua história',
+    oldTitle: 'O idoso de Ubimini', oldSubtitle: 'Uma demonstração prática do amor de Cristo',
+    oldParagraphs: [
+      'Durante uma de nossas ações evangelísticas, minha esposa e um de nossos pastores encontraram um senhor idoso em uma construção inacabada, sem janelas nem portas. Ele estava deitado sobre uma esteira e vestia roupas sujas e com mau cheiro.',
+      'Depois de compartilharmos o Evangelho, ele se arrependeu. Com lágrimas no rosto, contou que sua esposa o havia deixado depois que um incêndio destruiu a casa e os pertences deles.',
+      'Movida pela compaixão, minha esposa lhe deu sua própria Bíblia King James (KJV), e o senhor ficou muito feliz. O pastor Peter também lhe deu dinheiro para comprar uma refeição.',
+      'Compartilhamos suas necessidades com nossa equipe e marcamos outra visita, levando o que o Senhor providenciasse. Levamos um colchão de nossa casa e algumas roupas do meu guarda-roupa. Os irmãos também contribuíram com alimentos e ajuda financeira. Foi uma celebração alegre quando chegamos.',
+      'Esta fotografia mostra o senhor sentado no local de nossa cruzada, ao lado de minha esposa, meses depois, quando visitamos novamente a comunidade de Ubimini, na área administrativa de Emohua, estado de Rivers.',
+      'Na última vez em que o vimos em uma de nossas cruzadas, ele tremia de frio. Minha esposa se aproximou e lhe deu seu próprio casaco de lã: uma demonstração prática do amor de Cristo.',
+      'Ele já está com o Senhor. Sua história nos lembra que o Evangelho também deve ser demonstrado por meio do amor e da compaixão em ações.'
+    ],
+    oldClosing: 'Una-se a nós nos muitos campos de colheita para preservar os frutos. SÓ JESUS FAZ A DIFERENÇA.',
+    youngTitle: 'Jesus faz a diferença', youngSubtitle: 'Uma jovem encorajada pela oração e pelo Evangelho',
+    youngParagraphs: [
+      'Levamos o Evangelho de Cristo ao Emmanuel College, em Ebocha, na área administrativa de Ogba/Egbema/Ndoni, estado de Rivers.',
+      'Durante a sessão de aconselhamento, várias situações foram tratadas. Quero compartilhar o relato de uma estudante que conversou comigo em particular sobre sua luta com o álcool.',
+      'Ela explicou que frequentemente ouvia uma voz estranha mandando-a pegar sachês de bebida alcoólica na loja de sua mãe. O que começou com um sachê tornou-se um hábito, e às vezes ela tomava até três de uma vez.',
+      'Orei fervorosamente com ela e, conforme testemunhamos, ela foi liberta daquela dependência naquela mesma hora.',
+      'Oito meses depois, voltamos à mesma escola, e ela confirmou que não havia voltado a consumir álcool.',
+      'Obrigado por permanecerem conosco no Evangelho e por nos ajudarem a alcançar a nova geração com a mensagem de Jesus Cristo.'
+    ],
+    youngClosing: 'JESUS FAZ A DIFERENÇA.',
+    boyTitle: 'O menino na árvore', boySubtitle: 'Uma necessidade de mensalidade escolar atendida com compaixão',
+    boyImageAlt: 'Um jovem estudante sentado em uma árvore durante uma ação escolar',
+    boyParagraphs: [
+      'Durante uma visita à St. Michael School, que acolhia quatro escolas, nossa equipe percebeu um aluno do ensino fundamental sentado em uma árvore durante o horário das aulas, ainda usando o uniforme.',
+      'Quando perguntamos o motivo, ele respondeu: “Por causa da campanha para pagar as mensalidades, senhor.” Explicou que não morava com os pais e que, no período anterior, havia sido mandado para casa por falta de pagamento, perdendo as aulas até o fim das provas. Seu professor confirmou o relato.',
+      'Pela graça de Deus, pagamos sua mensalidade naquele dia para que pudesse voltar a estudar. Continuamos ajudando o mesmo menino sempre que surge essa necessidade.',
+      'Glória ao Mestre Jesus, e obrigado a todos que cooperam conosco para tocar vidas repetidamente.'
+    ],
+    boyClosing: 'Sua parceria ajuda as crianças a permanecerem na escola e mantém viva a esperança. A DEUS SEJA A GLÓRIA.',
+    photoNote: 'As fotografias ilustram atividades missionárias e escolares; não necessariamente mostram as pessoas descritas em cada testemunho.'
+  },
+  ha: {
+    eyebrow: 'Labarun alheri', title: 'An taɓa rayuka. An sabunta bege.',
+    intro: 'Kowane shaida yana tunatar da mu cewa ƙaunar Almasihu ba magana kaɗai ba ce: bishara ce da ake yaɗawa da tausayi da ake nunawa ta aiki.',
+    section: 'Muryoyi daga filin mishan', sectionIntro: 'Karanta labaran mutanen da ayyukan wa’azin bishara, addu’a da taimako na Harvest Field Gospel Mission suka taɓa.',
+    read: 'Karanta cikakkiyar shaida', close: 'Rufe shaida', viewPhoto: 'Duba hoto', closePhoto: 'Rufe hoto',
+    invitation: 'Shin Harvest Field tana cikin labarinka?', invitationText: 'Za mu yi farin cikin jin yadda mishan ta ƙarfafa ka, ta taimake ka ko ta shafe rayuwarka.', contact: 'Raba labarinka',
+    oldTitle: 'Tsohon mutum na Ubimini', oldSubtitle: 'Nuna ƙaunar Almasihu ta hanyar aiki',
+    oldParagraphs: [
+      'A lokacin ɗaya daga cikin ayyukan wa’azin bishararmu, matata da wani fastonmu sun haɗu da wani dattijo a cikin ginin da ba a gama ba, babu tagogi ko ƙofofi. Yana kwance a kan tabarma sanye da tufafi masu datti da wari.',
+      'Bayan mun yi masa wa’azin bishara, ya tuba. Da hawaye a idanunsa, ya gaya mana cewa matarsa ta bar shi bayan gobara ta lalata gidansu da kayansu.',
+      'Cike da tausayi, matata ta ba shi nata Littafi Mai Tsarki na King James Version (KJV), kuma dattijon ya yi farin ciki ƙwarai. Fasto Peter ma ya ba shi kuɗi domin ya sayi abinci.',
+      'Mun sanar da tawagarmu bukatunsa, muka tsara ranar sake ziyartarsa da abin da Ubangiji zai tanadar. Mun kai masa katifa daga gidanmu da wasu tufafi daga akwatina. ’Yan’uwa kuma suka kawo abinci da taimakon kuɗi. Zuwanmu ya zama abin farin ciki.',
+      'Wannan hoton ya nuna dattijon zaune a filin taron bishararmu tare da matata a gefensa, bayan wasu watanni, lokacin da muka sake ziyartar al’ummar Ubimini a ƙaramar hukumar Emohua, Jihar Rivers.',
+      'Lokacin ƙarshe da muka gan shi a ɗaya daga cikin tarukanmu, yana rawar sanyi. Matata ta je kusa da shi ta ba shi nata rigar cardigan—hanya ce ta nuna ƙaunar Almasihu a aikace.',
+      'Yanzu ya koma wurin Ubangiji. Labarinsa yana tunatar da mu cewa dole ne a nuna bishara ta ƙauna da tausayi a aikace.'
+    ],
+    oldClosing: 'Ku haɗa kai da mu a filayen girbi da yawa domin a kiyaye amfanin. YESU KAƊAI NE KE CANZA KOMAI.',
+    youngTitle: 'Yesu ne ke kawo bambanci', youngSubtitle: 'An ƙarfafa rayuwar matashiya ta addu’a da bishara',
+    youngParagraphs: [
+      'Mun kai bisharar Almasihu zuwa Emmanuel College, Ebocha, a ƙaramar hukumar Ogba/Egbema/Ndoni, Jihar Rivers.',
+      'A lokacin zaman ba da shawara, mun tattauna matsaloli da dama. Ina so in ba da labarin wata ɗaliba da ta zo ta yi magana da ni a sirrance game da gwagwarmayarta da shan barasa.',
+      'Ta bayyana cewa sau da yawa tana jin wata murya mai ban mamaki tana gaya mata ta ɗauki ƙananan ledojin barasa daga shagon mahaifiyarta. Abin da ya fara da leda ɗaya ya zama al’ada, har tana shan uku lokaci guda.',
+      'Na yi addu’a da ƙwazo tare da ita, kuma bisa shaidarmu, an ’yantar da ita daga wannan kangiya a cikin wannan sa’a.',
+      'Bayan watanni takwas, muka koma makarantar, ta tabbatar mana cewa ba ta sake shan barasa ba.',
+      'Mun gode da tsayawa tare da mu cikin bishara da taimaka mana mu kai saƙon Yesu Almasihu ga matasa.'
+    ],
+    youngClosing: 'YESU NE KE KAWO BAM-BANCI.',
+    boyTitle: 'Yaron da ke kan bishiya', boySubtitle: 'An taimaka wajen biyan kuɗin makaranta cikin tausayi',
+    boyImageAlt: 'Wani ƙaramin ɗalibi zaune a kan bishiya yayin aikin ziyartar makaranta',
+    boyParagraphs: [
+      'A ziyarar da muka kai St. Michael School, inda makarantu huɗu suke, tawagarmu ta ga wani yaron makarantar firamare zaune a kan bishiya lokacin karatu, har yanzu sanye da uniform ɗinsa.',
+      'Da muka tambaye shi dalili, ya ce, “Saboda neman kuɗin makaranta, ranka ya daɗe.” Ya bayyana cewa ba ya zama tare da iyayensa, kuma an kore shi gida a zangon da ya gabata saboda rashin biyan kuɗi. Bai koma makaranta ba sai bayan an gama jarabawa. Malaminsa ya tabbatar da labarinsa.',
+      'Da yardar Allah, mun biya kuɗin makarantarsa a wannan rana domin ya koma karatu. Mun ci gaba da taimaka wa wannan yaro duk lokacin da bukata ta taso.',
+      'Godiya ta tabbata ga Yesu Ubangiji, kuma muna gode wa duk waɗanda ke haɗin gwiwa da mu wajen taɓa rayuka akai-akai.'
+    ],
+    boyClosing: 'Haɗin gwiwarku yana taimaka wa yara su ci gaba da karatu da kuma riƙe bege. DUK ƊAUKAKA TA ALLAH CE.',
+    photoNote: 'Hotunan misalai ne na ayyukan mishan da ziyartar makarantu; ba lallai ne su nuna mutanen da aka bayyana a kowane shaida ba.'
+  },
+  sw: {
+    eyebrow: 'Hadithi za neema', title: 'Maisha yameguswa. Tumaini limefanywa upya.',
+    intro: 'Kila ushuhuda unatukumbusha kwamba upendo wa Kristo si maneno tu: ni kuhubiri Injili na kuonyesha huruma kwa vitendo.',
+    section: 'Sauti kutoka katika uwanja wa misheni', sectionIntro: 'Soma simulizi za watu waliokutana na huduma ya Harvest Field Gospel Mission kupitia uinjilisti, maombi na msaada wa vitendo.',
+    read: 'Soma ushuhuda wote', close: 'Funga ushuhuda', viewPhoto: 'Tazama picha', closePhoto: 'Funga picha',
+    invitation: 'Je, Harvest Field imekuwa sehemu ya simulizi lako?', invitationText: 'Tutafurahi kusikia jinsi huduma hii ilivyokutia moyo, kukusaidia au kuathiri maisha yako.', contact: 'Shiriki simulizi lako',
+    oldTitle: 'Mzee wa Ubimini', oldSubtitle: 'Kuonyesha upendo wa Kristo kwa vitendo',
+    oldParagraphs: [
+      'Wakati wa mojawapo ya huduma zetu za uinjilisti, mke wangu na mmoja wa wachungaji wetu walikutana na mzee katika jengo ambalo halijakamilika, lisilo na madirisha wala milango. Alikuwa amelala kwenye mkeka akiwa amevaa nguo chafu zilizokuwa na harufu mbaya.',
+      'Baada ya kumhubiria Injili, alitubu. Akiwa na machozi, alituambia kwamba mke wake alikuwa amemwacha baada ya moto kuharibu nyumba yao na mali zao.',
+      'Kwa huruma, mke wangu alimpa Biblia yake mwenyewe ya King James Version (KJV), na mzee huyo akafurahi sana. Mchungaji Peter pia alimpa pesa ili anunue chakula.',
+      'Tulieleza timu yetu mahitaji yake na kupanga kumtembelea tena pamoja na kile ambacho Bwana angeandaa. Tulimpelekea godoro kutoka nyumbani kwetu na nguo kadhaa kutoka kabatini mwangu. Waumini wenzetu walileta pia chakula na msaada wa kifedha. Tulipofika, ilikuwa furaha kubwa.',
+      'Picha hii inamwonyesha mzee akiwa ameketi katika uwanja wetu wa mkutano wa injili, mke wangu akiwa kando yake, miezi kadhaa baadaye tulipotembelea tena jamii ya Ubimini katika eneo la serikali ya mtaa la Emohua, Jimbo la Rivers.',
+      'Mara ya mwisho tulipomwona katika mojawapo ya mikutano yetu, alikuwa akitetemeka kwa baridi. Mke wangu alimkaribia na kumpa sweta yake mwenyewe—mfano wa vitendo wa upendo wa Kristo.',
+      'Sasa amekwenda kuwa pamoja na Bwana. Hadithi yake inatukumbusha kwamba Injili lazima ionyeshwe pia kwa upendo na huruma ya vitendo.'
+    ],
+    oldClosing: 'Ungana nasi katika mashamba mengi ya mavuno ili kulinda mavuno. YESU PEKEE NDIYE ANAYEBADILISHA.',
+    youngTitle: 'Yesu ndiye anayebadilisha', youngSubtitle: 'Maisha ya msichana yalitiwa moyo kupitia maombi na Injili',
+    youngParagraphs: [
+      'Tulipeleka Injili ya Kristo katika Emmanuel College, Ebocha, katika eneo la serikali ya mtaa la Ogba/Egbema/Ndoni, Jimbo la Rivers.',
+      'Wakati wa kikao cha ushauri, tulishughulikia hali mbalimbali. Ningependa kusimulia kuhusu mwanafunzi mmoja aliyenieleza faraghani mapambano yake dhidi ya pombe.',
+      'Alisema mara nyingi alisikia sauti ya ajabu ikimwambia achukue vifuko vya pombe kutoka dukani kwa mama yake. Kilichoanza kwa kifuko kimoja kikawa mazoea, na wakati mwingine alikuwa akinywa hadi vitatu kwa wakati mmoja.',
+      'Niliomba kwa bidii pamoja naye, na kama tulivyoshuhudia, aliachiliwa kutoka katika kifungo hicho saa hiyohiyo.',
+      'Baada ya miezi minane tulirudi katika shule hiyo, naye akathibitisha kwamba hakuwa amekunywa pombe tena.',
+      'Asanteni kwa kusimama pamoja nasi katika Injili na kutusaidia kulifikia kizazi kipya kwa ujumbe wa Yesu Kristo.'
+    ],
+    youngClosing: 'YESU NDIYE ANAYEBADILISHA.',
+    boyTitle: 'Mvulana aliyekuwa juu ya mti', boySubtitle: 'Mahitaji ya karo ya shule yalitatuliwa kwa huruma',
+    boyImageAlt: 'Mwanafunzi mdogo ameketi juu ya mti wakati wa huduma ya shule',
+    boyParagraphs: [
+      'Tulipotembelea St. Michael School, iliyokuwa na shule nne, timu yetu ilimwona mvulana wa shule ya msingi ameketi juu ya mti wakati wa masomo, akiwa bado amevaa sare yake.',
+      'Tulipomuuliza kwa nini, alijibu, “Kwa sababu ya kampeni ya karo ya shule, bwana.” Alieleza kwamba hakuwa akiishi na wazazi wake na kwamba muhula uliopita alirudishwa nyumbani kwa sababu ya karo ambayo haikulipwa. Alikosa masomo hadi mitihani ilipokwisha. Mwalimu wake alithibitisha maelezo yake.',
+      'Kwa neema ya Mungu, tulilipa karo yake siku hiyo ili aweze kurudi masomoni. Tumeendelea kumsaidia mvulana huyo kila hitaji linapojitokeza.',
+      'Utukufu kwa Bwana Yesu, na asanteni wote mnaoshirikiana nasi kugusa maisha tena na tena.'
+    ],
+    boyClosing: 'Ushirikiano wenu huwasaidia watoto kuendelea na shule na kudumisha tumaini. UTUKUFU WOTE NI WA MUNGU.',
+    photoNote: 'Picha hizi ni vielelezo vya huduma za misheni na shule; si lazima ziwe picha za watu wanaosimuliwa katika kila ushuhuda.'
+  },
 };
 
 const StoryCard: React.FC<{
@@ -172,7 +325,7 @@ const StoryCard: React.FC<{
         >
           <img src={image} alt={imageAlt} loading="lazy" className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]" />
           <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-gradient-to-t from-black/75 to-transparent px-4 pb-4 pt-12 text-sm font-semibold text-white">
-            <ZoomIn className="h-4 w-4" aria-hidden="true" /> View photo
+            <ZoomIn className="h-4 w-4" aria-hidden="true" /> {viewPhoto}
           </span>
         </button>
         <span className="pointer-events-none absolute left-5 top-5 rounded-full bg-[#07386b]/90 px-4 py-2 text-xs font-bold tracking-[0.16em] text-white">{index}</span>

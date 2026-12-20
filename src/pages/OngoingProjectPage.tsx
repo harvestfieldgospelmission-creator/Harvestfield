@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Building2, CheckCircle2, HandHeart, HeartHandshake, House, MapPin } from 'lucide-react';
 import { PageId } from '../data/missionData';
+import { LocalizedContent } from '../i18n';
 
 interface OngoingProjectPageProps {
   onNavigate: (page: PageId) => void;
@@ -44,6 +45,7 @@ const PROJECT_GALLERY = [
 ];
 
 export const OngoingProjectPage: React.FC<OngoingProjectPageProps> = ({ onNavigate }) => (
+  <LocalizedContent>
   <div className="bg-[#f8f7f3] pb-20 text-stone-800 sm:pb-0">
     <section className="relative isolate overflow-hidden bg-[#07386b] text-white">
       <div className="absolute inset-0 -z-10 opacity-20">
@@ -198,4 +200,5 @@ export const OngoingProjectPage: React.FC<OngoingProjectPageProps> = ({ onNaviga
       </button>
     </div>
   </div>
+  </LocalizedContent>
 );

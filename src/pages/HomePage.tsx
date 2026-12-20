@@ -98,6 +98,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onSelectArticle,
   onOpenPhoto,
 }) => {
+  const { t } = useTranslation();
   const handleArticleLink = (
     event: React.MouseEvent<HTMLAnchorElement>,
     slug: string
@@ -125,6 +126,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [prayerType, setPrayerType] = useState<HomePrayerType | null>(null);
   const [prayerSent, setPrayerSent] = useState(false);
   const prayerConfirmation = HOME_PRAYER_CONFIRMATIONS[prayerType ?? 'Prayer Request'];
+  const localizedPrayerConfirmation = { title: t(prayerConfirmation.title), message: t(prayerConfirmation.message) };
 
   useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -146,9 +148,9 @@ export const HomePage: React.FC<HomePageProps> = ({
     return () => window.clearInterval(intervalId);
   }, [heroHovered, heroIndex, heroPaused, prefersReducedMotion]);
 
-  const { t } = useTranslation();
   const { language } = useLanguage();
   const heroSpot = HERO_SPOTS[heroIndex];
+  const localizedHeroSpot = { ...heroSpot, label: t(heroSpot.label), heading: t(heroSpot.heading), location: t(heroSpot.location), caption: t(heroSpot.caption) };
   const localizedJournalPosts = JOURNAL_POSTS.map((post) => localizeJournalPost(post, language));
   const localizedGalleryPhotos = GALLERY_PHOTOS.map((photo) => localizeGalleryPhoto(photo, language));
 
@@ -163,7 +165,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const previewGallery = localizedGalleryPhotos.slice(0, 6);
   const heroControls = (
     <div className={`flex max-w-sm items-center justify-between pt-1 ${heroSpot.isFlyer ? 'rounded-full border border-white/40 bg-black/55 px-3 py-1' : ''}`}>
-      <div className="flex items-center gap-2" role="group" aria-label="Choose hero image">
+      <div className="flex items-center gap-2" role="group" aria-label={t('Choose hero image')}>
         {HERO_SPOTS.map((spot, index) => (
           <button
             key={spot.id}
@@ -184,7 +186,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             if (heroPaused) setHeroHovered(false);
             setHeroPaused(!heroPaused);
           }}
-          aria-label={heroPaused ? 'Resume slideshow' : 'Pause slideshow'}
+          aria-label={heroPaused ? t('Resume slideshow') : t('Pause slideshow')}
           className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/20 text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           {heroPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
@@ -213,7 +215,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         body: form.toString(),
       });
       if (!response.ok) {
-        setPrayerError('We could not send your request right now. Please try again in a few minutes or contact our office.');
+        setPrayerError(t(t('We could not send your request right now. Please try again in a few minutes or contact our office.')));
         return;
       }
       setPrayerSent(true);
@@ -237,7 +239,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         onMouseLeave={() => setHeroHovered(false)}
         role="region"
         aria-roledescription="carousel"
-        aria-label="Harvest Field Gospel Mission photographs"
+        aria-label={t('Harvest Field Gospel Mission photographs')}
       >
         <div className="absolute inset-0" aria-hidden="true">
           {HERO_SPOTS.map((spot, index) => (
@@ -259,16 +261,16 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="max-w-3xl space-y-4 text-white sm:space-y-5">
             <p className="inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-harvest-400">
               <span className="h-px w-9 bg-harvest-400" />
-              A Gospel Mission to the Nations
+              {t('A Gospel Mission to the Nations')}
             </p>
             <h1
               key={heroSpot.id}
               className="hf-hero-heading max-w-2xl font-serif text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl lg:text-6xl"
             >
-              {heroSpot.heading}
+              {localizedHeroSpot.heading}
             </h1>
             <p className="hidden max-w-2xl text-sm leading-relaxed text-stone-200 sm:block sm:text-base lg:text-xl">
-              From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.
+              {t('From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.')}
             </p>
             <div className="flex w-full max-w-xl flex-row flex-nowrap gap-2 pt-2 sm:gap-3">
               <button
@@ -276,7 +278,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => onNavigate('join')}
                 className="hf-hero-cta inline-flex min-h-12 w-1/2 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-harvest-500 px-2.5 py-3 text-xs font-semibold text-white shadow-lg shadow-black/15 transition-colors hover:bg-harvest-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:w-auto sm:gap-2 sm:px-6 sm:text-sm"
               >
-                <span>Join Us</span>
+                <span>{t('Join Us')}</span>
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </button>
               <button
@@ -284,14 +286,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => onNavigate('mission')}
                 className="inline-flex min-h-12 w-1/2 min-w-0 flex-1 items-center justify-center rounded-lg border border-white/55 bg-white/10 px-2.5 py-3 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 sm:w-auto sm:px-6 sm:text-sm"
               >
-                <span className="sm:hidden">Explore</span>
-                <span className="hidden sm:inline">Discover Our Mission</span>
+                <span className="sm:hidden">{t('Explore')}</span>
+                <span className="hidden sm:inline">{t('Discover Our Mission')}</span>
               </button>
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/20 pt-5 text-xs font-medium text-stone-200 sm:text-sm">
-              <span>{heroSpot.location}</span>
+              <span>{localizedHeroSpot.location}</span>
               <span className="text-harvest-400" aria-hidden="true">•</span>
-              <span>Rural &amp; Foreign Missions</span>
+              <span>{t('Rural & Foreign Missions')}</span>
             </div>
 
             {heroControls}
@@ -300,26 +302,26 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      <section aria-label="Explore Harvest Field" className="bg-[#f1f5f9] py-8 sm:py-10">
+      <section aria-label={t('Explore Harvest Field')} className="bg-[#f1f5f9] py-8 sm:py-10">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
           <article className="flex min-h-[13rem] flex-col rounded-2xl border border-[#d6e0ea] bg-white p-4 sm:min-h-[15rem] sm:p-5">
             <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#07386b] text-white">
               <BookOpen className="h-6 w-6" aria-hidden="true" />
             </span>
-            <h2 className="text-xl font-semibold leading-tight text-[#07386b]">Explore our mission</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">Discover how we share the Gospel, equip believers, and serve communities.</p>
+            <h2 className="text-xl font-semibold leading-tight text-[#07386b]">{t('Explore our mission')}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">{t('Discover how we share the Gospel, equip believers, and serve communities.')}</p>
             <button type="button" onClick={() => onNavigate('mission')} className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-left text-sm font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800">
-              See our mission <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {t('See our mission')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
           <article className="flex min-h-[13rem] flex-col rounded-2xl border border-[#008064] bg-white p-4 shadow-[0_16px_40px_rgba(7,56,107,0.08)] sm:min-h-[15rem] sm:p-5">
             <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#399c87] text-white">
               <Heart className="h-6 w-6" aria-hidden="true" />
             </span>
-            <h2 className="text-xl font-semibold leading-tight text-[#07386b]">Give to the mission</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">Help carry the Gospel and practical care to people in our mission fields.</p>
+            <h2 className="text-xl font-semibold leading-tight text-[#07386b]">{t('Give to the mission')}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">{t('Help carry the Gospel and practical care to people in our mission fields.')}</p>
             <button type="button" onClick={() => onNavigate('partner')} className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-left text-sm font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800">
-              Support the mission <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {t('Support the mission')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
 
@@ -327,16 +329,16 @@ export const HomePage: React.FC<HomePageProps> = ({
             <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#0d4f86] text-white">
               <HandHeart className="h-6 w-6" aria-hidden="true" />
             </span>
-            <h2 className="text-xl font-semibold leading-tight text-[#07386b]">Pray with us</h2>
+            <h2 className="text-xl font-semibold leading-tight text-[#07386b]">{t('Pray with us')}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Share a request or stand with our mission workers and communities in prayer.
+              {t('Share a request or stand with our mission workers and communities in prayer.')}
             </p>
             <button
               type="button"
               onClick={() => onNavigate('prayer')}
               className="mt-auto inline-flex min-h-10 items-center gap-2 pt-4 text-left text-sm font-semibold text-[#008064] transition-colors hover:text-forest-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800"
             >
-              Send a prayer request <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {t('Send a prayer request')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
         </div>
@@ -349,17 +351,15 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <p className="text-xs sm:text-sm font-medium text-stone-600 tracking-wide">
-                Omoku, Rivers State, Nigeria <span aria-hidden="true">·</span> Rural &amp; Foreign Missions
+                {t('Omoku, Rivers State, Nigeria')} <span aria-hidden="true">·</span> {t('Rural & Foreign Missions')}
               </p>
 
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-[3.1rem] font-semibold tracking-tight text-forest-950 leading-[1.08]">
-                Our work, from Omoku to the mission fields.
+                {t('Our work, from Omoku to the mission fields.')}
               </h2>
 
               <p className="text-base sm:text-lg text-stone-700 leading-relaxed max-w-2xl">
-                Harvest Field Gospel Mission Int&apos;l is a fellowship equipped for rural and foreign
-                evangelism, intensive school outreaches, Christian counseling, and Harvest Field
-                Academy—led by {FOUNDER_PROFILE.name}.
+                {t('Harvest Field Gospel Mission Int’l is a fellowship equipped for rural and foreign evangelism, intensive school outreaches, Christian counseling, and Harvest Field Academy—led by {{founder}}.', { founder: FOUNDER_PROFILE.name })}
               </p>
             </div>
           </div>
@@ -370,23 +370,23 @@ export const HomePage: React.FC<HomePageProps> = ({
               type="button"
               onClick={() => onOpenPhoto(heroSpot.photoId)}
               className="group relative block aspect-[4/3] min-h-[240px] w-full overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-800 sm:min-h-[280px] lg:max-h-[400px] lg:min-h-0"
-              aria-label={t('Open {{location}} photograph in gallery', { location: heroSpot.location })}
+              aria-label={t('Open {{location}} photograph in gallery', { location: localizedHeroSpot.location })}
             >
               <SafeImage
                 src={heroSpot.image}
-                alt={heroSpot.caption}
+                alt={localizedHeroSpot.caption}
                 className="w-full h-full lg:h-full object-cover object-[center_28%] group-hover:scale-105 transition-transform duration-500 ease-out"
-                fallbackTitle={heroSpot.location}
+                fallbackTitle={localizedHeroSpot.location}
               />
               <div className="absolute top-4 right-4 w-9 h-9 rounded-lg bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                 <Expand className="w-4 h-4" />
               </div>
               <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/85 via-black/45 to-transparent text-white">
                 <p className="text-xs font-medium text-harvest-400 mb-1">
-                  {heroSpot.location}
+                  {localizedHeroSpot.location}
                 </p>
                 <p className="text-sm sm:text-base font-medium leading-snug text-stone-100">
-                  {heroSpot.caption}
+                  {localizedHeroSpot.caption}
                 </p>
               </div>
             </button>
@@ -395,7 +395,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       </section>
 
-      {/* 3. What We Do — Core Mandates Showcase */}
+      {/* 3. {t('What We Do')} — Core Mandates Showcase */}
       <section className="border-t border-stone-200/80 bg-limestone/45 py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
@@ -404,7 +404,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 What We Do
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest-950">
-                Expressions of one Great Commission mandate.
+                {t('Expressions of one Great Commission mandate.')}
               </h2>
             </div>
 
@@ -412,7 +412,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div
               className="flex flex-wrap items-center gap-1.5 p-1 bg-stone-200/70 rounded-lg self-start lg:self-auto"
               role="tablist"
-              aria-label="Filter mission programs"
+              aria-label={t('Filter mission programs')}
             >
               {categories.map((cat) => (
                 <button
@@ -450,7 +450,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     >
                       <SafeImage
                         src={item.image}
-                        alt={item.imageAlt}
+                        alt={t(item.imageAlt)}
                         className="w-full h-full object-cover object-[center_28%] group-hover:scale-105 transition-transform duration-500 ease-out"
                         fallbackTitle={item.title}
                       />
@@ -461,20 +461,20 @@ export const HomePage: React.FC<HomePageProps> = ({
                           {item.index}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span>{item.category}</span>
+                        <span>{t(item.category)}</span>
                       </div>
                       <h3 className="font-serif text-lg font-semibold text-forest-950 leading-snug">
-                        {item.title}
+                        {t(item.title)}
                       </h3>
                       <p className="text-sm text-stone-600 leading-relaxed">
-                        {isExpanded ? item.description : item.summary}
+                        {t(isExpanded ? item.description : item.summary)}
                       </p>
                       {isExpanded && (
                         <div className="pt-3 space-y-3 border-t border-stone-100">
                           <ul className="space-y-1.5 text-xs text-stone-700">
                             {item.highlights.map((hl) => (
                               <li key={hl} className="leading-relaxed">
-                                • {hl}
+                                • {t(hl)}
                               </li>
                             ))}
                           </ul>
@@ -483,7 +483,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                             onClick={() => onNavigate('partner')}
                             className="inline-flex items-center gap-1.5 text-xs font-semibold text-harvest-600 hover:text-forest-900 transition-colors cursor-pointer"
                           >
-                            <span>Support This Ministry Track</span>
+                            <span>{t('Support This Ministry Track')}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -496,7 +496,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       onClick={() => setExpandedMandate(isExpanded ? '' : item.id)}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-900 hover:text-harvest-600 transition-colors cursor-pointer py-1"
                     >
-                      <span>{isExpanded ? 'Show Less' : 'Read Program Details'}</span>
+                      <span>{isExpanded ? t('Show Less') : t('Read Program Details')}</span>
                       <ChevronRight
                         className={`w-3.5 h-3.5 transition-transform duration-150 ${
                           isExpanded ? 'rotate-90' : ''
@@ -516,10 +516,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-widest text-harvest-600">
-              Visual Witness
+              {t('Visual Witness')}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest-950">
-              Pictures from the field.
+              {t('Pictures from the field.')}
             </h2>
           </div>
           <button
@@ -527,7 +527,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={() => onNavigate('gallery')}
             className="inline-flex items-center gap-2 text-sm font-semibold text-forest-900 hover:text-harvest-600 transition-colors whitespace-nowrap self-start sm:self-auto cursor-pointer"
           >
-            <span>Open Full Gallery ({GALLERY_PHOTOS.length} items)</span>
+            <span>{t('Open Full Gallery ({{count}} items)', { count: GALLERY_PHOTOS.length })}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -548,13 +548,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-3">
                   <span className="text-xs font-medium text-white bg-black/60 px-2.5 py-1 rounded-md">
-                    View Photo
+                    {t('View Photo')}
                   </span>
                 </div>
               </div>
               <div className="space-y-1 p-2.5 sm:p-3">
                 <p className="text-[10px] leading-snug text-stone-500 sm:text-xs">
-                  {photo.region} <span aria-hidden="true">·</span> {photo.program}
+                  {t(photo.region)} <span aria-hidden="true">·</span> {photo.program}
                 </p>
                 <p className="line-clamp-2 font-serif text-sm font-semibold leading-snug text-forest-950 transition-colors group-hover:text-forest-800 sm:text-base">
                   {photo.title}
@@ -571,10 +571,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-2">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#008064]">
-                From the Blog
+                {t('From the Blog')}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#07386b]">
-                Stories, testimonies &amp; teaching from the mission field.
+                {t('Stories, testimonies & teaching from the mission field.')}
               </h2>
             </div>
             <a
@@ -586,7 +586,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               }}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#008064] hover:text-forest-900 transition-colors whitespace-nowrap self-start sm:self-auto cursor-pointer"
             >
-              <span>Explore All Articles</span>
+              <span>{t('Explore All Articles')}</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
@@ -601,7 +601,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   href={getPagePath('journal', post.slug)}
                   onClick={(event) => handleArticleLink(event, post.slug)}
                   className="block aspect-[16/9] w-full overflow-hidden bg-slate-200"
-                  aria-label={`Read ${post.title}`}
+                  aria-label={t('Read {{title}}', { title: post.title })}
                 >
                   <SafeImage
                     src={post.coverImage}
@@ -615,7 +615,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       {post.date}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span>{post.category}</span>
+                    <span>{t(post.category)}</span>
                     <span aria-hidden="true">·</span>
                     <span>{post.readTime}</span>
                   </div>
@@ -636,7 +636,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     onClick={(event) => handleArticleLink(event, post.slug)}
                     className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold text-[#c9183e] transition-colors hover:text-[#a31333]"
                   >
-                    <span>Read more</span>
+                    <span>{t('Read more')}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
@@ -651,22 +651,21 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
           <div className="space-y-4 lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-widest text-harvest-400">
-              An Open Invitation
+              {t('An Open Invitation')}
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
-              {MISSION_INFO.salvationCall.headline}
+              {t(MISSION_INFO.salvationCall.headline)}
             </h2>
             <p className="text-base sm:text-lg text-stone-200 leading-relaxed">
-              {MISSION_INFO.salvationCall.body}
+              {t(MISSION_INFO.salvationCall.body)}
             </p>
             <p className="font-serif italic text-xl text-harvest-400">
-              {MISSION_INFO.salvationCall.closing}
+              {t(MISSION_INFO.salvationCall.closing)}
             </p>
             <div className="pt-4 border-t border-forest-800 space-y-2 text-sm text-stone-300">
-              <p className="font-medium text-white">Need someone to pray with you right now?</p>
+              <p className="font-medium text-white">{t('Need someone to pray with you right now?')}</p>
               <p>
-                Call our counseling desk Monday–Friday (9:00 AM – 3:00 PM) or send your prayer
-                request directly using this form.
+                {t('Call our counseling desk Monday–Friday (9:00 AM – 3:00 PM) or send your prayer request directly using this form.')}
               </p>
             </div>
           </div>
@@ -676,17 +675,17 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div role="status" aria-live="polite" className="space-y-3 py-6 text-center">
                 <CheckCircle2 className="w-10 h-10 text-forest-900 mx-auto" />
                 <h3 className="font-serif text-2xl font-semibold text-forest-950">
-                  {prayerConfirmation.title}
+                  {localizedPrayerConfirmation.title}
                 </h3>
                 <p className="text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
-                  {prayerConfirmation.message}
+                  {localizedPrayerConfirmation.message}
                 </p>
                 <button
                   type="button"
                   onClick={() => setPrayerSent(false)}
                   className="px-4 py-2 text-xs font-semibold text-white bg-forest-900 hover:bg-forest-800 rounded-lg transition-colors cursor-pointer"
                 >
-                  Send Another Request
+                  {t('Send Another Request')}
                 </button>
               </div>
             ) : (
@@ -713,7 +712,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                             : 'bg-stone-200/70 text-stone-700 hover:bg-stone-200'
                         }`}
                       >
-                        {type}
+                        {t(type)}
                       </button>
                     )
                   )}
@@ -726,21 +725,21 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <div className="overflow-hidden space-y-3">
                     {prayerType && (
                       <>
-                        <p className="text-xs font-semibold text-forest-900">{prayerType === 'Salvation Decision' ? 'We would be honoured to walk with you as you begin following Jesus.' : prayerType === 'Prayer Request' ? 'Share what is on your heart. Our team will be glad to pray with you.' : 'Tell us how you would like to connect with the mission.'}</p>
+                        <p className="text-xs font-semibold text-forest-900">{prayerType === 'Salvation Decision' ? t('We would be honoured to walk with you as you begin following Jesus.') : prayerType === 'Prayer Request' ? t('Share what is on your heart. Our team will be glad to pray with you.') : t('Tell us how you would like to connect with the mission.')}</p>
                         <div>
-                          <label htmlFor="home-prayer-name" className="block text-xs font-semibold text-stone-700 mb-1.5">Full Name</label>
-                          <input id="home-prayer-name" type="text" required value={prayerName} onChange={(e) => setPrayerName(e.target.value)} placeholder="Enter your name" className="w-full px-3.5 py-2.5 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest-800" />
+                          <label htmlFor="home-prayer-name" className="block text-xs font-semibold text-stone-700 mb-1.5">{t('Full Name')}</label>
+                          <input id="home-prayer-name" type="text" required value={prayerName} onChange={(e) => setPrayerName(e.target.value)} placeholder={t('Enter your name')} className="w-full px-3.5 py-2.5 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest-800" />
                         </div>
                         <div>
-                          <label htmlFor="home-prayer-contact" className="block text-xs font-semibold text-stone-700 mb-1.5">Phone or Email (Optional)</label>
+                          <label htmlFor="home-prayer-contact" className="block text-xs font-semibold text-stone-700 mb-1.5">{t('Phone or Email (Optional)')}</label>
                           <input id="home-prayer-contact" type="text" value={prayerContact} onChange={(e) => setPrayerContact(e.target.value)} placeholder={t('+234 ... or email@example.com')} className="w-full px-3.5 py-2.5 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest-800" />
                         </div>
                         <div>
-                          <label htmlFor="home-prayer-msg" className="block text-xs font-semibold text-stone-700 mb-1.5">{prayerType === 'Mission Inquiry' ? 'How would you like to get involved?' : prayerType === 'Salvation Decision' ? 'Your Note or Prayer' : 'Your Prayer Request'}</label>
+                          <label htmlFor="home-prayer-msg" className="block text-xs font-semibold text-stone-700 mb-1.5">{prayerType === 'Mission Inquiry' ? t('How would you like to get involved?') : prayerType === 'Salvation Decision' ? t('Your Note or Prayer') : t('Your Prayer Request')}</label>
                           <textarea id="home-prayer-msg" rows={3} required value={prayerMessage} onChange={(e) => setPrayerMessage(e.target.value)} placeholder={prayerType === 'Mission Inquiry' ? t('Ask about going, praying, giving, or serving with a mission team...') : t('Share how we can pray with you or how you would like to connect...')} className="w-full px-3.5 py-2.5 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest-800" />
                         </div>
                         <button type="submit" disabled={prayerSubmitting} aria-busy={prayerSubmitting} className="w-full min-h-11 px-4 py-3 text-sm font-semibold text-white bg-forest-900 hover:bg-forest-800 disabled:cursor-wait disabled:opacity-70 rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-forest-800">
-                          {prayerSubmitting ? 'Sending...' : <>Submit {prayerType}</>}
+                          {prayerSubmitting ? t('Sending...') : <>{t('Submit')} {t(prayerType)}</>}
                         </button>
                       </>
                     )}

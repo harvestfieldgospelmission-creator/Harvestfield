@@ -192,7 +192,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
           text: post.excerpt,
           url: articleUrl,
         });
-        setShareNotice('Article shared.');
+        setShareNotice(t('Article shared.'));
         return;
       } catch (error) {
         if (error instanceof DOMException && error.name === 'AbortError') return;
@@ -201,9 +201,9 @@ export const JournalPage: React.FC<JournalPageProps> = ({
 
     try {
       await navigator.clipboard.writeText(articleUrl);
-      setShareNotice('Article link copied to clipboard.');
+      setShareNotice(t('Article link copied to clipboard.'));
     } catch {
-      setShareNotice('Unable to share the article. Copy its URL from the address bar.');
+      setShareNotice(t('Unable to share the article. Copy its URL from the address bar.'));
     }
   };
 
@@ -219,7 +219,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
   const viewCount = (slug: string) => {
     if (!viewCountsReady) return null;
     const count = viewCounts[slug] || 0;
-    const label = `${count.toLocaleString()} ${count === 1 ? 'view' : 'views'}`;
+    const label = t('{{count}} {{unit}}', { count: count.toLocaleString(), unit: t(count === 1 ? 'view' : 'views') });
     return (
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs text-stone-500" aria-label={label}>
         <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -304,7 +304,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
 
           <header className="max-w-3xl space-y-4 pb-8 border-b border-stone-200">
             <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
-              <span className="font-semibold text-harvest-600">{activeArticle.category}</span>
+              <span className="font-semibold text-harvest-600">{t(activeArticle.category)}</span>
               <span aria-hidden="true">·</span>
               <span>{activeArticle.region}</span>
               <span aria-hidden="true">·</span>
@@ -436,7 +436,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                       className="block w-full text-left pt-3 first:pt-0 space-y-1 cursor-pointer group"
                     >
                       <p className="text-xs text-stone-500">
-                        {rel.category} <span aria-hidden="true">·</span> {rel.date}
+                        {t(rel.category)} <span aria-hidden="true">·</span> {rel.date}
                       </p>
                       <p className="font-serif text-base font-semibold text-forest-950 group-hover:text-harvest-600 transition-colors leading-snug">
                         {rel.title}
@@ -558,7 +558,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                       : 'border-stone-300 bg-white text-stone-600 hover:border-forest-700 hover:text-forest-900'
                   }`}
                 >
-                  {cat === 'Saved' ? `Saved (${savedIds.length})` : cat}
+                  {cat === 'Saved' ? t('Saved ({{count}})', { count: savedIds.length }) : t(cat)}
                 </button>
               ))}
             </div>
@@ -619,7 +619,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 </a>
                 <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold uppercase tracking-[.12em] text-harvest-700">
-                    <span>{leadPost.category}</span>
+                    <span>{t(leadPost.category)}</span>
                     <span aria-hidden="true" className="text-stone-400">·</span>
                     <span className="font-medium tracking-normal text-stone-500">{leadPost.date}</span>
                     {viewCount(leadPost.slug)}
@@ -637,7 +637,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                     {leadPost.excerpt}
                   </p>
                   <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-stone-500">
-                    <span>By {leadPost.author}</span>
+                    <span>{t('By')} {leadPost.author}</span>
                     <span aria-hidden="true">·</span>
                     <span>{leadPost.readTime}</span>
                   </div>
@@ -687,7 +687,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                         </a>
                         <div className="p-5">
                           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] font-bold uppercase tracking-[.13em] text-harvest-700">
-                            <span>{post.category}</span>
+                            <span>{t(post.category)}</span>
                             <span aria-hidden="true" className="text-stone-400">·</span>
                             <span className="font-medium tracking-normal text-stone-500">{post.date}</span>
                             {viewCount(post.slug)}

@@ -269,3 +269,42 @@
     animation: none !important;
   }
 }
+
+
+/* Translation-aware heading rhythm: headings can grow naturally in every language
+   without clipping, colliding with adjacent content, or widening the page. */
+.hf-responsive-heading {
+  max-width: 100%;
+  min-width: 0;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.12;
+}
+
+.hf-responsive-heading:is(h1) {
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.hf-responsive-heading:is(h2) {
+  font-size: clamp(1.55rem, 3.25vw, 2.65rem);
+  line-height: 1.14;
+}
+
+.hf-responsive-heading:is(h3) {
+  font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+}
+
+@media (max-width: 380px) {
+  .hf-responsive-heading:is(h1) {
+    font-size: clamp(1.8rem, 8.6vw, 2.25rem);
+    letter-spacing: -0.04em;
+  }
+
+  .hf-responsive-heading:is(h2) {
+    font-size: clamp(1.45rem, 7vw, 1.8rem);
+  }
+}
