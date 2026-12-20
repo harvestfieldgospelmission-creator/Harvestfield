@@ -144,7 +144,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         value={language}
         onChange={(event) => {
           const value = event.currentTarget.value;
-          if (value === 'en' || value === 'fr' || value === 'es') setLanguage(value);
+          if (['en', 'fr', 'es', 'de', 'pt', 'ha', 'sw'].includes(value)) setLanguage(value as typeof language);
         }}
         aria-label={t('nav.selectLanguage')}
         className={compact
@@ -154,6 +154,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
         <option value="en">{compact ? 'EN' : 'English'}</option>
         <option value="fr">{compact ? 'FR' : 'Français'}</option>
         <option value="es">{compact ? 'ES' : 'Español'}</option>
+        <option value="de">{compact ? 'DE' : 'Deutsch'}</option>
+        <option value="pt">{compact ? 'PT' : 'Português'}</option>
+        <option value="ha">{compact ? 'HA' : 'Hausa'}</option>
+        <option value="sw">{compact ? 'SW' : 'Kiswahili'}</option>
       </select>
     </label>
   );
