@@ -98,6 +98,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onSelectArticle,
   onOpenPhoto,
 }) => {
+  const { t } = useTranslation();
   const handleArticleLink = (
     event: React.MouseEvent<HTMLAnchorElement>,
     slug: string
@@ -147,7 +148,6 @@ export const HomePage: React.FC<HomePageProps> = ({
     return () => window.clearInterval(intervalId);
   }, [heroHovered, heroIndex, heroPaused, prefersReducedMotion]);
 
-  const { t } = useTranslation();
   const { language } = useLanguage();
   const heroSpot = HERO_SPOTS[heroIndex];
   const localizedHeroSpot = { ...heroSpot, label: t(heroSpot.label), heading: t(heroSpot.heading), location: t(heroSpot.location), caption: t(heroSpot.caption) };
@@ -165,7 +165,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const previewGallery = localizedGalleryPhotos.slice(0, 6);
   const heroControls = (
     <div className={`flex max-w-sm items-center justify-between pt-1 ${heroSpot.isFlyer ? 'rounded-full border border-white/40 bg-black/55 px-3 py-1' : ''}`}>
-      <div className="flex items-center gap-2" role="group" aria-label="Choose hero image">
+      <div className="flex items-center gap-2" role="group" aria-label={t('Choose hero image')}>
         {HERO_SPOTS.map((spot, index) => (
           <button
             key={spot.id}
@@ -186,7 +186,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             if (heroPaused) setHeroHovered(false);
             setHeroPaused(!heroPaused);
           }}
-          aria-label={heroPaused ? 'Resume slideshow' : 'Pause slideshow'}
+          aria-label={heroPaused ? t('Resume slideshow') : t('Pause slideshow')}
           className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/20 text-white transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           {heroPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
@@ -270,7 +270,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               {localizedHeroSpot.heading}
             </h1>
             <p className="hidden max-w-2xl text-sm leading-relaxed text-stone-200 sm:block sm:text-base lg:text-xl">
-              From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.
+              {t('From rural communities to cross-border mission fields, Harvest Field Gospel Mission Int’l equips believers to share Christ, serve people and strengthen local communities.')}
             </p>
             <div className="flex w-full max-w-xl flex-row flex-nowrap gap-2 pt-2 sm:gap-3">
               <button
@@ -278,7 +278,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => onNavigate('join')}
                 className="hf-hero-cta inline-flex min-h-12 w-1/2 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-harvest-500 px-2.5 py-3 text-xs font-semibold text-white shadow-lg shadow-black/15 transition-colors hover:bg-harvest-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:w-auto sm:gap-2 sm:px-6 sm:text-sm"
               >
-                <span>Join Us</span>
+                <span>{t('Join Us')}</span>
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </button>
               <button
@@ -286,14 +286,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => onNavigate('mission')}
                 className="inline-flex min-h-12 w-1/2 min-w-0 flex-1 items-center justify-center rounded-lg border border-white/55 bg-white/10 px-2.5 py-3 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 sm:w-auto sm:px-6 sm:text-sm"
               >
-                <span className="sm:hidden">Explore</span>
-                <span className="hidden sm:inline">Discover Our Mission</span>
+                <span className="sm:hidden">{t('Explore')}</span>
+                <span className="hidden sm:inline">{t('Discover Our Mission')}</span>
               </button>
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/20 pt-5 text-xs font-medium text-stone-200 sm:text-sm">
               <span>{localizedHeroSpot.location}</span>
               <span className="text-harvest-400" aria-hidden="true">•</span>
-              <span>Rural &amp; Foreign Missions</span>
+              <span>{t('Rural & Foreign Missions')}</span>
             </div>
 
             {heroControls}
@@ -463,20 +463,20 @@ export const HomePage: React.FC<HomePageProps> = ({
                           {item.index}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span>{item.category}</span>
+                        <span>{t(item.category)}</span>
                       </div>
                       <h3 className="font-serif text-lg font-semibold text-forest-950 leading-snug">
                         {item.title}
                       </h3>
                       <p className="text-sm text-stone-600 leading-relaxed">
-                        {isExpanded ? item.description : item.summary}
+                        {t(isExpanded ? item.description : item.summary)}
                       </p>
                       {isExpanded && (
                         <div className="pt-3 space-y-3 border-t border-stone-100">
                           <ul className="space-y-1.5 text-xs text-stone-700">
                             {item.highlights.map((hl) => (
                               <li key={hl} className="leading-relaxed">
-                                • {hl}
+                                • {t(hl)}
                               </li>
                             ))}
                           </ul>
@@ -485,7 +485,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                             onClick={() => onNavigate('partner')}
                             className="inline-flex items-center gap-1.5 text-xs font-semibold text-harvest-600 hover:text-forest-900 transition-colors cursor-pointer"
                           >
-                            <span>Support This Ministry Track</span>
+                            <span>{t('Support This Ministry Track')}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -498,7 +498,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       onClick={() => setExpandedMandate(isExpanded ? '' : item.id)}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest-900 hover:text-harvest-600 transition-colors cursor-pointer py-1"
                     >
-                      <span>{isExpanded ? 'Show Less' : 'Read Program Details'}</span>
+                      <span>{isExpanded ? t('Show Less') : t('Read Program Details')}</span>
                       <ChevronRight
                         className={`w-3.5 h-3.5 transition-transform duration-150 ${
                           isExpanded ? 'rotate-90' : ''
