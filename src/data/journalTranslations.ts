@@ -172,6 +172,67 @@ const journalCopy: Record<'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', Record<string
     "post-1": { category: "Feldberichte" as JournalPost['category'], title: "Auf den Spuren von Linde-Massa und Maroua: Das Evangelium im Norden Kameruns voranbringen", subtitle: "Ein Einblick in die vom Missionswerk genannten Einsatzgebiete im Norden Kameruns", authorRole: "Gründer", readTime: "5 Min. Lesezeit", coverCaption: "Abb. 1 — Eine Gemeindeversammlung im Missionsgebiet im Norden Kameruns.", excerpt: "Ein Überblick über die Missionsarbeit und Feldaufnahmen aus Linde-Massa und Maroua im Norden Kameruns.", marginNote: {"heading":"Einsatzorte","detail":"Linde-Massa und Maroua im Norden Kameruns gehören zu den Orten, die in den Feldunterlagen des Missionswerks genannt werden."} },
     "post-2": { category: "Jugend und Schulen" as JournalPost['category'], title: "2025 Allgemeine Schülerkonferenz", subtitle: "Warum weiterführende Schulen und Schülerkonferenzen ein Kernstück des Auftrags von Harvest Field bleiben", authorRole: "Jugend- und Campusmobilisierung", readTime: "4 Min. Lesezeit", coverCaption: "Abb. 2 — Schüler beten bei einer Schulversammlung mit einem Mitarbeiter der Mission.", excerpt: "Schüler stehen heute vor großen schulischen, sozialen und geistlichen Herausforderungen. Unsere Jugend- und Schülerteams bringen biblische Orientierung und gelebten Glauben direkt in die Schulen.", marginNote: {"heading":"Arbeitsbereich","detail":"Zu den erklärten Aktivitäten des Missionswerks gehören Schulprogramme, Jugendkonferenzen und seelsorgerliche Begleitung."} },
   },
+    'post-3': {
+      category: 'Andachten' as JournalPost['category'],
+      title: 'Kingdom Advancement: Zurück auf die Straßen',
+      subtitle: 'Mit dem Evangelium auf die Straßen zurückkehren und Menschen für Christus gewinnen.',
+      authorRole: 'Kingdom Advancement',
+      readTime: '5 Min. Lesezeit',
+      coverCaption: 'Zurück auf die Straßen – Rückkehr zur öffentlichen und persönlichen Evangelisation. Apostelgeschichte 20,20.',
+      excerpt: 'Unser Wert als Botschafter des Reiches Gottes zeigt sich in unserer Sorge um Menschen. Diese Botschaft ruft zur Straßenevangelisation, persönlichen Begegnungen, Morgengebeten und zur Freude zurück, Menschen zu Christus zu führen.',
+      body: [
+        '🔥🔥🔥 KINGDOM ADVANCEMENT 🔥🔥🔥',
+        'THEMA: ZURÜCK AUF DIE STRASSEN',
+        'TEXT: APOSTELGESCHICHTE 20,20',
+        '„Ich habe nichts zurückgehalten von dem, was nützlich ist, sondern es euch verkündigt und euch öffentlich und von Haus zu Haus gelehrt.“',
+        'DIE BOTSCHAFT',
+        'Unser Wert und unsere Bedeutung als Botschafter des Reiches Gottes hängen davon ab, welchen Wert wir den Menschen beimessen. Christus wurde nicht innerhalb der Kirchenmauern gekreuzigt, sondern dort, wo die Sünder leben. Deshalb müssen wir mit der Botschaft des Evangeliums wieder auf die Straßen gehen.',
+        'Wann bist du zuletzt persönlich von Tür zu Tür oder auf der Straße evangelisiert? Wann hast du zuletzt unterwegs einen Menschen zu Christus geführt? Wann hat man deine Stimme früh am Morgen auf den Straßen gehört, als du Christus beim MORGENRUF verkündigt hast?',
+        'Warum haben wir uns zurückgezogen, obwohl es noch so wenige Arbeiter gibt? Wollen wir untätig bleiben, während der Meister Arbeiter für die Straßen braucht?',
+        'Wann hast du zuletzt die Freude erlebt, einen Menschen auf der Straße oder auf dem Markt zu Christus zu führen?',
+        'Wenn wir die Straßen vernachlässigen, bleibt unsere Gemeinschaft ohne das Zeugnis und die Hoffnung des Evangeliums. Wir dürfen die Straßen nicht aufgeben. Wir müssen die Botschaft Christi zu den Menschen bringen, wo sie leben, arbeiten und zusammenkommen.',
+        'Abschließend: Wachen wir aus unserem Schlaf auf und kehren wir zu unserem ursprünglichen Auftrag zurück, Menschen zu erreichen.',
+        'ZURÜCK ZUR STRASSENEVANGELISATION!',
+        'ZUM NACHDENKEN',
+        'Denke an die Straßen, Nachbarschaften, Märkte, Schulen und Häuser in deiner Umgebung. Wen kannst du diese Woche mit dem Evangelium erreichen? Bitte Gott, dein Mitgefühl für Menschen zu erneuern und dir Mut zu geben, von Christus zu sprechen.',
+        'GEBETE',
+        '1. Vater, belebe mich neu für die Straßenevangelisation, im Namen Jesu.',
+        '2. O HERR, führe deine Gemeinde erneut auf die Straßen zur Ernte der letzten Zeit, im Namen Jesu.',
+        'ABREBOR DAVID'
+      ],
+      marginNote: { heading: 'Biblischer Schwerpunkt', detail: 'Apostelgeschichte 20,20. Paulus verkündigte die Botschaft öffentlich und von Haus zu Haus. Tragen wir das Evangelium über die Kirchenmauern hinaus zu den Menschen.' }
+    },
+    'post-4': {
+      category: 'Jüngerschaft',
+      title: 'Gehen, beten oder unterstützen: Mitarbeiter in der Harvest Field Academy ausrüsten',
+      subtitle: 'Ein Einblick in den Auftrag des Dienstes, Gläubige auszurüsten',
+      authorRole: 'Dienst',
+      readTime: '4 Min. Lesezeit',
+      coverCaption: 'Abb. 4 — Mitglieder von Harvest Field kommen in Nigeria zu Schulung und Missionsplanung zusammen.',
+      excerpt: 'Erfahre mehr über die Harvest Field Academy und das Engagement des Dienstes, Gläubige für eine wirksame Seelengewinnung auszurüsten.',
+      body: [
+        'Die Ernte ist groß. Jesus wies seine Jünger ausdrücklich an, den Herrn der Ernte um Arbeiter zu bitten – Menschen, die sowohl die Botschaft vom Kreuz als auch die nötige Hingabe kennen, um sie treu weiterzugeben.',
+        'Die Harvest Field Academy gehört zum Engagement des Dienstes, Gläubige mit Wissen für eine wirksame Seelengewinnung auszurüsten. Der Dienst veranstaltet außerdem Konferenzen und Jüngerschaftsprogramme.',
+        'Der Dienst freut sich über Anfragen von Menschen, die mehr über seine Schulungsangebote und Missionsarbeit erfahren möchten.'
+      ],
+      marginNote: { heading: 'Ort der Gemeinschaft', detail: 'Für aktuelle Informationen zu den Aktivitäten der Harvest Field Academy und zu Treffen wende dich bitte an die Mission.' }
+    },
+    'post-5': {
+      category: 'Andachten' as JournalPost['category'],
+      title: 'Hast du Jesus kennengelernt? Eine offene Einladung zu Frieden und einem neuen Anfang',
+      subtitle: 'Ein seelsorgerliches Wort unserer Mission an alle, die Vergebung, Sinn und Gnade suchen',
+      authorRole: 'Präsident und Gründer',
+      readTime: '3 Min. Lesezeit',
+      coverCaption: 'Abb. 5 — Ein Ehepaar feiert bei einer Gemeindeveranstaltung 50 Jahre Ehe.',
+      excerpt: 'Noch vor Programmen, Konferenzen und Reisen beginnt unser Auftrag mit einer persönlichen Frage: Hast du Jesus kennengelernt? Er ist bereit, dich so anzunehmen, wie du bist.',
+      body: [
+        'Mitten in täglichen Verpflichtungen, stillen Bedauern oder unbeantworteten Fragen über den Lebensweg kann man leicht annehmen, Gott warte darauf, dass du dich zuerst selbst in Ordnung bringst, bevor du zu ihm kommst. Doch das Evangelium verkündet genau das Gegenteil.',
+        'Jesus Christus ist bereit, dich heute so anzunehmen, wie du bist. Du musst weder auf einen besonderen Tag warten noch zuerst allein eine Kirchentür betreten. Wo immer du diese Worte liest, kannst du ihm deine Sünden ehrlich bekennen, ihn bitten, dein Herz reinzuwaschen, und dich entscheiden, ihm als Herrn und Retter zu folgen.',
+        'Wenn du dieses Gebet heute gesprochen hast – oder wenn du möchtest, dass jemand mit dir betet und mit dir die Heilige Schrift betrachtet –, kannst du Harvest Field Gospel Mission International über die Kontaktdaten auf dieser Website erreichen.'
+      ],
+      marginNote: { heading: 'Seelsorge und Gebet', detail: 'Bitte kontaktiere die Mission, wenn du seelsorgerliche Beratung oder Unterstützung im Gebet wünschst.' }
+    },
+
   pt: {
     "kingdom-advancement-12": { category: "Devocional" as JournalPost['category'], title: "Por que estamos trabalhando? | Kingdom Advancement 12", subtitle: "Uma reflexão devocional sobre João 6:27 e o trabalho que permanece para a vida eterna.", authorRole: "Kingdom Advancement", readTime: "2 min de leitura", coverCaption: "Um pregador da Harvest Field compartilha uma mensagem com estudantes em uma conferência.", excerpt: "Pelo que você está trabalhando? Reflita sobre João 6:27 e o chamado para ganhar vidas por meio de uma obra que permanece para a vida eterna.", marginNote: {"heading":"Texto bíblico","detail":"João 6:27 nos chama a trabalhar não pelo que perece, mas pelo que permanece para a vida eterna."} },
     "post-1": { category: "Relatos de campo" as JournalPost['category'], title: "Passos em Linde-Massa e Maroua: levando o Evangelho ao norte dos Camarões", subtitle: "Um olhar sobre os campos missionários mencionados pelo ministério no norte dos Camarões", authorRole: "Fundador", readTime: "5 min de leitura", coverCaption: "Fig. 1 — Um encontro comunitário no campo missionário do norte dos Camarões.", excerpt: "Uma apresentação da presença missionária do ministério e de fotografias de campo de Linde-Massa e Maroua, no norte dos Camarões.", marginNote: {"heading":"Locais de atuação","detail":"Linde-Massa e Maroua, no norte dos Camarões, estão entre os locais mencionados nos materiais de campo do ministério."} },
