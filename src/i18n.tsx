@@ -3,7 +3,7 @@ import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { missionPageTranslations } from './data/missionPageTranslations';
 
-export type Language = 'en' | 'fr' | 'es';
+export type Language = 'en' | 'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw';
 
 const translations: Record<Exclude<Language, 'en'>, Record<string, string>> = {
   fr: {
@@ -1584,12 +1584,88 @@ const semanticResources = {
   }
 } as const;
 
+
+const additionalTranslations: Record<'de' | 'pt' | 'ha' | 'sw', Record<string, string>> = {
+  de: {
+    'nav.groups.about': 'Über uns', 'nav.groups.work': 'Unsere Arbeit', 'nav.groups.resources': 'Ressourcen', 'nav.groups.connect': 'Mitmachen',
+    'nav.home': 'Startseite', 'nav.about': 'Über uns', 'nav.leadership': 'Leitung', 'nav.academy': 'Harvest Field Academy',
+    'nav.gallery': 'Galerien', 'nav.journal': 'Blog', 'nav.prayer': 'Gebetsanliegen', 'nav.join': 'Mitmachen',
+    'nav.contact': 'Kontakt', 'nav.support': 'Mission unterstützen', 'nav.explore': 'Mission entdecken',
+    'nav.exploreHint': 'Seite finden oder mitmachen', 'nav.close': 'Navigation schließen', 'nav.open': 'Navigationsmenü öffnen',
+    'nav.selectLanguage': 'Sprache auswählen', 'nav.supportShort': 'Mission unterstützen', 'nav.give': 'Spenden',
+    'footer.quickLinks': 'Schnellzugriff', 'footer.about': 'Über uns', 'footer.academy': 'Akademie',
+    'footer.leadership': 'Leitung', 'footer.gallery': 'Galerie', 'footer.journal': 'Blog', 'footer.contact': 'Kontakt',
+    'Explore the ministry': 'Das Missionswerk entdecken', 'Meet Our Team': 'Lernen Sie unser Team kennen',
+    'Contact the Mission': 'Kontaktieren Sie die Mission', 'Donate & Partner': 'Spenden und Partnerschaft',
+    'Search articles or fields...': 'Artikel oder Missionsfelder suchen...', 'All': 'Alle',
+    'Read story': 'Geschichte lesen', 'Share': 'Teilen', 'Contact': 'Kontakt', 'Home': 'Startseite',
+    'Leadership': 'Leitung', 'Gallery': 'Galerie', 'Testimonials': 'Zeugnisse', 'Blog': 'Blog',
+    'Choose an amount or enter your own.': 'Wählen Sie einen Betrag oder geben Sie einen eigenen ein.',
+    'Amount to pay': 'Zu zahlender Betrag', 'Email': 'E-Mail'
+  },
+  pt: {
+    'nav.groups.about': 'Sobre nós', 'nav.groups.work': 'Nosso trabalho', 'nav.groups.resources': 'Recursos', 'nav.groups.connect': 'Participe',
+    'nav.home': 'Início', 'nav.about': 'Sobre nós', 'nav.leadership': 'Liderança', 'nav.academy': 'Harvest Field Academy',
+    'nav.gallery': 'Galerias', 'nav.journal': 'Blog', 'nav.prayer': 'Pedido de oração', 'nav.join': 'Junte-se à missão',
+    'nav.contact': 'Contacto', 'nav.support': 'Apoiar a missão', 'nav.explore': 'Explorar a missão',
+    'nav.exploreHint': 'Encontre uma página ou participe', 'nav.close': 'Fechar navegação', 'nav.open': 'Abrir menu de navegação',
+    'nav.selectLanguage': 'Selecionar idioma', 'nav.supportShort': 'Apoiar a missão', 'nav.give': 'Doar',
+    'footer.quickLinks': 'Links rápidos', 'footer.about': 'Sobre nós', 'footer.academy': 'Academia',
+    'footer.leadership': 'Liderança', 'footer.gallery': 'Galeria', 'footer.journal': 'Blog', 'footer.contact': 'Contacto',
+    'Explore the ministry': 'Conheça o ministério', 'Meet Our Team': 'Conheça a nossa equipa',
+    'Contact the Mission': 'Contacte a missão', 'Donate & Partner': 'Doar e estabelecer parceria',
+    'Search articles or fields...': 'Pesquisar artigos ou campos missionários...', 'All': 'Todos',
+    'Read story': 'Ler história', 'Share': 'Partilhar', 'Contact': 'Contacto', 'Home': 'Início',
+    'Leadership': 'Liderança', 'Gallery': 'Galeria', 'Testimonials': 'Testemunhos', 'Blog': 'Blog',
+    'Choose an amount or enter your own.': 'Escolha um valor ou introduza o seu próprio.',
+    'Amount to pay': 'Valor a pagar', 'Email': 'E-mail'
+  },
+  ha: {
+    'nav.groups.about': 'Game da mu', 'nav.groups.work': 'Ayyukanmu', 'nav.groups.resources': 'Abubuwan taimako', 'nav.groups.connect': 'Kasance tare da mu',
+    'nav.home': 'Gida', 'nav.about': 'Game da mu', 'nav.leadership': 'Shugabanci', 'nav.academy': 'Harvest Field Academy',
+    'nav.gallery': 'Hotuna', 'nav.journal': 'Shafin labarai', 'nav.prayer': 'Buƙatar addu’a', 'nav.join': 'Shiga aikin wa’azi',
+    'nav.contact': 'Tuntuɓe mu', 'nav.support': 'Tallafa wa wa’azi', 'nav.explore': 'Binciki aikinmu',
+    'nav.exploreHint': 'Nemo shafi ko shiga aikinmu', 'nav.close': 'Rufe menu', 'nav.open': 'Buɗe menu',
+    'nav.selectLanguage': 'Zaɓi harshe', 'nav.supportShort': 'Tallafa wa wa’azi', 'nav.give': 'Ba da gudummawa',
+    'footer.quickLinks': 'Hanyoyi masu sauri', 'footer.about': 'Game da mu', 'footer.academy': 'Makaranta',
+    'footer.leadership': 'Shugabanci', 'footer.gallery': 'Hotuna', 'footer.journal': 'Shafin labarai', 'footer.contact': 'Tuntuɓe mu',
+    'Explore the ministry': 'Binciki aikin wa’azi', 'Meet Our Team': 'Haɗu da tawagarmu',
+    'Contact the Mission': 'Tuntuɓi tawagar wa’azi', 'Donate & Partner': 'Ba da gudummawa da haɗin gwiwa',
+    'Search articles or fields...': 'Nemo labarai ko wuraren wa’azi...', 'All': 'Duka',
+    'Read story': 'Karanta labari', 'Share': 'Raba', 'Contact': 'Tuntuɓe mu', 'Home': 'Gida',
+    'Leadership': 'Shugabanci', 'Gallery': 'Hotuna', 'Testimonials': 'Shaidu', 'Blog': 'Shafin labarai',
+    'Choose an amount or enter your own.': 'Zaɓi adadi ko shigar da naka.',
+    'Amount to pay': 'Adadin kuɗin biya', 'Email': 'Imel'
+  },
+  sw: {
+    'nav.groups.about': 'Kuhusu sisi', 'nav.groups.work': 'Kazi yetu', 'nav.groups.resources': 'Rasilimali', 'nav.groups.connect': 'Shiriki nasi',
+    'nav.home': 'Mwanzo', 'nav.about': 'Kuhusu sisi', 'nav.leadership': 'Uongozi', 'nav.academy': 'Harvest Field Academy',
+    'nav.gallery': 'Picha', 'nav.journal': 'Blogu', 'nav.prayer': 'Ombi la maombi', 'nav.join': 'Jiunge na huduma',
+    'nav.contact': 'Wasiliana nasi', 'nav.support': 'Saidia huduma', 'nav.explore': 'Gundua huduma yetu',
+    'nav.exploreHint': 'Tafuta ukurasa au shiriki', 'nav.close': 'Funga menyu', 'nav.open': 'Fungua menyu ya urambazaji',
+    'nav.selectLanguage': 'Chagua lugha', 'nav.supportShort': 'Saidia huduma', 'nav.give': 'Toa mchango',
+    'footer.quickLinks': 'Viungo vya haraka', 'footer.about': 'Kuhusu sisi', 'footer.academy': 'Chuo',
+    'footer.leadership': 'Uongozi', 'footer.gallery': 'Picha', 'footer.journal': 'Blogu', 'footer.contact': 'Wasiliana nasi',
+    'Explore the ministry': 'Gundua huduma', 'Meet Our Team': 'Kutana na timu yetu',
+    'Contact the Mission': 'Wasiliana na huduma', 'Donate & Partner': 'Changia na kuwa mshirika',
+    'Search articles or fields...': 'Tafuta makala au maeneo ya huduma...', 'All': 'Zote',
+    'Read story': 'Soma simulizi', 'Share': 'Shiriki', 'Contact': 'Wasiliana', 'Home': 'Mwanzo',
+    'Leadership': 'Uongozi', 'Gallery': 'Picha', 'Testimonials': 'Ushuhuda', 'Blog': 'Blogu',
+    'Choose an amount or enter your own.': 'Chagua kiasi au weka kiasi chako.',
+    'Amount to pay': 'Kiasi cha kulipa', 'Email': 'Barua pepe'
+  }
+};
+
 // Export the complete runtime dictionaries so the translation audit checks the
 // exact resources supplied to i18next, including legacy and semantic entries.
 export const translationResources = {
   en: semanticResources.en,
   fr: { ...translations.fr, ...missionPageTranslations.fr, ...semanticResources.fr },
   es: { ...translations.es, ...missionPageTranslations.es, ...semanticResources.es },
+  de: additionalTranslations.de,
+  pt: additionalTranslations.pt,
+  ha: additionalTranslations.ha,
+  sw: additionalTranslations.sw,
 } as const;
 
 // i18next is the single translation engine. Existing reviewed translations are
@@ -1599,6 +1675,10 @@ i18next.use(initReactI18next).init({
     en: { translation: translationResources.en },
     fr: { translation: translationResources.fr },
     es: { translation: translationResources.es },
+    de: { translation: translationResources.de },
+    pt: { translation: translationResources.pt },
+    ha: { translation: translationResources.ha },
+    sw: { translation: translationResources.sw },
   },
   lng: 'en',
   fallbackLng: 'en',
@@ -1661,7 +1741,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [language, setLanguage] = useState<Language>(() => {
     try {
       const savedLanguage = window.localStorage.getItem('hf_language');
-      return savedLanguage === 'fr' || savedLanguage === 'es' ? savedLanguage : 'en';
+      return ['fr', 'es', 'de', 'pt', 'ha', 'sw'].includes(savedLanguage ?? '') ? savedLanguage as Language : 'en';
     } catch {
       return 'en';
     }
