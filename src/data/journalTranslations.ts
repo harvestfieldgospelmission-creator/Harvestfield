@@ -167,6 +167,6 @@ const journalCopy: Record<'fr' | 'es', Record<string, JournalCopy>> = {
 
 export function localizeJournalPost(post: JournalPost, language: Language): JournalPost {
   if (language === 'en') return post;
-  const copy = journalCopy[language][post.id];
+  const copy = (journalCopy as Partial<Record<Language, Record<string, Partial<JournalPost>>>>)[language]?.[post.id];
   return copy ? { ...post, ...copy, category: post.category } : post;
 }

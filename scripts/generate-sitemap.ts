@@ -7,7 +7,9 @@ import { getPagePath } from '../src/routing';
 const publicPages: Exclude<PageId, 'admin'>[] = [
   'home',
   'mission',
+  'ongoing-project',
   'academy',
+  'ongoing-project',
   'prayer',
   'leadership',
   'gallery',

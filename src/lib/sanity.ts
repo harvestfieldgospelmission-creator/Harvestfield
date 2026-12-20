@@ -53,7 +53,7 @@ export async function fetchPublishedPosts(language: Language = 'en'): Promise<Jo
   if (!response.ok) throw new Error('The blog service could not be reached. Please try again later.');
   const payload = await response.json() as { result?: SanityPost[] };
   return (payload.result || []).map((post) => {
-    const translation = language === 'en' ? undefined : post.translations?.[language];
+    const translation = language === 'en' ? undefined : (post.translations as Partial<Record<'fr' | 'es', NonNullable<SanityPost['translations']>[ 'fr' ]>> | undefined)?.[language as 'fr' | 'es'];
     const bodyBlocks = translation?.body?.length ? translation.body : (post.body || []);
     const text = bodyBlocks.map(plainText).filter(Boolean);
     const words = text.join(' ').trim().split(/\s+/).filter(Boolean).length;
