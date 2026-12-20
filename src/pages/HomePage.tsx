@@ -150,7 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { t } = useTranslation();
   const { language } = useLanguage();
   const heroSpot = HERO_SPOTS[heroIndex];
-  const localizedHeroSpot = { ...heroSpot, label: t(localizedHeroSpot.label), heading: t(localizedHeroSpot.heading), location: t(localizedHeroSpot.location), caption: t(localizedHeroSpot.caption) };
+  const localizedHeroSpot = { ...heroSpot, label: t(heroSpot.label), heading: t(heroSpot.heading), location: t(heroSpot.location), caption: t(heroSpot.caption) };
   const localizedJournalPosts = JOURNAL_POSTS.map((post) => localizeJournalPost(post, language));
   const localizedGalleryPhotos = GALLERY_PHOTOS.map((photo) => localizeGalleryPhoto(photo, language));
 
