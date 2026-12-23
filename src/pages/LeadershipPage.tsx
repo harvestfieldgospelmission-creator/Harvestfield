@@ -163,6 +163,7 @@ export const LeadershipPage: React.FC<LeadershipPageProps> = ({ onNavigate }) =>
               <SafeImage
                 src={VICE_PRESIDENT_PROFILE.image}
                 alt={VICE_PRESIDENT_PROFILE.alt}
+                objectPosition="top"
                 className="h-full w-full object-cover object-top"
                 fallbackTitle={VICE_PRESIDENT_PROFILE.name}
               />
