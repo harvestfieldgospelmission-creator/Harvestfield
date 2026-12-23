@@ -151,7 +151,7 @@ const COPY: Record<'en' | 'fr' | 'es' | 'de' | 'pt' | 'ha' | 'sw', LanguageCopy>
     ],
     boyClosing: 'Tu colaboración ayuda a que los niños sigan estudiando y mantengan viva la esperanza. TODA LA GLORIA SEA PARA DIOS.',
     photoNote: 'Las fotografías ilustran actividades misioneras y escolares; no necesariamente muestran a las personas descritas en cada testimonio.'
-  }
+  },
 
   de: {
     eyebrow: 'Geschichten der Gnade', title: 'Berührte Leben. Neue Hoffnung.',
