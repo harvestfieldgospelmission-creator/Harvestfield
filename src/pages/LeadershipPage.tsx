@@ -153,7 +153,7 @@ export const LeadershipPage: React.FC<LeadershipPageProps> = ({ onNavigate }) =>
 
         <article className="mt-7 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-[#d6e0ea] bg-white p-4 shadow-sm sm:p-6 md:grid-cols-2 md:gap-8 lg:p-8">
           <div
-            className="relative mx-auto aspect-[3/4] w-full max-w-[25rem] overflow-hidden rounded-[1.5rem] bg-[#07386b] p-3"
+            className="relative mx-auto aspect-square w-full max-w-[25rem] overflow-hidden rounded-[1.5rem] bg-[#07386b] p-3"
             style={{
               backgroundImage:
                 'repeating-radial-gradient(circle at 70% 22%, transparent 0, transparent 24px, rgba(255,255,255,.16) 25px, transparent 26px)',
